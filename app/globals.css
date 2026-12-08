@@ -40,11 +40,18 @@ body {
   background-color: #F8FAFC;
   color: #1E293B;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.75;
+  font-size-adjust: from-font;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@supports not (font-size-adjust: from-font) {
+  body {
+    line-height: 1.8;
+  }
 }
 
 /* ==========================================================================
@@ -126,35 +133,47 @@ article img {
   font-display: swap;
 }
 
-/* Global & Blog Post Typography using SolaimanLipi */
+/* Global & Blog Post Typography: Roboto for English + SolaimanLipi for Bengali */
 .blog-prose,
 .prose,
 .font-bengali-serif,
 article .prose,
 article {
-  font-family: var(--font-solaiman-lipi), "SolaimanLipi", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", system-ui, -apple-system, sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.8;
+  font-size-adjust: from-font;
   color: #334155;
 }
 
 .prose p,
 article p {
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.8;
+  text-wrap: pretty;
   color: #334155;
   margin-top: 0;
   margin-bottom: 1.25rem;
 }
 
-/* Headings: Consistent 700-800 Weight */
+/* Headings: Consistent 700 Weight in Slate-800 (#1E293B) */
+.hero-title,
+.prose h1,
+.prose h2,
+.prose h3,
+article h1,
+article h2,
+article h3 {
+  text-wrap: balance;
+}
+
 .prose h1,
 article h1 {
-  font-family: var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 800;
-  color: #0F172A;
+  font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
+  font-weight: 700;
+  color: #1E293B;
   line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 1rem;
@@ -162,10 +181,10 @@ article h1 {
 
 .prose h2,
 article h2 {
-  font-family: var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 800;
-  font-size: 1.625rem;
-  color: #0F172A;
+  font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #1E293B;
   line-height: 1.35;
   margin-top: 2.25rem;
   margin-bottom: 0.875rem;
@@ -174,8 +193,8 @@ article h2 {
 
 .prose h3,
 article h3 {
-  font-family: var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 700;
+  font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
+  font-weight: 600;
   font-size: 1.25rem;
   color: #1E293B;
   line-height: 1.45;
@@ -185,8 +204,8 @@ article h3 {
 
 .prose h4,
 article h4 {
-  font-family: var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 700;
+  font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
+  font-weight: 600;
   font-size: 1.0625rem;
   color: #334155;
   line-height: 1.5;
@@ -288,7 +307,7 @@ article pre code {
 .prose :not(pre) > code,
 article :not(pre) > code {
   background-color: #F1F5F9 !important;
-  color: #0F172A !important;
+  color: #1E293B !important;
   border: 1px solid #E2E8F0 !important;
   padding: 0.15rem 0.4rem !important;
   border-radius: 0.375rem !important;
@@ -326,7 +345,7 @@ article thead {
 article th {
   padding: 0.875rem 1.125rem !important;
   font-weight: 700 !important;
-  color: #0F172A !important;
+  color: #1E293B !important;
   text-align: left !important;
   background-color: #F8FAFC !important;
   border-bottom: 2px solid #E2E8F0 !important;

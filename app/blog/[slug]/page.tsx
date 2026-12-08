@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!article) {
     return {
-      title: "Story Not Found | Onnesha",
+      title: "Story Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -25,8 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}/blog/${encodeURIComponent(article.slug)}`;
 
   return {
-    title: `${article.title} | Onnesha`,
+    title: article.title,
     description: article.metaDescription || article.excerpt,
+    keywords: article.tags,
     authors: [{ name: article.author }],
     alternates: {
       canonical: canonicalUrl,
@@ -69,7 +71,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": article.category === "AI & Tech" || article.category === "Coding & Tech" ? "TechArticle" : "BlogPosting",
     headline: article.title,
     description: article.metaDescription || article.excerpt,
     image: [article.coverImage],
@@ -88,6 +90,10 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "Organization",
       name: "Onnesha",
       url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/onnesha_logo.png`,
+      },
     },
     citation: (article.sources || []).map((s) => s.url),
     keywords: (article.tags || []).join(", "),

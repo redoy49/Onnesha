@@ -13,10 +13,10 @@ interface CategoryPillsProps {
 
 const CATEGORIES: { label: string; value: CategoryFilter; icon?: boolean }[] = [
   { label: "All Stories", value: "All" },
-  { label: "AI & Prompts", value: "AI & Prompts" },
-  { label: "Coding & Tech", value: "Coding & Tech" },
-  { label: "UX Design", value: "UX Design" },
-  { label: "Web Development", value: "Web Development" },
+  { label: "AI & Tech", value: "AI & Tech" },
+  { label: "Education", value: "Education" },
+  { label: "Islam", value: "Islam" },
+  { label: "Narsingdi", value: "Narsingdi" },
   { label: "Saved", value: "Saved", icon: true },
 ];
 
@@ -38,12 +38,12 @@ export function CategoryPills({
               onClick={() => onSelectCategory(cat.value)}
               className={`category-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 isActive
-                  ? "bg-lime-400 text-slate-900 font-bold shadow-sm border border-lime-500"
-                  : "bg-white border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50/60 font-semibold shadow-sm"
+                  ? "bg-lime-400 text-slate-800 font-bold shadow-sm border border-lime-500"
+                  : "bg-white border border-slate-200 text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/60 font-normal shadow-sm"
               }`}
               type="button"
             >
-              {cat.icon && <FaBookmark className={isActive ? "text-slate-900" : "text-lime-700"} />}
+              {cat.icon && <FaBookmark className={isActive ? "text-slate-800" : "text-lime-700"} />}
               <span>{cat.label}</span>
             </button>
           );
@@ -57,8 +57,8 @@ export function CategoryPills({
           onClick={() => onToggleLayout("list")}
           className={`p-2 rounded-full transition-all ${
             layoutMode === "list"
-              ? "bg-lime-400 text-slate-900 shadow-sm"
-              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:border-lime-400 shadow-sm"
+              ? "bg-lime-400 text-slate-800 shadow-sm"
+              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-800 hover:border-lime-400 shadow-sm"
           }`}
           title="List View"
           type="button"
@@ -69,8 +69,8 @@ export function CategoryPills({
           onClick={() => onToggleLayout("grid")}
           className={`p-2 rounded-full transition-all ${
             layoutMode === "grid"
-              ? "bg-lime-400 text-slate-900 shadow-sm"
-              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:border-lime-400 shadow-sm"
+              ? "bg-lime-400 text-slate-800 shadow-sm"
+              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-800 hover:border-lime-400 shadow-sm"
           }`}
           title="Grid View"
           type="button"

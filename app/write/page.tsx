@@ -39,7 +39,7 @@ export default function WritePageRedirect() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-bold text-2xl text-slate-900">
+            <h1 className="font-bold text-2xl text-slate-800">
               Admin Studio Protected
             </h1>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -58,7 +58,7 @@ export default function WritePageRedirect() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin secret key"
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
               />
             </div>
 

@@ -144,7 +144,7 @@ export function ArticleEditorModal({
             <div className="min-w-0">
               <h1
                 id="article-editor-modal-title"
-                className="text-base sm:text-lg font-extrabold text-slate-900 truncate"
+                className="text-base sm:text-lg font-semibold text-slate-800 truncate"
               >
                 ClickUp-Style Article &amp; Cover Studio
               </h1>
@@ -212,7 +212,7 @@ export function ArticleEditorModal({
                 <span>{showCoverPicker ? "Hide Cover Picker" : "Change Cover Image (Upload / URL)"}</span>
               </button>
               <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-900 text-[10px] font-bold uppercase">
+                <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase">
                   {coverCustomized ? "Custom Cover Set ✓" : "Default Cover"}
                 </span>
               </div>
@@ -244,7 +244,7 @@ export function ArticleEditorModal({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 focus:border-lime-500 rounded-2xl px-4 py-3 font-serif font-extrabold text-xl sm:text-2xl text-slate-900 focus:outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:border-lime-500 rounded-2xl px-4 py-3 font-serif font-semibold text-xl sm:text-2xl text-slate-800 focus:outline-none"
               />
               <TitleLengthBadge
                 title={title}
@@ -264,12 +264,11 @@ export function ArticleEditorModal({
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-lime-500"
                 >
+                  <option value="AI & Tech">AI &amp; Tech</option>
+                  <option value="Education">Education</option>
+                  <option value="Islam">Islam</option>
+                  <option value="Narsingdi">Narsingdi</option>
                   <option value="Coding & Tech">Coding &amp; Tech</option>
-                  <option value="AI & Prompts">AI &amp; Prompts</option>
-                  <option value="Web Development">Web Development</option>
-                  <option value="UX Design">UX Design</option>
-                  <option value="Brand Strategy">Brand Strategy</option>
-                  <option value="Marketing">Marketing</option>
                 </select>
               </div>
 

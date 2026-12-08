@@ -545,7 +545,7 @@ export default function AdminDashboardPage() {
             className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
               activeTab === "articles"
                 ? "lime-cta-btn font-bold shadow-sm"
-                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-900 hover:border-lime-400 font-semibold shadow-sm"
+                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-800 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
             <FaListCheck className="text-xs" />
@@ -557,7 +557,7 @@ export default function AdminDashboardPage() {
             className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
               activeTab === "automation"
                 ? "lime-cta-btn font-bold shadow-sm"
-                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-900 hover:border-lime-400 font-semibold shadow-sm"
+                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-800 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
             <FaBolt className="text-xs" />
@@ -770,7 +770,7 @@ export default function AdminDashboardPage() {
                               navigator.clipboard.writeText(text);
                               showToast("১-ক্লিক লিঙ্কডইন পোস্ট টেক্সট কপি হয়েছে!");
                             }}
-                            className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-lime-300 text-slate-700 hover:text-slate-900 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
+                            className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-lime-300 text-slate-700 hover:text-slate-800 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
                             title="Copy 1-Click LinkedIn & X Social Post Package"
                           >
                             <FaBolt className="text-[10px] text-lime-700" />
@@ -813,7 +813,7 @@ export default function AdminDashboardPage() {
 
                           <Link
                             href={`/blog/${article.slug}`}
-                            className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50 transition"
+                            className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50 transition"
                             title="Preview / View Article"
                           >
                             <FaEye className="text-xs" />
@@ -936,7 +936,7 @@ export default function AdminDashboardPage() {
 
               {/* Live Multi-Step Progress Tracker */}
               {(isRunningAutomation || automationProgressStep > 0) && (
-                <div className="p-6 rounded-2xl card-pastel-primary text-slate-900 space-y-4">
+                <div className="p-6 rounded-2xl card-pastel-primary text-slate-800 space-y-4">
                   <div className="flex items-center justify-between text-xs font-mono text-slate-500">
                     <span className="flex items-center gap-2 font-bold text-lime-800">
                       <FaSpinner className="animate-spin text-lime-600" />
@@ -967,7 +967,7 @@ export default function AdminDashboardPage() {
               {/* AI Editorial Brain Decision Summary */}
               {lastBrainDecision && (
                 <div className="p-4 sm:p-5 rounded-2xl card-pastel-primary space-y-1.5 text-left">
-                  <div className="text-xs font-extrabold text-lime-950 flex items-center gap-2">
+                  <div className="text-xs font-semibold text-lime-950 flex items-center gap-2">
                     <FaWandMagicSparkles className="text-lime-700" />
                     <span>AI Editorial Brain Decision</span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">
@@ -1042,7 +1042,7 @@ export default function AdminDashboardPage() {
                             })
                           }
                           placeholder="06:00"
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-lime-500 font-bold"
+                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500 font-bold"
                         />
                       </div>
 
@@ -1058,7 +1058,7 @@ export default function AdminDashboardPage() {
                               timezone: e.target.value,
                             })
                           }
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-lime-500"
+                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500"
                         >
                           <option value="Asia/Dhaka">Asia/Dhaka (বাংলাদেশ সময়)</option>
                           <option value="UTC">UTC (00:00 UTC)</option>
@@ -1146,7 +1146,7 @@ export default function AdminDashboardPage() {
                         loadAutomationData();
                         showToast("Logs refreshed.");
                       }}
-                      className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-900 transition"
+                      className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-800 transition"
                       title="Refresh logs"
                     >
                       <FaArrowRotateRight className="text-xs" />

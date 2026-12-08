@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { getAllArticles, saveArticle, updateArticleByIdOrSlug } from "@/lib/db/articles-store";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { getAllArticles, getCachedArticleSummaries, saveArticle, updateArticleByIdOrSlug } from "@/lib/db/articles-store";
 import { Article } from "@/types/article";
 import { sanitizeEditorialHtml } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const articles = await getAllArticles();
+    const isSummary = new URL(req.url).searchParams.get("summary") === "1";
+    const articles = isSummary ? await getCachedArticleSummaries() : await getAllArticles();
     return NextResponse.json({
       success: true,
       count: articles.length,
@@ -50,6 +51,7 @@ export async function POST(req: NextRequest) {
     }
 
     const saved = await saveArticle({ ...body, body: sanitizeEditorialHtml(body.body) });
+    revalidateTag("articles", "max");
     revalidatePath("/", "layout");
     revalidatePath(`/blog/${saved.slug}`, "page");
     return NextResponse.json({
@@ -98,6 +100,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    revalidateTag("articles", "max");
     revalidatePath("/", "layout");
     revalidatePath(`/blog/${updated.slug}`, "page");
 

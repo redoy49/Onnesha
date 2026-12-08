@@ -20,7 +20,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
   const { showToast } = useToast();
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("UX Design");
+  const [category, setCategory] = useState("AI & Tech");
   const [readTime, setReadTime] = useState("5 MIN READ");
   const [coverImage, setCoverImage] = useState("");
   const [excerpt, setExcerpt] = useState("");
@@ -86,13 +86,13 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-lime-400 shadow-sm"></span>
-            <h2 className="font-extrabold text-xl text-slate-900">
+            <h2 className="font-semibold text-xl text-slate-800">
               Publish Story (Admin Studio)
             </h2>
           </div>
           <button
             onClick={closeWriteModal}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-800 flex items-center justify-center transition"
             type="button"
           >
             <FaXmark className="text-sm" />
@@ -101,7 +101,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
 
         {/* Pro Banner: Link to full Dashboard */}
         <div className="p-3.5 rounded-2xl bg-lime-50 border border-lime-300 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-slate-900 font-bold">
+          <div className="flex items-center gap-2 text-slate-800 font-bold">
             <FaWandMagicSparkles className="text-lime-700 text-xs" />
             <span>Generate complete posts with ChatGPT, Claude, Gemini, Grok, Kimi, & DeepSeek</span>
           </div>
@@ -138,7 +138,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Design Systems with Electric Lime Palette"
-              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
             />
             <div className="mt-2">
               <TitleLengthBadge
@@ -156,14 +156,12 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
               >
-                <option value="UX Design">UX Design</option>
-                <option value="Brand Strategy">Brand Strategy</option>
-                <option value="Web Development">Web Development</option>
-                <option value="Coding & Tech">Coding & Tech</option>
-                <option value="AI & Prompts">AI & Prompts</option>
-                <option value="Marketing">Marketing</option>
+                <option value="AI & Tech">AI &amp; Tech</option>
+                <option value="Education">Education</option>
+                <option value="Islam">Islam</option>
+                <option value="Narsingdi">Narsingdi</option>
               </select>
             </div>
             <div>
@@ -176,7 +174,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
                 value={readTime}
                 onChange={(e) => setReadTime(e.target.value)}
                 placeholder="e.g. 5 MIN READ"
-                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
               />
             </div>
           </div>
@@ -197,7 +195,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
               placeholder="https://images.unsplash.com/... or upload image above"
-              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
             />
             {showCoverPicker && (
               <CoverImagePicker
@@ -221,7 +219,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               placeholder="Short preview teaser..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
             />
           </div>
 
@@ -236,7 +234,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
                 setReadTime(calculateReadingTime(e.target.value));
               }}
               placeholder="Write your full story here or use the AI Assistant above..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-900 focus:outline-none focus:border-lime-500 leading-relaxed"
+              className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-800 focus:outline-none focus:border-lime-500 leading-relaxed"
             />
           </div>
 
@@ -248,8 +246,8 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               type="text"
               value={tags}
               onChange={(e) => setTags(e.target.value)}
-              placeholder="UX Design, Brand Strategy, Lime"
-              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
+              placeholder="AI & Tech, Education, Islam, Narsingdi"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500"
             />
           </div>
 
@@ -257,7 +255,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
             <button
               type="button"
               onClick={closeWriteModal}
-              className="px-5 py-2 rounded-full border border-slate-200 text-slate-600 hover:text-white light:hover:text-slate-900"
+              className="px-5 py-2 rounded-full border border-slate-200 text-slate-600 hover:text-white light:hover:text-slate-800"
             >
               Cancel
             </button>

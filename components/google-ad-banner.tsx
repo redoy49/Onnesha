@@ -15,12 +15,12 @@ export function GoogleAdBanner({
   className = "",
 }: GoogleAdBannerProps) {
   return (
-    <aside className={`w-full space-y-4 ${className}`}>
+    <aside className={`w-full ${className}`}>
       {/* Google Ads Container Wrapper */}
-      <div className="card-pastel-support rounded-2xl p-4 sm:p-5 space-y-4 transition-all">
+      <div className="card-pastel-support rounded-2xl p-3.5 space-y-2.5 transition-all">
         {/* Google Ads Badge & Attribution Header */}
-        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-100 pb-2.5">
-          <div className="flex items-center gap-1.5 font-bold tracking-wider uppercase text-slate-500">
+        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-100 pb-1.5">
+          <div className="flex items-center gap-1.5 font-semibold tracking-wider uppercase text-slate-500">
             <span className="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
             <span>Ad · Google</span>
           </div>
@@ -31,69 +31,69 @@ export function GoogleAdBanner({
         </div>
 
         {/* Light Editorial Display Card */}
-        <div className="relative rounded-xl overflow-hidden card-pastel-primary text-slate-900 p-5 space-y-4">
+        <div className="relative rounded-xl overflow-hidden card-pastel-primary text-slate-800 p-3.5 space-y-2.5">
           {/* Top Brand Pill & Size Indicator */}
           <div className="flex items-center justify-between text-[10px] font-mono">
-            <span className="px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-950 font-bold tracking-wider uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 font-semibold tracking-wider uppercase">
               Sponsored
             </span>
-            <span className="text-slate-400">300 × 600</span>
+            <span className="text-slate-400">300 × 400</span>
           </div>
 
           {/* Visual Creative Graphic / Tech Badge */}
-          <div className="space-y-2 pt-2">
-            <div className="w-10 h-10 rounded-xl bg-lime-100 border border-lime-300 flex items-center justify-center text-lime-800">
-              <FaGoogle className="text-lg" />
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-lime-100 border border-lime-300 flex items-center justify-center text-lime-800 shrink-0">
+                <FaGoogle className="text-sm" />
+              </div>
+              <h4 className="font-semibold text-sm leading-snug tracking-tight text-slate-800 font-serif">
+                Cloud Hosting for Modern Web Apps
+              </h4>
             </div>
-            <h4 className="font-extrabold text-base leading-snug tracking-tight text-slate-900 font-serif">
-              Cloud Hosting for Modern Web Apps
-            </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-sans">
-              Deploy Next.js and Postgres apps with fast edge caching and simple zero-config previews.
+            <p className="text-[11px] text-slate-600 leading-snug font-sans">
+              Deploy Next.js and Postgres apps with fast edge caching and zero-config previews.
             </p>
           </div>
 
           {/* Feature Bullets */}
-          <div className="space-y-1.5 pt-2 border-t border-slate-200/80 text-[11px] font-mono text-slate-700">
-            <div className="flex items-center gap-2">
-              <span className="text-lime-700 font-bold">✓</span>
+          <div className="space-y-0.5 pt-1.5 border-t border-slate-200/80 text-[11px] font-mono text-slate-700">
+            <div className="flex items-center gap-1.5">
+              <span className="text-lime-700 font-semibold">✓</span>
               <span>99.99% Global Uptime</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-lime-700 font-bold">✓</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-lime-700 font-semibold">✓</span>
               <span>1-Click Next.js Deploys</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-lime-700 font-bold">✓</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-lime-700 font-semibold">✓</span>
               <span>Built-In Edge Cache</span>
             </div>
           </div>
 
           {/* Call-To-Action Button */}
-          <div className="pt-2">
-            <a
-              href="#sponsored"
-              onClick={(e) => e.preventDefault()}
-              className="w-full py-2.5 px-4 rounded-xl lime-cta-btn text-xs font-bold font-mono tracking-wider shadow-sm flex items-center justify-center gap-2 transition hover:brightness-105"
-            >
-              <span>Explore Free Trial</span>
-              <FaArrowUpRightFromSquare className="text-[10px]" />
-            </a>
-          </div>
+          <a
+            href="#sponsored"
+            onClick={(e) => e.preventDefault()}
+            className="w-full py-2 px-3 rounded-xl lime-cta-btn text-xs font-semibold font-mono tracking-wide shadow-sm flex items-center justify-center gap-1.5 transition hover:brightness-105"
+          >
+            <span>Explore Free Trial</span>
+            <FaArrowUpRightFromSquare className="text-[10px]" />
+          </a>
 
           {/* Micro Footer Notice */}
-          <p className="text-[10px] text-center text-slate-400 font-mono">
-            Trial Demo Ad • Slot: #{slotId}
+          <p className="text-[10px] text-center text-slate-400 font-mono truncate">
+            Trial Demo Ad • #{slotId}
           </p>
         </div>
 
         {/* Secondary Compact Notice Card */}
-        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left space-y-1">
-          <div className="text-[11px] font-bold text-slate-800">
+        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-left space-y-0.5">
+          <div className="text-[11px] font-semibold text-slate-800">
             Advertise with Onnesha
           </div>
-          <p className="text-[10px] text-slate-500 font-mono leading-relaxed">
-            Reach 120k+ software engineers, AI researchers, and technical architects.
+          <p className="text-[10px] text-slate-500 font-mono leading-snug">
+            Reach 120k+ software engineers, AI researchers, and architects.
           </p>
         </div>
       </div>

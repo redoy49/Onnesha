@@ -5,12 +5,29 @@ import { FaDribbble, FaXTwitter, FaLinkedinIn, FaBolt } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: "About Onnesha & Author Editorial Profile",
-  description: "Learn about the mission, engineering philosophy, and design system behind Onnesha.",
+  description:
+    "Learn about the mission, editorial focus (AI & Tech, Education, Islam, Narsingdi), and design system behind Onnesha.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Onnesha & Author Editorial Profile",
+    description:
+      "Learn about the mission, editorial focus, and design system behind Onnesha.",
+    url: "/about",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary",
+    title: "About Onnesha & Author Editorial Profile",
+    description:
+      "Learn about the mission, editorial focus, and design system behind Onnesha.",
+  },
 };
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
       <Header />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16 w-full space-y-10 text-left">
@@ -26,7 +43,7 @@ export default function AboutPage() {
               <span className="px-3.5 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-xs font-mono font-bold uppercase shadow-sm">
                 AUTHOR & RESEARCHER
               </span>
-              <h1 className="font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              <h1 className="font-bold text-3xl sm:text-4xl text-slate-800 tracking-tight">
                 {defaultAuthor.name}
               </h1>
               <p className="text-sm font-mono text-lime-800 font-bold">{defaultAuthor.role}</p>
@@ -42,7 +59,7 @@ export default function AboutPage() {
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
             >
               <FaXTwitter /> <span>Twitter</span>
             </a>
@@ -50,7 +67,7 @@ export default function AboutPage() {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
             >
               <FaLinkedinIn /> <span>LinkedIn</span>
             </a>
@@ -58,7 +75,7 @@ export default function AboutPage() {
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
             >
               <FaDribbble /> <span>Dribbble</span>
             </a>
@@ -72,7 +89,7 @@ export default function AboutPage() {
             THE ONNESHA MANIFESTO
           </div>
 
-          <h2 className="font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          <h2 className="font-bold text-2xl sm:text-3xl text-slate-800 tracking-tight">
             Bridging AI Augmentation, Modern 60-30-10 Design, and Systems Architecture
           </h2>
 
@@ -91,7 +108,7 @@ export default function AboutPage() {
 
         {/* Tech Stack Specs */}
         <section className="card-pastel-support rounded-2xl p-8 space-y-6">
-          <h3 className="font-bold text-xl text-slate-900 tracking-tight">
+          <h3 className="font-bold text-xl text-slate-800 tracking-tight">
             Platform Architecture & Multi-Model AI Engine
           </h3>
 

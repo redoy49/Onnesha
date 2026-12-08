@@ -14,7 +14,7 @@ export default function NotFound() {
           <span className="text-xs font-mono font-bold text-lime-800 uppercase tracking-widest">
             ERROR 404
           </span>
-          <h1 className="hero-title font-extrabold text-3xl sm:text-4xl text-slate-900">
+          <h1 className="hero-title font-semibold text-3xl sm:text-4xl text-slate-800">
             Dispatch Not Found
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">

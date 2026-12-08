@@ -5,25 +5,22 @@ import { clampTitleSafely, enforceTitleLengthWithAI, TITLE_MAX_CHARS, TITLE_MIN_
 
 // Topic-based curated Unsplash cover images for high-aesthetic rendering
 const CURATED_COVERS: Record<string, string[]> = {
-  "AI & Prompts": [
+  "AI & Tech": [
     "https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=1600",
-    "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1600",
-    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600",
-  ],
-  "Coding & Tech": [
     "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600",
-    "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600",
     "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600",
   ],
-  "UX Design": [
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600",
-    "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1600",
-    "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1600",
+  Education: [
+    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600",
+    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600",
   ],
-  "Web Development": [
-    "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600",
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600",
-    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1600",
+  Islam: [
+    "https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1600",
+    "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?q=80&w=1600",
+  ],
+  Narsingdi: [
+    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600",
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1600",
   ],
   default: [
     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600",

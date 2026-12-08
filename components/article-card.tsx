@@ -33,7 +33,7 @@ export function ArticleCard({
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               alt={article.title}
             />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-lime-400 text-slate-900 text-[10px] font-bold uppercase shadow-sm">
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
               {article.category}
             </span>
           </Link>
@@ -43,7 +43,7 @@ export function ArticleCard({
               <span>{article.date}</span> • <span>{article.readTime}</span>
             </div>
             <Link href={`/blog/${article.slug}`} className="block">
-              <h3 className="font-extrabold font-serif text-lg text-slate-900 group-hover:text-lime-700 transition-colors cursor-pointer line-clamp-2">
+              <h3 className="font-semibold font-serif text-lg text-slate-800 group-hover:text-lime-700 transition-colors cursor-pointer line-clamp-2">
                 {article.title}
               </h3>
             </Link>
@@ -101,7 +101,7 @@ export function ArticleCard({
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           alt={article.title}
         />
-        <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-900 text-[10px] font-bold uppercase shadow-sm">
+        <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
           {article.category}
         </span>
       </Link>
@@ -126,7 +126,7 @@ export function ArticleCard({
         </div>
 
         <Link href={`/blog/${article.slug}`} className="block">
-          <h3 className="font-extrabold font-serif text-lg sm:text-xl text-slate-900 group-hover:text-lime-700 transition-colors cursor-pointer line-clamp-2 leading-[1.25]">
+          <h3 className="font-semibold font-serif text-lg sm:text-xl text-slate-800 group-hover:text-lime-700 transition-colors cursor-pointer line-clamp-2 leading-[1.25]">
             {article.title}
           </h3>
         </Link>
@@ -147,7 +147,7 @@ export function ArticleCard({
           </div>
           <button
             onClick={() => onReadArticle(article)}
-            className="text-xs font-extrabold text-lime-700 hover:text-lime-800 flex items-center gap-1.5 hover:underline"
+            className="text-xs font-semibold text-lime-700 hover:text-lime-800 flex items-center gap-1.5 hover:underline"
             type="button"
           >
             <span>Read article</span>

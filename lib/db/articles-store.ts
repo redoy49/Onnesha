@@ -1,8 +1,17 @@
 import fs from "fs";
 import path from "path";
+import { unstable_cache, revalidateTag } from "next/cache";
 import { Article } from "@/types/article";
 import { initialArticles } from "@/lib/data/articles";
 import { neon } from "@neondatabase/serverless";
+
+function invalidateArticlesCache() {
+  try {
+    revalidateTag("articles", "max");
+  } catch {
+    // Safe no-op outside Next.js request/action context (e.g. CLI scripts)
+  }
+}
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const ARTICLES_FILE = path.join(DATA_DIR, "published-articles.json");
@@ -164,6 +173,88 @@ export async function getAllArticles(): Promise<Article[]> {
 }
 
 /**
+ * Lightweight article summary query for Home Feed & cards:
+ * Selects only card/filter columns (omits heavy body HTML, sources, and comments)
+ * so Server Component rendering is near-instant.
+ */
+export async function getArticleSummaries(): Promise<Article[]> {
+  const sql = getNeonClient();
+  let dynamicArticles: Article[] = [];
+
+  if (sql) {
+    try {
+      await ensureNeonTable(sql);
+      const rows = (await sql`
+        SELECT id, slug, title, category, read_time, author, author_avatar,
+               date, cover_image, excerpt, tags, likes, claps, bookmarked,
+               featured, status
+        FROM articles
+        ORDER BY created_at DESC
+      `) as any[];
+
+      dynamicArticles = rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        title: r.title,
+        category: r.category,
+        readTime: r.read_time || "6 MIN READ",
+        author: r.author || "Elena Rostova",
+        authorAvatar:
+          r.author_avatar ||
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
+        date: r.date,
+        coverImage: r.cover_image,
+        excerpt: r.excerpt,
+        body: "",
+        tags: Array.isArray(r.tags) ? r.tags : [],
+        likes: r.likes || 0,
+        claps: r.claps || 0,
+        bookmarked: Boolean(r.bookmarked),
+        featured: Boolean(r.featured),
+        comments: [],
+        status: r.status || "published",
+      }));
+    } catch (err) {
+      console.warn("Failed fetching summaries from Neon Postgres, using file fallback:", err);
+      dynamicArticles = readStoredArticles().map((a) => ({
+        ...a,
+        body: "",
+        sources: [],
+        comments: [],
+      }));
+    }
+  } else {
+    dynamicArticles = readStoredArticles().map((a) => ({
+      ...a,
+      body: "",
+      sources: [],
+      comments: [],
+    }));
+  }
+
+  const combinedMap = new Map<string | number, Article>();
+  initialArticles.forEach((a) => {
+    combinedMap.set(a.id, { ...a, body: "", sources: [], comments: [] });
+  });
+  dynamicArticles.forEach((a) => {
+    combinedMap.set(a.id, a);
+  });
+
+  const list = Array.from(combinedMap.values());
+  return list.sort((a, b) => {
+    const idA = typeof a.id === "number" ? a.id : parseInt(String(a.id).replace(/\D/g, "")) || 0;
+    const idB = typeof b.id === "number" ? b.id : parseInt(String(b.id).replace(/\D/g, "")) || 0;
+    return idB - idA;
+  });
+}
+
+export const getCachedArticleSummaries = unstable_cache(
+  getArticleSummaries,
+  ["article-summaries-v1"],
+  { tags: ["articles"], revalidate: 300 }
+);
+
+/**
  * Find an article by its unique slug (supports raw, decoded, and encoded UTF-8 slugs)
  */
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
@@ -271,6 +362,7 @@ export async function saveArticle(article: Article): Promise<Article> {
   }
 
   writeStoredArticles(stored);
+  invalidateArticlesCache();
   return article;
 }
 
@@ -292,6 +384,7 @@ export async function deleteArticle(id: number | string): Promise<boolean> {
   const stored = readStoredArticles();
   const filtered = stored.filter((a) => String(a.id) !== strId && a.slug !== strId);
   writeStoredArticles(filtered);
+  invalidateArticlesCache();
   return true;
 }
 
@@ -312,6 +405,7 @@ export async function deleteDraftArticles(): Promise<boolean> {
   const stored = readStoredArticles();
   const filtered = stored.filter((a) => a.status !== "draft");
   writeStoredArticles(filtered);
+  invalidateArticlesCache();
   return true;
 }
 
@@ -331,6 +425,7 @@ export async function clearAllArticles(): Promise<boolean> {
 
   memoryArticles = [];
   writeStoredArticles([]);
+  invalidateArticlesCache();
   return true;
 }
 

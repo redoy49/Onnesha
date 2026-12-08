@@ -138,7 +138,7 @@ Return STRICT JSON only:
 {
   "title": "৫০ থেকে ৬০ অক্ষরের মধ্যে আকর্ষণীয় বাংলা শিরোনাম",
   "latinSlug": "clean-english-seo-slug",
-  "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
+  "category": "AI & Tech | Education | Islam | Narsingdi",
   "narrativeAngle": "এই আর্টিকেলের নিজস্ব গল্প ও বলার ভঙ্গি",
   "openingHookType": "যেভাবে শুরু হবে (e.g., surprising stat, real production incident, bold question, crisp thesis)",
   "reasoning": "কেন এই ফরম্যাটটি বেছে নেওয়া হলো এবং কীভাবে এটি আগের পোস্টগুলো থেকে আলাদা",
@@ -168,7 +168,7 @@ Return STRICT JSON only:
 {
   "title": "50 to 60 char compelling headline",
   "latinSlug": "clean-english-seo-slug",
-  "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
+  "category": "AI & Tech | Education | Islam | Narsingdi",
   "narrativeAngle": "unique storytelling angle",
   "openingHookType": "how the opening hooks the reader",
   "reasoning": "why this custom format fits best and avoids repeating recent posts",
@@ -194,7 +194,7 @@ Return STRICT JSON only:
   return {
     title: safeTitle,
     latinSlug: parsed.latinSlug ? slugify(parsed.latinSlug) : slugify(topic),
-    category: parsed.category || "Coding & Tech",
+    category: parsed.category || "AI & Tech",
     narrativeAngle: parsed.narrativeAngle || "Adaptive editorial deep dive",
     openingHookType: parsed.openingHookType || "Direct insight opening",
     reasoning: parsed.reasoning || "Tailored dynamically to topic intent",
@@ -333,7 +333,7 @@ Return STRICT JSON with keys: title, excerpt, metaDescription, readTime, tags, b
     latinSlug: blueprint.latinSlug || slugify(finalTitle),
     excerpt: (parsed.excerpt || research.summary).slice(0, 165),
     metaDescription: (parsed.metaDescription || parsed.excerpt || research.summary).slice(0, 155),
-    category: blueprint.category || "Coding & Tech",
+    category: blueprint.category || "AI & Tech",
     readTime: parsed.readTime || calculateReadingTime(cleanBody),
     body: cleanBody,
     tags:

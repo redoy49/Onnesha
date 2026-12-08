@@ -17,7 +17,7 @@ export interface Article {
   id: number | string;
   slug: string;
   title: string;
-  category: "UX Design" | "AI & Prompts" | "Coding & Tech" | "Web Development" | "Brand Strategy" | "Marketing" | string;
+  category: "AI & Tech" | "Education" | "Islam" | "Narsingdi" | "UX Design" | "AI & Prompts" | "Coding & Tech" | "Web Development" | string;
   readTime: string;
   author: string;
   authorAvatar: string;
@@ -47,5 +47,5 @@ export interface Article {
   };
 }
 
-export type CategoryFilter = "All" | "AI & Prompts" | "Coding & Tech" | "UX Design" | "Web Development" | "Saved";
+export type CategoryFilter = "All" | "AI & Tech" | "Education" | "Islam" | "Narsingdi" | "Saved";
 export type LayoutMode = "list" | "grid";

@@ -135,7 +135,7 @@ Return STRICT JSON:
 {
   "selectedTopic": "৫০-৬০ অক্ষরের মধ্যে বাংলায় আকর্ষণীয় শিরোনাম",
   "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
+  "category": "AI & Tech | Education | Islam | Narsingdi",
   "primaryKeyword": "মূল কি-ওয়ার্ড (বাংলা ও ইংরেজি)",
   "reasoning": "কেন এই বিষয়টি বর্তমানে গুরুত্বপূর্ণ"
 }`
@@ -153,7 +153,7 @@ Return STRICT JSON:
 {
   "selectedTopic": "The exact 50-60 char topic headline",
   "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
+  "category": "AI & Tech | Education | Islam | Narsingdi",
   "primaryKeyword": "main seo keyword",
   "reasoning": "why this topic is timely"
 }`;
@@ -263,7 +263,7 @@ Return STRICT JSON:
       title: chosenTopic,
       latinSlug: suggestedSlug || slugify(chosenTopic),
       excerpt: "",
-      category: "Coding & Tech",
+      category: "AI & Tech",
       readTime: isBangla ? "৮ মিনিট পড়ার সময়" : "8 MIN READ",
       body: "",
       tags: ["Tech", "2026"],
@@ -300,7 +300,7 @@ Return STRICT JSON:
       title: chosenTopic,
       latinSlug: suggestedSlug || slugify(chosenTopic),
       excerpt: researchResult.summary.slice(0, 160),
-      category: "Coding & Tech",
+      category: "AI & Tech",
       readTime: isBangla ? "৮ মিনিট পড়ার সময়" : "8 MIN READ",
       body: "",
       tags: researchResult.suggestedKeywords.slice(0, 5),

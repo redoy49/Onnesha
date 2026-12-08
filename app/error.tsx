@@ -23,7 +23,7 @@ export default function ErrorBoundary({
         </div>
 
         <div className="space-y-2">
-          <h2 className="font-extrabold text-2xl text-slate-900">
+          <h2 className="font-semibold text-2xl text-slate-800">
             Something went wrong
           </h2>
           <p className="text-xs text-slate-600">
@@ -42,7 +42,7 @@ export default function ErrorBoundary({
           </button>
           <Link
             href="/"
-            className="px-6 py-2.5 rounded-full border border-slate-300 text-xs text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition w-full sm:w-auto text-center"
+            className="px-6 py-2.5 rounded-full border border-slate-300 text-xs text-slate-700 hover:text-slate-800 hover:bg-slate-100 transition w-full sm:w-auto text-center"
           >
             Return Home
           </Link>

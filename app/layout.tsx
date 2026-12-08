@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Roboto } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Footer } from "@/components/footer";
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 const solaimanLipi = localFont({
   src: [
@@ -28,36 +36,58 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Onnesha :: Next Generation AI-Powered Tech Blog",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Onnesha — AI & Tech, Education, Islam & Narsingdi",
+    template: "%s | Onnesha",
+  },
   description:
-    "A modern, production-ready personal blogging platform and tech publication featuring AI-assisted writing tools, high-contrast design systems, and deep software engineering dispatches.",
+    "Explore insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi — curated and published on Onnesha.",
   keywords: [
-    "AI Blogging",
-    "Next.js Blog",
-    "UX Design",
-    "Web Engineering",
-    "Prompt Engineering",
-    "Design Systems",
     "Onnesha",
+    "AI & Tech",
+    "Education",
+    "Islam",
+    "Narsingdi",
+    "Bangla Blog",
+    "Tech Blog Bangladesh",
+    "Next.js",
   ],
-  authors: [{ name: "Elena Rostova" }],
+  authors: [{ name: "Onnesha Editorial" }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/onnesha_logo.png",
     shortcut: "/onnesha_logo.png",
     apple: "/onnesha_logo.png",
   },
   openGraph: {
-    title: "Onnesha :: Next Generation Tech Blog",
-    description: "AI-Powered Personal Blog & Systems Architecture",
-    url: "https://onneshax.vercel.app",
+    title: "Onnesha — AI & Tech, Education, Islam & Narsingdi",
+    description:
+      "Insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi.",
+    url: siteUrl,
     siteName: "Onnesha",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200",
-        width: 1200,
-        height: 630,
-        alt: "Onnesha Blog Cover",
+        url: "/onnesha_logo.png",
+        width: 800,
+        height: 800,
+        alt: "Onnesha Editorial Publication",
       },
     ],
     locale: "bn_BD",
@@ -65,9 +95,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Onnesha :: Next Generation Tech Blog",
-    description: "AI-Powered Personal Blog & Systems Architecture",
-    images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200"],
+    title: "Onnesha — AI & Tech, Education, Islam & Narsingdi",
+    description:
+      "Insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi.",
+    images: ["/onnesha_logo.png"],
   },
 };
 
@@ -78,19 +109,34 @@ export default function RootLayout({
 }>) {
   const websiteJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Onnesha",
-    url: "https://onneshax.vercel.app",
-    description: "AI-Powered Personal Tech Blog & Systems Architecture",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://onneshax.vercel.app/?search={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: "Onnesha",
+        url: siteUrl,
+        inLanguage: ["bn-BD", "en-US"],
+        description:
+          "Insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi.",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${siteUrl}/?search={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "Organization",
+        name: "Onnesha",
+        url: siteUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/onnesha_logo.png`,
+        },
+      },
+    ],
   };
 
   return (
-    <html lang="bn" className={solaimanLipi.variable} suppressHydrationWarning>
+    <html lang="bn" className={`${roboto.variable} ${solaimanLipi.variable}`} suppressHydrationWarning>
       <head>
         {/* Guard against browser extensions (Bitdefender, Bypass Paywalls) injecting bis_skin_checked before React hydration */}
         <script

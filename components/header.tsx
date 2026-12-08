@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   FaMagnifyingGlass,
   FaLock,
@@ -28,13 +29,18 @@ export function Header({
   onCategorySelect,
   stickyMobile = true,
 }: HeaderProps) {
+  const router = useRouter();
   const { isAdmin, openAdminModal } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const handleNavClick = (category?: string) => {
-    if (category && onCategorySelect) {
-      onCategorySelect(category);
+    if (category) {
+      if (onCategorySelect) {
+        onCategorySelect(category);
+      } else {
+        router.push(category === "All" ? "/" : `/?category=${encodeURIComponent(category)}`);
+      }
     }
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
@@ -69,30 +75,44 @@ export function Header({
             />
           </div>
           <div className="flex items-center">
-            <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">
+            <span className="font-semibold text-base sm:text-lg tracking-tight text-slate-800">
               ONNESHA
             </span>
           </div>
         </Link>
 
-        {/* Desktop Central Navigation Links (About & Saved removed) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-bold tracking-wider uppercase text-slate-600">
-          <Link href="/" className="hover:text-lime-700 transition-colors">
+        {/* Desktop Central Navigation Links */}
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-normal text-slate-700">
+          <Link href="/" onClick={() => handleNavClick("All")} className="hover:text-lime-700 transition-colors">
             Home
           </Link>
           <button
-            onClick={() => handleNavClick("All")}
-            className="hover:text-lime-700 transition-colors uppercase font-bold"
+            onClick={() => handleNavClick("AI & Tech")}
+            className="hover:text-lime-700 transition-colors font-normal"
             type="button"
           >
-            Stories
+            AI &amp; Tech
           </button>
           <button
-            onClick={() => handleNavClick("AI & Prompts")}
-            className="hover:text-lime-700 transition-colors uppercase font-bold"
+            onClick={() => handleNavClick("Education")}
+            className="hover:text-lime-700 transition-colors font-normal"
             type="button"
           >
-            AI & Tech
+            Education
+          </button>
+          <button
+            onClick={() => handleNavClick("Islam")}
+            className="hover:text-lime-700 transition-colors font-normal"
+            type="button"
+          >
+            Islam
+          </button>
+          <button
+            onClick={() => handleNavClick("Narsingdi")}
+            className="hover:text-lime-700 transition-colors font-normal"
+            type="button"
+          >
+            Narsingdi
           </button>
         </nav>
 
@@ -105,7 +125,7 @@ export function Header({
               value={searchQuery}
               onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
               placeholder="Search stories..."
-              className="w-36 md:w-48 lg:w-56 bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 rounded-full py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100 transition-all"
+              className="w-36 md:w-48 lg:w-56 bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 rounded-full py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100 transition-all"
             />
             <FaMagnifyingGlass className="absolute left-2.5 top-2 text-slate-400 text-[11px]" />
           </div>
@@ -170,7 +190,7 @@ export function Header({
                 value={searchQuery}
                 onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
                 placeholder="Search stories..."
-                className="w-full bg-slate-100 border border-slate-200 rounded-xl py-2 pl-9 pr-3 text-base sm:text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-lime-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-xl py-2 pl-9 pr-3 text-base sm:text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-lime-500"
               />
               <FaMagnifyingGlass className="absolute left-3 top-3 text-slate-400 text-xs" />
             </div>
@@ -182,7 +202,7 @@ export function Header({
       {mobileMenuOpen && (
         <div className="md:hidden mt-2 pointer-events-auto">
           <div className="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-5 shadow-xl space-y-4 text-left">
-            <div className="flex flex-col space-y-1 text-sm font-bold uppercase tracking-wider text-slate-700">
+            <div className="flex flex-col space-y-1 text-sm font-normal text-slate-700">
               <Link
                 href="/"
                 onClick={() => handleNavClick("All")}
@@ -192,27 +212,35 @@ export function Header({
                 <FaArrowRight className="text-xs text-lime-700" />
               </Link>
               <button
-                onClick={() => handleNavClick("All")}
-                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left uppercase"
+                onClick={() => handleNavClick("AI & Tech")}
+                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left"
                 type="button"
               >
-                <span>All Stories</span>
+                <span>AI &amp; Tech</span>
                 <FaArrowRight className="text-xs text-lime-700" />
               </button>
               <button
-                onClick={() => handleNavClick("AI & Prompts")}
-                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left uppercase"
+                onClick={() => handleNavClick("Education")}
+                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left"
                 type="button"
               >
-                <span>AI & Prompts</span>
+                <span>Education</span>
                 <FaArrowRight className="text-xs text-lime-700" />
               </button>
               <button
-                onClick={() => handleNavClick("Web Development")}
-                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left uppercase"
+                onClick={() => handleNavClick("Islam")}
+                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left"
                 type="button"
               >
-                <span>Web Development</span>
+                <span>Islam</span>
+                <FaArrowRight className="text-xs text-lime-700" />
+              </button>
+              <button
+                onClick={() => handleNavClick("Narsingdi")}
+                className="p-2.5 rounded-xl hover:bg-lime-50 hover:text-lime-800 transition flex items-center justify-between text-left"
+                type="button"
+              >
+                <span>Narsingdi</span>
                 <FaArrowRight className="text-xs text-lime-700" />
               </button>
             </div>

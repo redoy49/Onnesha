@@ -15,12 +15,12 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
     <section id="heroSection" className="pt-6 sm:pt-8 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 text-left">
         <div className="max-w-3xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 border border-lime-300 text-lime-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 border border-lime-300 text-lime-900 text-xs font-medium uppercase tracking-wider shadow-sm">
             <span className="w-2 h-2 rounded-full bg-lime-600 animate-pulse"></span>
             FEATURED TECH DISPATCH
           </div>
           <Link href={`/blog/${featuredArticle.slug}`} className="block">
-            <h1 className="hero-title font-extrabold font-serif text-2xl sm:text-3xl lg:text-5xl leading-[1.1] text-slate-900 tracking-tight cursor-pointer hover:text-lime-700 transition-colors">
+            <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-[2.75rem] leading-[1.15] text-slate-800 tracking-tight cursor-pointer hover:text-lime-700 transition-colors">
               {featuredArticle.title}
             </h1>
           </Link>
@@ -35,12 +35,12 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
           />
           <div className="text-xs space-y-0.5">
             <p className="text-slate-500 font-mono">Editorial Dispatch</p>
-            <p className="font-bold text-slate-800">
+            <p className="font-medium text-slate-800">
               By {featuredArticle.author} • {featuredArticle.date}
             </p>
             <Link
               href={`/blog/${featuredArticle.slug}`}
-              className="text-lime-700 hover:text-lime-800 font-bold text-xs hover:underline flex items-center gap-1 transition-colors"
+              className="text-lime-700 hover:text-lime-800 font-medium text-xs hover:underline flex items-center gap-1 transition-colors"
             >
               Read full story <FaArrowRight className="text-[10px]" />
             </Link>
@@ -65,7 +65,7 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
           {/* Floating Glass Overlay Bar on Image */}
           <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+              <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-800 text-xs font-medium uppercase tracking-wider shadow-sm">
                 {featuredArticle.category}
               </span>
               {featuredArticle.tags.slice(0, 2).map((tag, i) => (

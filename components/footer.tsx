@@ -25,7 +25,7 @@ export function Footer() {
               />
             </div>
             <div>
-              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
+              <span className="font-semibold text-lg sm:text-xl tracking-tight text-slate-800">
                 ONNESHA
               </span>
               <p className="text-[11px] sm:text-xs text-slate-500 font-mono">
@@ -40,7 +40,7 @@ export function Footer() {
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-950 hover:border-lime-400 transition shadow-sm"
+              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition shadow-sm"
               title="Dribbble"
             >
               <FaDribbble className="text-sm" />
@@ -49,7 +49,7 @@ export function Footer() {
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-950 hover:border-lime-400 transition shadow-sm"
+              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition shadow-sm"
               title="X Social Network"
             >
               <FaXTwitter className="text-sm" />
@@ -58,7 +58,7 @@ export function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-950 hover:border-lime-400 transition shadow-sm"
+              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition shadow-sm"
               title="LinkedIn"
             >
               <FaLinkedinIn className="text-sm" />
@@ -67,7 +67,7 @@ export function Footer() {
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-950 hover:border-lime-400 transition shadow-sm"
+              className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition shadow-sm"
               title="Instagram"
             >
               <FaInstagram className="text-sm" />

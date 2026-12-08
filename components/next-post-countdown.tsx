@@ -109,7 +109,7 @@ export function NextPostCountdown({
   const minutesRemaining = Math.floor((secondsRemaining % 3600) / 60);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl card-pastel-primary text-slate-900 p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-2xl card-pastel-primary text-slate-800 p-6 sm:p-8">
       {/* Subtle light ambient glow */}
       <div
         className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-all duration-1000 ${
@@ -146,7 +146,7 @@ export function NextPostCountdown({
           </div>
 
           <div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800">
               Next Scheduled Post
             </h3>
             <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-xl leading-relaxed">
@@ -158,7 +158,7 @@ export function NextPostCountdown({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3.5 rounded-xl card-pastel-support">
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Time</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+              <div className="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
                 {timezone === "Asia/Dhaka" || timezone === "BST"
                   ? `${scheduleTime} Dhaka (BST)`
                   : `${scheduleTime} ${timezone}`}
@@ -166,7 +166,7 @@ export function NextPostCountdown({
             </div>
             <div className="p-3.5 rounded-xl card-pastel-support">
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Next Run</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+              <div className="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
                 {nextScheduledDateStr || "Calculating..."}
               </div>
             </div>
@@ -339,7 +339,7 @@ export function NextPostCountdown({
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-0.5">
                     REMAINING TIME
                   </span>
-                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-slate-900">
+                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-slate-800">
                     {formattedTime}
                   </span>
                   <span className="text-xs font-medium text-slate-500 mt-1">

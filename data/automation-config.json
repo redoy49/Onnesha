@@ -3,14 +3,14 @@
   "scheduleTime": "14:30",
   "timezone": "Asia/Dhaka",
   "language": "bn",
-  "niche": "Next-Gen Web Architecture, AI Engineering, Fullstack Performance, High-Contrast UI",
+  "niche": "AI & Tech, Education, Islam, and Narsingdi Local Guides in Bangla",
   "targetKeywords": [
-    "Next.js 15",
-    "সার্ভার অ্যাকশন (Server Actions)",
-    "AI Agent Workflows",
-    "ওয়েব পারফরম্যান্স (Web Performance)",
-    "TypeScript",
-    "ডিস্ট্রিবিউটেড সিস্টেম (Distributed Systems)"
+    "AI & Tech",
+    "Education & Learning",
+    "Islamic Lifestyle",
+    "Narsingdi Guide",
+    "Next.js",
+    "Productivity"
   ],
   "preferredEngine": "gemini",
   "researchProvider": "gemini-grounding",

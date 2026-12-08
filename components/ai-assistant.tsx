@@ -108,7 +108,7 @@ export function AiAssistant({
           type="button"
           disabled={isLoading}
           onClick={() => runAiAction("suggest-titles")}
-          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-950 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-800 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
           <FaLightbulb className="text-lime-700 text-[10px]" />
           <span>Suggest Titles</span>
@@ -118,7 +118,7 @@ export function AiAssistant({
           type="button"
           disabled={isLoading}
           onClick={() => runAiAction("generate-summary")}
-          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-950 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-800 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
           <FaAlignLeft className="text-lime-700 text-[10px]" />
           <span>Auto Summary</span>
@@ -128,7 +128,7 @@ export function AiAssistant({
           type="button"
           disabled={isLoading}
           onClick={() => runAiAction("generate-outline")}
-          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-950 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-800 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
           <FaListCheck className="text-lime-700 text-[10px]" />
           <span>Draft Outline</span>
@@ -138,7 +138,7 @@ export function AiAssistant({
           type="button"
           disabled={isLoading}
           onClick={() => runAiAction("improve-writing")}
-          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-950 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-800 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
           <FaWandMagicSparkles className="text-lime-700 text-[10px]" />
           <span>Polish Draft</span>
@@ -148,7 +148,7 @@ export function AiAssistant({
           type="button"
           disabled={isLoading}
           onClick={() => runAiAction("generate-seo")}
-          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-950 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-lime-400 text-slate-700 hover:text-slate-800 hover:bg-lime-50/60 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
           <FaTags className="text-lime-700 text-[10px]" />
           <span>SEO & Tags</span>
@@ -169,7 +169,7 @@ export function AiAssistant({
                   setSuggestedTitles([]);
                   showToast("Title applied!");
                 }}
-                className="w-full text-left text-xs p-2.5 rounded-xl bg-white hover:bg-lime-50/70 border border-slate-200 hover:border-lime-400 text-slate-800 hover:text-slate-950 transition shadow-sm flex items-center gap-2"
+                className="w-full text-left text-xs p-2.5 rounded-xl bg-white hover:bg-lime-50/70 border border-slate-200 hover:border-lime-400 text-slate-800 hover:text-slate-800 transition shadow-sm flex items-center gap-2"
               >
                 <FaArrowRight className="text-lime-700 text-[10px] shrink-0" />
                 <span>{t}</span>

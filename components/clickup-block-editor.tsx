@@ -597,7 +597,7 @@ export function ClickUpBlockEditor({
             value={aiWriteInstruction}
             onChange={(e) => setAiWriteInstruction(e.target.value)}
             placeholder="Describe the section you want AI Brain to write..."
-            className="flex-1 bg-white border border-lime-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-lime-600"
+            className="flex-1 bg-white border border-lime-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-lime-600"
           />
           <div className="flex items-center gap-2">
             <button
@@ -714,7 +714,7 @@ export function ClickUpBlockEditor({
 
           <div className="h-4 w-px bg-slate-700 mx-1" />
 
-          <div className="flex items-center gap-1 bg-lime-400 text-slate-950 rounded-full px-2 py-0.5 font-bold text-[11px]">
+          <div className="flex items-center gap-1 bg-lime-400 text-slate-800 rounded-full px-2 py-0.5 font-bold text-[11px]">
             <FaWandMagicSparkles className="text-[10px]" />
             <button
               type="button"
@@ -775,10 +775,10 @@ export function ClickUpBlockEditor({
                     className={`w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 transition ${
                       isAi
                         ? isSelected
-                          ? "bg-lime-200 text-slate-950"
-                          : "bg-lime-50 hover:bg-lime-100 text-slate-900"
+                          ? "bg-lime-200 text-slate-800"
+                          : "bg-lime-50 hover:bg-lime-100 text-slate-800"
                         : isSelected
-                        ? "bg-slate-100 text-slate-900"
+                        ? "bg-slate-100 text-slate-800"
                         : "hover:bg-slate-50 text-slate-800"
                     }`}
                   >

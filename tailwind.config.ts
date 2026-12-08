@@ -49,6 +49,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "var(--font-roboto)",
           "var(--font-solaiman-lipi)",
           "SolaimanLipi",
           "system-ui",
@@ -59,6 +60,7 @@ const config: Config = {
           "sans-serif",
         ],
         display: [
+          "var(--font-roboto)",
           "var(--font-solaiman-lipi)",
           "SolaimanLipi",
           "system-ui",
@@ -66,6 +68,7 @@ const config: Config = {
           "sans-serif",
         ],
         serif: [
+          "var(--font-roboto)",
           "var(--font-solaiman-lipi)",
           "SolaimanLipi",
           "Georgia",

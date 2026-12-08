@@ -28,7 +28,7 @@ export function MembershipTiers() {
       className="py-14 my-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-slate-200 text-left"
     >
       <div className="text-center space-y-3 mb-10">
-        <h2 className="font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+        <h2 className="font-semibold text-3xl sm:text-4xl text-slate-800 tracking-tight">
           Become an Onnesha member <br className="hidden sm:inline" />any way you prefer
         </h2>
         <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto">
@@ -45,7 +45,7 @@ export function MembershipTiers() {
             READER TIER (FREE)
           </span>
 
-          <h3 className="font-extrabold text-2xl text-slate-900">
+          <h3 className="font-semibold text-2xl text-slate-800">
             Award winning guides and articles to explore at your own pace
           </h3>
 
@@ -89,7 +89,7 @@ export function MembershipTiers() {
             ADMIN CREATOR TIER
           </span>
 
-          <h3 className="font-extrabold text-2xl text-slate-900">
+          <h3 className="font-semibold text-2xl text-slate-800">
             Generate and publish with ChatGPT, Claude, Gemini, Grok, Kimi, and DeepSeek
           </h3>
 

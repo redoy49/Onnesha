@@ -33,7 +33,7 @@ export function AdminLoginModal() {
               <FaUserShield />
             </div>
             <div>
-              <h2 className="font-extrabold text-lg text-slate-900">
+              <h2 className="font-semibold text-lg text-slate-800">
                 Admin Portal Access
               </h2>
               <p className="text-xs text-slate-500 font-mono">
@@ -43,7 +43,7 @@ export function AdminLoginModal() {
           </div>
           <button
             onClick={closeAdminModal}
-            className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition"
+            className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition"
             type="button"
           >
             <FaXmark className="text-sm" />
@@ -67,7 +67,7 @@ export function AdminLoginModal() {
               <Link
                 href="/dashboard"
                 onClick={closeAdminModal}
-                className="w-full py-3 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                className="w-full py-3 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 text-xs font-semibold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <FaWandMagicSparkles />
                 <span>Go to AI Admin Dashboard</span>
@@ -88,7 +88,7 @@ export function AdminLoginModal() {
           /* Reader Login View */
           <div className="space-y-5">
             <div className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-200">
-              <p className="font-semibold text-slate-900 mb-1 flex items-center gap-1.5">
+              <p className="font-semibold text-slate-800 mb-1 flex items-center gap-1.5">
                 <FaLock className="text-lime-700 text-xs" />
                 <span>Protected Publishing Controls</span>
               </p>
@@ -106,7 +106,7 @@ export function AdminLoginModal() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin secret key"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
                 />
               </div>
 

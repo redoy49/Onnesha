@@ -7,12 +7,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = await getAllArticles();
   const publishedArticles = all.filter((a) => a.status !== "draft");
 
-  const articleEntries = publishedArticles.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
+  const articleEntries = publishedArticles.map((post) => {
+    const parsedDate = Date.parse(post.date);
+    return {
+      url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
+      lastModified: Number.isNaN(parsedDate) ? new Date() : new Date(parsedDate),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    };
+  });
 
   return [
     {
@@ -26,12 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/write`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
     },
     ...articleEntries,
   ];

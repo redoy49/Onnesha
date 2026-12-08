@@ -79,7 +79,7 @@ export function CoverImagePicker({
             <FaImage />
           </span>
           <div>
-            <h3 className="text-sm font-extrabold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-800">
               Set Custom Cover Image
             </h3>
             <p className="text-[11px] text-slate-500">
@@ -107,8 +107,8 @@ export function CoverImagePicker({
           onClick={() => setActiveMode("upload")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
             activeMode === "upload"
-              ? "bg-lime-400 text-slate-900 shadow-sm"
-              : "text-slate-600 hover:text-slate-900"
+              ? "bg-lime-400 text-slate-800 shadow-sm"
+              : "text-slate-600 hover:text-slate-800"
           }`}
         >
           <FaUpload className="text-[10px]" />
@@ -119,8 +119,8 @@ export function CoverImagePicker({
           onClick={() => setActiveMode("url")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
             activeMode === "url"
-              ? "bg-lime-400 text-slate-900 shadow-sm"
-              : "text-slate-600 hover:text-slate-900"
+              ? "bg-lime-400 text-slate-800 shadow-sm"
+              : "text-slate-600 hover:text-slate-800"
           }`}
         >
           <FaLink className="text-[10px]" />
@@ -180,7 +180,7 @@ export function CoverImagePicker({
               value={urlInput}
               onChange={(e) => handleUrlPreview(e.target.value)}
               placeholder="https://images.unsplash.com/... or https://your-cdn.com/cover.webp"
-              className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-900 focus:outline-none focus:border-lime-500"
+              className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500"
             />
           </div>
           {previewUrl && (
