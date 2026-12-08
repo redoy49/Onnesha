@@ -57,7 +57,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
       date: getFormattedToday(),
       coverImage: finalImage,
       excerpt: excerpt.trim(),
-      body: `<div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-lg sm:text-xl font-medium leading-relaxed">${excerpt.trim()}</div><div class="text-lg text-slate-800 mt-4 space-y-4">${body
+      body: `<div class="my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-lg sm:text-xl font-medium leading-relaxed">${excerpt.trim()}</div><div class="text-lg text-slate-800 mt-4 space-y-4">${body
         .split("\n\n")
         .map((p) => `<p>${p.replace(/\n/g, "<br/>")}</p>`)
         .join("")}</div>`,
