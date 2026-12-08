@@ -234,7 +234,7 @@ export function ArticleEditorModal({
           </div>
 
           {/* Headline (50-60 Chars) + Metadata Row */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 space-y-4 shadow-sm">
+          <div className="card-pastel-primary rounded-2xl p-5 space-y-4">
             <div className="space-y-2">
               <label className="block text-[11px] font-mono font-bold text-slate-500 uppercase">
                 Headline (Target 50–60 Characters)

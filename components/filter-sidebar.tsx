@@ -27,7 +27,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
   return (
     <aside className="lg:col-span-3 space-y-8 text-left">
       {/* Quick Filters Widget */}
-      <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-5 shadow-sm">
+      <div className="card-pastel-support rounded-2xl p-6 space-y-5">
         <h3 className="font-extrabold text-sm uppercase tracking-wider text-slate-800 flex items-center gap-2">
           <FaSliders className="text-xs text-lime-700" /> Quick Filters
         </h3>
@@ -99,7 +99,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
       </div>
 
       {/* Gradient Spotlight Card */}
-      <div className="rounded-3xl p-6 bg-lime-50/80 border border-lime-300 space-y-3 shadow-sm">
+      <div className="rounded-2xl p-6 card-pastel-primary space-y-3">
         <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-900 text-[10px] font-bold uppercase tracking-wider shadow-sm">
           DISPATCH DIGEST
         </span>

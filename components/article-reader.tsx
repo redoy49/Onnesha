@@ -503,7 +503,7 @@ export function ArticleReader({
 
       {/* Headline (Inline Editable when Admin is in Edit Mode) */}
       {isEditingInline ? (
-        <div className="bg-white border-2 border-lime-400 rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div className="card-pastel-primary rounded-2xl p-4 sm:p-5 space-y-3">
           <textarea
             rows={2}
             value={editTitle}

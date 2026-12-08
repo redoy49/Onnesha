@@ -33,7 +33,7 @@ export default function WritePageRedirect() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Header />
       <main className="flex-1 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 space-y-6 shadow-md text-center">
+        <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-md text-center">
           <div className="w-16 h-16 rounded-3xl bg-lime-100 text-lime-800 border border-lime-300 flex items-center justify-center text-3xl mx-auto shadow-sm">
             <FaShieldHalved />
           </div>

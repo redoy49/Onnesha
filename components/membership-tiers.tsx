@@ -38,7 +38,7 @@ export function MembershipTiers() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Tier 1: Reader Tier */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all shadow-sm">
+        <div className="card-pastel-support rounded-2xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-lime-100/60 rounded-full blur-2xl pointer-events-none group-hover:bg-lime-200/60 transition-all" />
 
           <span className="px-3.5 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[11px] font-mono font-bold uppercase shadow-sm">
@@ -82,7 +82,7 @@ export function MembershipTiers() {
         </div>
 
         {/* Tier 2: Admin Creator Tier */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all shadow-sm">
+        <div className="card-pastel-primary rounded-2xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-lime-100/60 rounded-full blur-2xl pointer-events-none group-hover:bg-lime-200/60 transition-all" />
 
           <span className="px-3.5 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[11px] font-mono font-bold uppercase shadow-sm">

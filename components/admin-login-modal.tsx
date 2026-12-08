@@ -25,7 +25,7 @@ export function AdminLoginModal() {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+      <div className="card-pastel-support rounded-2xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl text-left">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div className="flex items-center gap-3">

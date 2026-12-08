@@ -525,7 +525,7 @@ export function ClickUpBlockEditor({
   return (
     <div
       ref={editorWrapperRef}
-      className="relative bg-white border border-slate-200 rounded-3xl shadow-sm p-4 sm:p-6 space-y-4 text-left"
+      className="relative card-pastel-support rounded-2xl p-4 sm:p-6 space-y-4 text-left"
     >
       {/* Top Quick Bar (Block Insert + AI Reformat + HTML Toggle) */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">

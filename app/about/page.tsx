@@ -15,7 +15,7 @@ export default function AboutPage() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16 w-full space-y-10 text-left">
         {/* Author Bio Header Card */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 space-y-6 relative overflow-hidden shadow-sm">
+        <div className="card-pastel-primary rounded-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <img
               src={defaultAuthor.avatar}
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </section>
 
         {/* Tech Stack Specs */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-8 space-y-6 shadow-sm">
+        <section className="card-pastel-support rounded-2xl p-8 space-y-6">
           <h3 className="font-bold text-xl text-slate-900 tracking-tight">
             Platform Architecture & Multi-Model AI Engine
           </h3>

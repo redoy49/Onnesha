@@ -445,7 +445,7 @@ export default function AdminDashboardPage() {
   if (!isAdmin) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4">
-        <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 space-y-6 shadow-xl text-center">
+        <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-xl text-center">
           <div className="w-14 h-14 rounded-2xl bg-lime-100 border border-lime-300 flex items-center justify-center mx-auto text-lime-900 text-2xl shadow-sm">
             <FaShieldHalved />
           </div>
