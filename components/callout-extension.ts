@@ -53,9 +53,9 @@ export const CalloutBox = Node.create({
   renderHTML({ HTMLAttributes }: { HTMLAttributes: Record<string, unknown> }) {
     const tone = (HTMLAttributes["data-callout-tone"] as CalloutTone) || "lime";
     const classMap: Record<CalloutTone, string> = {
-      lime: "my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-base sm:text-lg font-medium leading-relaxed",
-      slate: "my-6 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 shadow-sm leading-relaxed",
-      amber: "my-6 p-5 sm:p-6 rounded-2xl bg-amber-50 border-l-4 border-amber-400 shadow-sm text-slate-800 text-base leading-relaxed",
+      lime: "my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-base sm:text-lg font-medium leading-relaxed",
+      slate: "my-6 p-5 sm:p-6 rounded-2xl card-pastel-support text-slate-800 leading-relaxed",
+      amber: "my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-base leading-relaxed",
     };
 
     return [

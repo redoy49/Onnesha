@@ -109,7 +109,7 @@ export function NextPostCountdown({
   const minutesRemaining = Math.floor((secondsRemaining % 3600) / 60);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-white border border-slate-200 text-slate-900 p-6 sm:p-8 shadow-sm">
+    <div className="relative overflow-hidden rounded-2xl card-pastel-primary text-slate-900 p-6 sm:p-8">
       {/* Subtle light ambient glow */}
       <div
         className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-all duration-1000 ${
@@ -156,7 +156,7 @@ export function NextPostCountdown({
 
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div className="p-3.5 rounded-xl card-pastel-support">
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Time</div>
               <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
                 {timezone === "Asia/Dhaka" || timezone === "BST"
@@ -164,13 +164,13 @@ export function NextPostCountdown({
                   : `${scheduleTime} ${timezone}`}
               </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div className="p-3.5 rounded-xl card-pastel-support">
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Next Run</div>
               <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
                 {nextScheduledDateStr || "Calculating..."}
               </div>
             </div>
-            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-lime-50/70 border border-lime-200">
+            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-xl card-pastel-primary">
               <div className="text-[11px] font-mono uppercase tracking-wider text-lime-800">Target Length</div>
               <div className="text-sm sm:text-base font-bold text-lime-900 mt-0.5">
                 1,000 to 1,200+ Words

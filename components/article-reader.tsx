@@ -206,10 +206,12 @@ export function ArticleReader({
       .replace(/flowchart\s+(?:TD|LR|TB|BT)[\s\S]*?(?=(?:<h[1-6]|\n\n|$))/gi, "")
       .trim();
 
-    // Convert any legacy dark summary cards into crisp light cards
+    // Convert any legacy dark summary cards & left-strip callout cards into clean pastel gradient cards
     body = body
-      .replace(/bg-slate-900\/60/g, "bg-lime-50/80")
-      .replace(/border-lime-400\/30/g, "border-lime-300")
+      .replace(/bg-slate-900\/60/g, "card-pastel-primary")
+      .replace(/bg-lime-50(?:\/\d+)?\s+border-l-4\s+border-lime-500(?:\s+shadow-sm)?/g, "card-pastel-primary")
+      .replace(/border-l-4\s+border-lime-500/g, "")
+      .replace(/border-lime-400\/30/g, "")
       .replace(/text-slate-200/g, "text-slate-800")
       .replace(/text-lime-400/g, "text-lime-900");
 
@@ -683,7 +685,7 @@ export function ArticleReader({
       {/* Smart Non-Intrusive Research Dossier & Citations Drawer */}
       {article.sources && article.sources.length > 0 && (
         <section className="pt-6 border-t border-slate-200">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 transition shadow-sm hover:border-slate-300">
+          <div className="rounded-2xl card-pastel-support p-4 sm:p-5 transition hover:border-slate-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-lime-400 text-slate-900 flex items-center justify-center shrink-0 shadow-sm">
@@ -779,7 +781,7 @@ export function ArticleReader({
       </div>
 
       {/* Bottom Appreciation / Reaction Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-lime-50/70 border border-lime-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 my-8">
+      <div className="p-6 sm:p-8 rounded-2xl card-pastel-primary flex flex-col sm:flex-row items-center justify-between gap-6 my-8">
         <div className="space-y-1.5 text-center sm:text-left">
           <h4 className="font-extrabold text-base sm:text-lg text-slate-900">
             Enjoyed this technical dispatch?
@@ -811,7 +813,7 @@ export function ArticleReader({
       </div>
 
       {/* Author Profile Card */}
-      <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div className="p-6 rounded-2xl card-pastel-support flex flex-col sm:flex-row items-start sm:items-center gap-5">
         <img
           src={article.authorAvatar}
           alt={article.author}
@@ -851,7 +853,7 @@ export function ArticleReader({
               <Link
                 key={rel.id}
                 href={`/blog/${rel.slug}`}
-                className="group bg-white border border-slate-200 rounded-3xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between shadow-sm"
+                className="group card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 relative">

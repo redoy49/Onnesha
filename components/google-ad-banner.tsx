@@ -17,7 +17,7 @@ export function GoogleAdBanner({
   return (
     <aside className={`w-full space-y-4 ${className}`}>
       {/* Google Ads Container Wrapper */}
-      <div className="bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4 transition-all hover:border-slate-300">
+      <div className="card-pastel-support rounded-2xl p-4 sm:p-5 space-y-4 transition-all">
         {/* Google Ads Badge & Attribution Header */}
         <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-100 pb-2.5">
           <div className="flex items-center gap-1.5 font-bold tracking-wider uppercase text-slate-500">
@@ -31,7 +31,7 @@ export function GoogleAdBanner({
         </div>
 
         {/* Light Editorial Display Card */}
-        <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-gradient-to-br from-lime-50/70 via-white to-slate-50 text-slate-900 p-5 space-y-4">
+        <div className="relative rounded-xl overflow-hidden card-pastel-primary text-slate-900 p-5 space-y-4">
           {/* Top Brand Pill & Size Indicator */}
           <div className="flex items-center justify-between text-[10px] font-mono">
             <span className="px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-950 font-bold tracking-wider uppercase">

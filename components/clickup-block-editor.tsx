@@ -106,7 +106,7 @@ export function ClickUpBlockEditor({
         blockquote: {
           HTMLAttributes: {
             class:
-              "border-l-4 border-lime-500 pl-6 italic text-slate-800 my-6 py-3 bg-lime-50/70 rounded-r-2xl font-medium",
+              "card-pastel-support pl-6 pr-5 italic text-slate-800 my-6 py-4 rounded-2xl font-medium",
           },
         },
         link: {
@@ -799,7 +799,7 @@ export function ClickUpBlockEditor({
 
       {/* Inline AI Suggestion Preview Card */}
       {aiSuggestion && editor && (
-        <div className="p-4 rounded-2xl bg-white border-2 border-lime-400 shadow-lg space-y-3">
+        <div className="p-4 rounded-2xl card-pastel-primary space-y-3">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-950 text-[11px] font-bold">
               <FaWandMagicSparkles className="text-[10px]" />

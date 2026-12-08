@@ -69,7 +69,7 @@ export function CoverImagePicker({
 
   return (
     <div
-      className={`bg-white border border-slate-200 rounded-3xl shadow-xl text-left ${
+      className={`card-pastel-primary rounded-2xl text-left ${
         compact ? "p-4 sm:p-5 space-y-4" : "p-5 sm:p-6 space-y-4"
       }`}
     >

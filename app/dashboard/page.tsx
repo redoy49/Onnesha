@@ -570,7 +570,7 @@ export default function AdminDashboardPage() {
         {/* TAB 1: MANAGE POSTS & DRAFTS */}
         {/* ============================================================== */}
         {activeTab === "articles" && (
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
               <div>
                 <h2 className="font-bold text-xl text-slate-800">
@@ -678,7 +678,7 @@ export default function AdminDashboardPage() {
                       <div
                         key={article.id}
                         className={`py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-3.5 rounded-2xl transition ${
-                          isDraft ? "bg-amber-50/50 border border-amber-200/60 my-1.5" : "hover:bg-slate-50/80"
+                          isDraft ? "card-pastel-primary my-1.5" : "card-pastel-support my-1"
                         }`}
                       >
                         <div className="flex items-center gap-3.5 min-w-0 flex-1">
@@ -852,7 +852,7 @@ export default function AdminDashboardPage() {
             />
 
             {/* 1-Click Instant Own-Brain Post Generator Card */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h2 className="font-bold text-xl sm:text-2xl text-slate-800 tracking-tight flex items-center gap-2">
@@ -936,7 +936,7 @@ export default function AdminDashboardPage() {
 
               {/* Live Multi-Step Progress Tracker */}
               {(isRunningAutomation || automationProgressStep > 0) && (
-                <div className="p-6 rounded-3xl bg-white border border-lime-300 text-slate-900 shadow-sm space-y-4">
+                <div className="p-6 rounded-2xl card-pastel-primary text-slate-900 space-y-4">
                   <div className="flex items-center justify-between text-xs font-mono text-slate-500">
                     <span className="flex items-center gap-2 font-bold text-lime-800">
                       <FaSpinner className="animate-spin text-lime-600" />
@@ -966,7 +966,7 @@ export default function AdminDashboardPage() {
 
               {/* AI Editorial Brain Decision Summary */}
               {lastBrainDecision && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-lime-50 border border-lime-300 space-y-1.5 text-left">
+                <div className="p-4 sm:p-5 rounded-2xl card-pastel-primary space-y-1.5 text-left">
                   <div className="text-xs font-extrabold text-lime-950 flex items-center gap-2">
                     <FaWandMagicSparkles className="text-lime-700" />
                     <span>AI Editorial Brain Decision</span>
@@ -987,7 +987,7 @@ export default function AdminDashboardPage() {
             {/* Schedule Configuration Card & Activity Logs Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Schedule Settings (Clutter-Free) */}
-              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="lg:col-span-5 card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">
                     <FaGear className="text-lime-700" />
@@ -1116,7 +1116,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Right Column: Execution History & Research Audit Logs */}
-              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="lg:col-span-7 card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
                     <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">

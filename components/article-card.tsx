@@ -22,7 +22,7 @@ export function ArticleCard({
 
   if (layoutMode === "grid") {
     return (
-      <div className="bg-white border border-slate-200 rounded-3xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between group shadow-sm text-left">
+      <div className="card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between group text-left">
         <div className="space-y-4">
           <Link
             href={`/blog/${article.slug}`}
@@ -91,7 +91,7 @@ export function ArticleCard({
 
   // Default: List View
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col sm:flex-row items-center gap-6 group shadow-sm text-left">
+    <div className="card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col sm:flex-row items-center gap-6 group text-left">
       <Link
         href={`/blog/${article.slug}`}
         className="w-full sm:w-48 h-36 shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 block"

@@ -242,8 +242,8 @@ export async function writeBespokeFormattedArticle(options: {
       : "";
 
   const visualVocabulary = `AVAILABLE OPTIONAL VISUAL BLOCKS (Use ONLY the ones that fit your narrative; NEVER force unused blocks):
-- Lead/Insight Callout: <div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-lg font-medium leading-relaxed">...</div>
-- Pull Quote: <blockquote class="border-l-4 border-lime-500 pl-6 italic text-slate-800 my-7 py-3 bg-lime-50/60 rounded-r-2xl font-medium">...</blockquote>
+- Lead/Insight Callout: <div class="my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-lg font-medium leading-relaxed">...</div>
+- Pull Quote: <blockquote class="card-pastel-support pl-6 pr-5 italic text-slate-800 my-7 py-4 rounded-2xl font-medium">...</blockquote>
 - Section Headings: <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-10 mb-4 tracking-tight">...</h2> and <h3 class="text-xl font-bold text-slate-800 mt-6 mb-2">...</h3>
 - Body Paragraphs: <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">...</p>
 - Lists: <ul class="space-y-2 my-4 list-disc list-inside text-slate-700 text-base sm:text-lg">...</ul> or <ol class="space-y-2 my-4 list-decimal list-inside text-slate-700 text-base sm:text-lg">...</ol>
@@ -460,7 +460,7 @@ export async function runInlineBlockAiAction(options: {
       condense: "Make this tighter and punchier (~40% shorter) while keeping all concrete facts. Return clean HTML fragment.",
       expand: "Expand this with concrete depth, practical insight, and real engineering context. Return clean HTML fragment.",
       "reformat-callout":
-        'Transform this text into a crisp Onnesha highlight callout block: <div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-base sm:text-lg font-medium leading-relaxed">...</div>.',
+        'Transform this text into a crisp Onnesha highlight callout block: <div class="my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-base sm:text-lg font-medium leading-relaxed">...</div>.',
       "reformat-table":
         'Organize the points into a clean, light-mode comparison table (<div class="overflow-x-auto my-6 rounded-2xl border border-slate-200 bg-white shadow-sm"><table class="min-w-full border-collapse text-left text-sm text-slate-700">...</table></div>).',
       "write-section":
@@ -520,7 +520,7 @@ ${
   if (operation === "reformat-callout") {
     return {
       resultText: sanitizeEditorialHtml(
-        `<div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-base sm:text-lg font-medium leading-relaxed">${source}</div>`
+        `<div class="my-6 p-5 sm:p-6 rounded-2xl card-pastel-primary text-slate-800 text-base sm:text-lg font-medium leading-relaxed">${source}</div>`
       ),
       note: "Formatted as Onnesha Callout Card (offline fallback).",
     };
