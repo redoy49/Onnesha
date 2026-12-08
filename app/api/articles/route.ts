@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAllArticles, saveArticle } from "@/lib/db/articles-store";
+import { revalidatePath } from "next/cache";
+import { getAllArticles, saveArticle, updateArticleByIdOrSlug } from "@/lib/db/articles-store";
 import { Article } from "@/types/article";
+import { sanitizeEditorialHtml } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -29,9 +31,10 @@ export async function POST(req: NextRequest) {
     if (json && Array.isArray(json.articles)) {
       for (const a of json.articles) {
         if (a && a.title && a.body) {
-          await saveArticle(a);
+          await saveArticle({ ...a, body: sanitizeEditorialHtml(a.body) });
         }
       }
+      revalidatePath("/", "layout");
       return NextResponse.json({
         success: true,
         count: json.articles.length,
@@ -46,7 +49,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const saved = await saveArticle(body);
+    const saved = await saveArticle({ ...body, body: sanitizeEditorialHtml(body.body) });
+    revalidatePath("/", "layout");
+    revalidatePath(`/blog/${saved.slug}`, "page");
     return NextResponse.json({
       success: true,
       article: saved,
@@ -55,6 +60,55 @@ export async function POST(req: NextRequest) {
     console.error("POST /api/articles error:", err);
     return NextResponse.json(
       { success: false, error: "Failed to save article" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const json = (await req.json()) as {
+      idOrSlug?: string | number;
+      id?: string | number;
+      slug?: string;
+      patch?: Partial<Article>;
+    } & Partial<Article>;
+
+    const targetId = json?.idOrSlug ?? json?.id ?? json?.slug;
+    if (!targetId) {
+      return NextResponse.json(
+        { success: false, error: "Missing article id or slug" },
+        { status: 400 }
+      );
+    }
+
+    const rawPatch: Partial<Article> = json.patch ? { ...json.patch } : { ...json };
+    delete (rawPatch as any).idOrSlug;
+    delete (rawPatch as any).patch;
+
+    if (typeof rawPatch.body === "string") {
+      rawPatch.body = sanitizeEditorialHtml(rawPatch.body);
+    }
+
+    const updated = await updateArticleByIdOrSlug(targetId, rawPatch);
+    if (!updated) {
+      return NextResponse.json(
+        { success: false, error: "Article not found" },
+        { status: 404 }
+      );
+    }
+
+    revalidatePath("/", "layout");
+    revalidatePath(`/blog/${updated.slug}`, "page");
+
+    return NextResponse.json({
+      success: true,
+      article: updated,
+    });
+  } catch (err) {
+    console.error("PATCH /api/articles error:", err);
+    return NextResponse.json(
+      { success: false, error: "Failed to update article" },
       { status: 500 }
     );
   }

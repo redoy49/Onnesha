@@ -38,6 +38,9 @@ export interface Article {
   generatedBy?: string;
   rigorScore?: number;
   factChecked?: boolean;
+  editorialAngle?: string;
+  brainReasoning?: string;
+  coverCustomized?: boolean;
   socialSnippets?: {
     linkedin?: string;
     xThread?: string[];

@@ -1,5 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { ResearchSource } from "./researcher";
+import { extractJsonFromOutput } from "./editorial-brain-agent";
+import { clampTitleSafely, TITLE_MAX_CHARS, TITLE_MIN_CHARS } from "./title-utils";
 import { slugify, calculateReadingTime } from "@/lib/utils";
 
 export interface ManagedAgentRequest {
@@ -32,41 +34,6 @@ function countWords(htmlOrText: string): number {
 }
 
 /**
- * Robust JSON parser capable of extracting JSON from raw model output, markdown blocks,
- * or partially wrapped string output.
- */
-function extractJsonFromOutput(output: string): any {
-  if (!output || typeof output !== "string") {
-    throw new Error("Empty response received from agent.");
-  }
-
-  // 1. Direct parse attempt
-  try {
-    return JSON.parse(output.trim());
-  } catch {}
-
-  // 2. Strip ```json ... ``` code fences
-  const fenceMatch = output.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-  if (fenceMatch && fenceMatch[1]) {
-    try {
-      return JSON.parse(fenceMatch[1].trim());
-    } catch {}
-  }
-
-  // 3. Match innermost / outermost JSON object { ... }
-  const firstBrace = output.indexOf("{");
-  const lastBrace = output.lastIndexOf("}");
-  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-    const candidate = output.substring(firstBrace, lastBrace + 1);
-    try {
-      return JSON.parse(candidate);
-    } catch {}
-  }
-
-  throw new Error("Unable to parse structured JSON from Managed Agent output.");
-}
-
-/**
  * Execute Autonomous Deep Research & Blog Writing using Google Managed Agent
  * (Powered by @google/genai client.interactions.create with agent: "antigravity-preview-09-2026")
  */
@@ -96,17 +63,14 @@ TASK:
 3. Compare claims, verify important facts, performance metrics, token latency, and developer tooling.
 4. Write a comprehensive, high-quality, authoritative, SEO-friendly technical blog post in fluent, natural **Bangla (বাংলা)** (~${targetWordCount}+ words).
    - Use standard English technical terms in parentheses for clarity (e.g. সার্ভার অ্যাকশন (Server Actions), কনটেক্সট উইন্ডো (Context Window), টোকেন লেটেন্সি (Token Latency)).
-   - Include 1 compelling Bangla H1 title.
-   - Include a lead callout quote block (<div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-lg sm:text-xl font-medium leading-relaxed">...</div>).
-   - Include 4-5 major technical sections with <h2> in Bangla.
-   - Include at least 2 production-ready code blueprints (<pre class="bg-slate-900 border border-slate-800 rounded-2xl p-5 font-mono text-xs text-lime-300 overflow-x-auto shadow-md"><code>...</code></pre>).
-   - Include an in-depth latency and benchmark comparison table comparing the top models (<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200/90 bg-white shadow-sm"><table class="min-w-full border-collapse text-left text-sm text-slate-700">...</table></div> - NEVER use black background for tables).
-   - Include a Production Deployment & Verification Checklist with [OK] markers.
-   - Do NOT include any citations, external references, or source link sections inside the HTML body (citations are managed separately in structured metadata).
+   - Design your own bespoke editorial structure and narrative flow specifically for this topic (DO NOT copy a fixed template or force code blocks/tables/checklists unless they genuinely fit this topic).
+   - Title MUST be strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters (including spaces).
+   - Use Onnesha's clean light-mode Tailwind components organically where helpful (e.g. lime callout cards, blockquotes, structured headings, light tables if comparing, dark code blocks only if technical code is truly relevant).
+   - Do NOT include <h1> or any citations, external references, or source link sections inside the HTML body (citations are managed separately in structured metadata).
 
 Return ONLY a strict JSON object (NO markdown fences, NO preamble) matching this schema:
 {
-  "title": "বাংলায় আকর্ষণীয় মূল শিরোনাম",
+  "title": "৫০ থেকে ৬০ অক্ষরের মধ্যে বাংলায় আকর্ষণীয় শিরোনাম",
   "latinSlug": "clean-latin-slug-for-seo-url",
   "category": "Coding & Tech",
   "readTime": "৮ মিনিট পড়ার সময়",
@@ -125,7 +89,7 @@ TASK:
 1. Conduct exhaustive deep web research on: "${topic}".
 2. Gather, analyze, and cite between 20 to 50 relevant, authoritative technical sources (benchmarks, documentation, RFCs, GitHub repos).
 3. Synthesize findings, compare architectural metrics, and write a comprehensive, high-quality, publication-ready technical deep dive (~${targetWordCount}+ words) in English.
-4. Structure with H2 sections, lead quote callout, code blueprints, latency/benchmark table, and production checklist. Do NOT include any citations or source link sections inside the HTML body (citations are managed separately in structured metadata).
+4. Design an original, organic structure tailored to this topic (no cookie-cutter boilerplate; include code/tables only when genuinely useful). Keep "title" strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters. Do NOT include <h1> or citations inside the HTML body.
 
 Return ONLY a strict JSON object matching this schema:
 {
@@ -233,7 +197,7 @@ Return ONLY a strict JSON object matching this schema:
   onProgress?.(5, `Article ready (${wordCount} words, ${sourcesCount} citations). Finalizing...`, sourcesCount);
 
   return {
-    title: parsed.title || topic,
+    title: clampTitleSafely(parsed.title || topic, TITLE_MIN_CHARS, TITLE_MAX_CHARS),
     latinSlug: parsed.latinSlug ? slugify(parsed.latinSlug) : slugify(topic),
     excerpt: parsed.excerpt || parsed.summary?.slice(0, 160) || "Comprehensive technical analysis and benchmarks.",
     metaDescription: parsed.metaDescription || parsed.excerpt?.slice(0, 155) || "In-depth technical guide.",

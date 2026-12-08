@@ -22,11 +22,20 @@ import {
   FaBolt,
   FaCopy,
   FaClock,
+  FaPenToSquare,
+  FaImage,
+  FaSpinner,
 } from "react-icons/fa6";
 import { Article } from "@/types/article";
 import { useToast } from "./toast";
+import { useAuth } from "./auth-context";
 import { generateSocialDistribution } from "@/lib/ai/social-curator";
 import { GoogleAdBanner } from "./google-ad-banner";
+import { ClickUpBlockEditor } from "./clickup-block-editor";
+import { CoverImagePicker } from "./cover-image-picker";
+import { TitleLengthBadge } from "./title-length-badge";
+import { sanitizeEditorialHtml } from "@/lib/sanitize";
+import { calculateReadingTime } from "@/lib/utils";
 
 interface ArticleReaderProps {
   article: Article;
@@ -47,26 +56,134 @@ export function ArticleReader({
 }: ArticleReaderProps) {
   const router = useRouter();
   const { showToast } = useToast();
+  const { isAdmin, adminToken } = useAuth();
+  const [liveArticle, setLiveArticle] = useState<Article>(article);
   const [readingProgress, setReadingProgress] = useState(0);
   const [likes, setLikes] = useState(article.likes);
   const [claps, setClaps] = useState(article.claps || 0);
   const [isBookmarked, setIsBookmarked] = useState(article.bookmarked);
   const [copied, setCopied] = useState(false);
   const [isSourcesExpanded, setIsSourcesExpanded] = useState(false);
+
+  // ClickUp-style Inline Editing States (Admin Only)
+  const [isEditingInline, setIsEditingInline] = useState(false);
+  const [editTitle, setEditTitle] = useState(article.title);
+  const [editCoverImage, setEditCoverImage] = useState(article.coverImage);
+  const [editCoverCustomized, setEditCoverCustomized] = useState(Boolean(article.coverCustomized));
+  const [editBody, setEditBody] = useState(article.body);
+  const [editCategory, setEditCategory] = useState(article.category);
+  const [showInlineCoverPicker, setShowInlineCoverPicker] = useState(false);
+  const [isSavingInline, setIsSavingInline] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    setLiveArticle(article);
+    setEditTitle(article.title);
+    setEditCoverImage(article.coverImage);
+    setEditCoverCustomized(Boolean(article.coverCustomized));
+    setEditBody(article.body);
+    setEditCategory(article.category);
+  }, [article]);
+
+  // Allow opening directly in inline edit mode via /blog/[slug]?edit=1 when logged in as Admin
+  useEffect(() => {
+    if (isAdmin && typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("edit") === "1") {
+        setIsEditingInline(true);
+      }
+    }
+  }, [isAdmin]);
+
+  const handleSaveInlineEdits = async () => {
+    if (!editTitle.trim()) {
+      showToast("Title cannot be empty.");
+      return;
+    }
+
+    setIsSavingInline(true);
+    try {
+      const sanitizedBody = sanitizeEditorialHtml(editBody);
+      const newReadTime = calculateReadingTime(sanitizedBody);
+      const patch: Partial<Article> = {
+        title: editTitle.trim(),
+        coverImage: editCoverImage.trim() || liveArticle.coverImage,
+        coverCustomized: editCoverCustomized,
+        body: sanitizedBody,
+        category: editCategory,
+        readTime: newReadTime,
+      };
+
+      const res = await fetch("/api/articles", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken || ""}`,
+        },
+        body: JSON.stringify({
+          idOrSlug: liveArticle.slug || liveArticle.id,
+          patch,
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || "Failed to save inline edits");
+      }
+
+      const data = await res.json();
+      const savedArticle: Article = data.article || { ...liveArticle, ...patch };
+      setLiveArticle(savedArticle);
+      setIsEditingInline(false);
+      setShowInlineCoverPicker(false);
+
+      if (onUpdateArticle) {
+        onUpdateArticle(savedArticle);
+      }
+
+      try {
+        const cached = localStorage.getItem("onnesha-articles");
+        if (cached) {
+          const list: Article[] = JSON.parse(cached);
+          const updatedList = list.map((a) =>
+            a.slug === savedArticle.slug || String(a.id) === String(savedArticle.id) ? savedArticle : a
+          );
+          localStorage.setItem("onnesha-articles", JSON.stringify(updatedList));
+        }
+      } catch {}
+
+      showToast("Inline edits & cover image saved!");
+      router.refresh();
+    } catch (err: any) {
+      showToast(`Error saving changes: ${err?.message || String(err)}`);
+    } finally {
+      setIsSavingInline(false);
+    }
+  };
+
+  const handleCancelInlineEdits = () => {
+    setEditTitle(liveArticle.title);
+    setEditCoverImage(liveArticle.coverImage);
+    setEditCoverCustomized(Boolean(liveArticle.coverCustomized));
+    setEditBody(liveArticle.body);
+    setEditCategory(liveArticle.category);
+    setShowInlineCoverPicker(false);
+    setIsEditingInline(false);
+  };
+
   const handleCopySocialPost = async () => {
     try {
-      const socialPkg = article.socialSnippets?.linkedin
-        ? article.socialSnippets.linkedin
+      const socialPkg = liveArticle.socialSnippets?.linkedin
+        ? liveArticle.socialSnippets.linkedin
         : generateSocialDistribution(
-            article.title,
-            article.slug,
-            article.excerpt,
-            article.tags || ["Tech"],
-            article.sources?.length || 16,
-            article.rigorScore || 98
+            liveArticle.title,
+            liveArticle.slug,
+            liveArticle.excerpt,
+            liveArticle.tags || ["Tech"],
+            liveArticle.sources?.length || 16,
+            liveArticle.rigorScore || 98
           ).linkedinPost;
 
       await navigator.clipboard.writeText(socialPkg);
@@ -78,8 +195,8 @@ export function ArticleReader({
 
   // Sanitize and ensure responsive containers for embedded content
   const cleanBody = React.useMemo(() => {
-    if (!article.body) return "";
-    let body = article.body
+    if (!liveArticle.body) return "";
+    let body = sanitizeEditorialHtml(liveArticle.body)
       .replace(
         /<(?:h[1-6]|section|div)[^>]*>[\s\S]*?(?:তথ্যসূত্র|External Citations|Verified Multi-Page Citations|Verified External Citations|যাচাইকৃত রেফারেন্স|সাইটেশন)[\s\S]*$/i,
         ""
@@ -89,13 +206,20 @@ export function ArticleReader({
       .replace(/flowchart\s+(?:TD|LR|TB|BT)[\s\S]*?(?=(?:<h[1-6]|\n\n|$))/gi, "")
       .trim();
 
+    // Convert any legacy dark summary cards into crisp light cards
+    body = body
+      .replace(/bg-slate-900\/60/g, "bg-lime-50/80")
+      .replace(/border-lime-400\/30/g, "border-lime-300")
+      .replace(/text-slate-200/g, "text-slate-800")
+      .replace(/text-lime-400/g, "text-lime-900");
+
     // Responsive table auto-containment (prevents mobile page-width blowout)
     body = body.replace(/(<table[\s\S]*?<\/table>)/gi, (match) => {
       return `<div class="overflow-x-auto my-6 border border-slate-200 rounded-2xl shadow-sm">${match}</div>`;
     });
 
     return body;
-  }, [article.body]);
+  }, [liveArticle.body]);
 
   const getHostname = (url: string) => {
     try {
@@ -283,6 +407,55 @@ export function ArticleReader({
           {copied ? <FaCheck className="text-lime-700 text-xs" /> : <FaShareNodes className="text-xs" />}
         </button>
 
+        {/* Admin Inline Edit Controls (ClickUp-style live editor toggle) */}
+        {isAdmin && !isModal && (
+          <div className="flex items-center gap-1.5 mr-1">
+            {isEditingInline ? (
+              <>
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[11px] font-bold">
+                  <span className="w-2 h-2 rounded-full bg-lime-600 animate-pulse" />
+                  <span>Editing Inline</span>
+                </span>
+                <button
+                  type="button"
+                  disabled={isSavingInline}
+                  onClick={handleSaveInlineEdits}
+                  className="px-3.5 py-1.5 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                >
+                  {isSavingInline ? (
+                    <>
+                      <FaSpinner className="animate-spin text-xs" />
+                      <span>Saving...</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaCheck className="text-xs" />
+                      <span>Save Changes</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCancelInlineEdits}
+                  className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold"
+                >
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsEditingInline(true)}
+                className="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-300 text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
+                title="Edit post, cover image, and blocks inline"
+              >
+                <FaPenToSquare className="text-xs" />
+                <span>Edit Inline</span>
+              </button>
+            )}
+          </div>
+        )}
+
         {/* Close Button - Only in Modal Mode */}
         {isModal && (
           <button
@@ -303,18 +476,56 @@ export function ArticleReader({
     <div className="space-y-6 w-full text-left">
       {/* Category Pill and Read Time */}
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <span className="px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
-          {article.category}
-        </span>
+        {isEditingInline ? (
+          <select
+            value={editCategory}
+            onChange={(e) => setEditCategory(e.target.value)}
+            className="px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-400 text-xs font-mono font-bold uppercase tracking-wider focus:outline-none"
+          >
+            <option value="Coding & Tech">Coding &amp; Tech</option>
+            <option value="AI & Prompts">AI &amp; Prompts</option>
+            <option value="Web Development">Web Development</option>
+            <option value="UX Design">UX Design</option>
+            <option value="Brand Strategy">Brand Strategy</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        ) : (
+          <span className="px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
+            {liveArticle.category}
+          </span>
+        )}
         <span className="text-xs font-mono text-slate-500">
-          {article.readTime}
+          {liveArticle.readTime}
         </span>
       </div>
 
-      {/* Headline */}
-      <h1 className="hero-title font-extrabold font-serif text-2xl sm:text-3xl lg:text-5xl leading-[1.1] text-slate-900 tracking-tight break-words">
-        {article.title}
-      </h1>
+      {/* Headline (Inline Editable when Admin is in Edit Mode) */}
+      {isEditingInline ? (
+        <div className="bg-white border-2 border-lime-400 rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm">
+          <textarea
+            rows={2}
+            value={editTitle}
+            onChange={(e) => setEditTitle(e.target.value)}
+            placeholder="Write a compelling 50–60 char headline..."
+            className="w-full bg-transparent font-extrabold font-serif text-2xl sm:text-3xl lg:text-4xl leading-[1.15] text-slate-900 tracking-tight focus:outline-none resize-none"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <TitleLengthBadge
+              title={editTitle}
+              topicContext={liveArticle.excerpt || liveArticle.title}
+              onFitTitle={(fitted) => setEditTitle(fitted)}
+              onToast={showToast}
+            />
+            <span className="text-[11px] font-mono text-slate-400">
+              Inline Headline Editor
+            </span>
+          </div>
+        </div>
+      ) : (
+        <h1 className="hero-title font-extrabold font-serif text-2xl sm:text-3xl lg:text-5xl leading-[1.1] text-slate-900 tracking-tight break-words">
+          {liveArticle.title}
+        </h1>
+      )}
 
       {/* Author Info Row & Share Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-slate-200">
@@ -376,37 +587,72 @@ export function ArticleReader({
       </div>
 
       {/* Wide Curved Hero Visual Banner (Exact Match to Home Page HeroBanner) */}
-      <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 shadow-md block">
-        <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 relative overflow-hidden">
-          <img
-            src={article.coverImage}
-            alt={article.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-          />
-          {/* Subtle Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
+      <div className="space-y-4">
+        <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 shadow-md block">
+          <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 relative overflow-hidden">
+            <img
+              src={isEditingInline ? editCoverImage : liveArticle.coverImage}
+              alt={isEditingInline ? editTitle : liveArticle.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            {/* Subtle Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
 
-          {/* Floating Glass Overlay Bar on Image */}
-          <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-sm">
-                {article.category}
-              </span>
-              {article.tags.slice(0, 3).map((tag, i) => (
-                <span
-                  key={i}
-                  className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium border border-white/30"
-                >
-                  #{tag}
+            {/* Admin Inline Cover Change Trigger */}
+            {isAdmin && !isModal && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!isEditingInline) setIsEditingInline(true);
+                  setShowInlineCoverPicker((prev) => !prev);
+                }}
+                className="absolute top-4 right-4 sm:top-5 sm:right-5 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white border border-lime-400/75 text-xs font-bold flex items-center gap-2 shadow-lg transition"
+              >
+                <FaImage className="text-lime-400" />
+                <span>
+                  {showInlineCoverPicker
+                    ? "Close Cover Picker"
+                    : "Change Cover Image (Upload / URL)"}
                 </span>
-              ))}
-            </div>
+              </button>
+            )}
 
-            <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
-              <FaClock className="text-lime-400" /> {article.readTime}
+            {/* Floating Glass Overlay Bar on Image */}
+            <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+                  {isEditingInline ? editCategory : liveArticle.category}
+                </span>
+                {liveArticle.tags.slice(0, 3).map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium border border-white/30"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
+                <FaClock className="text-lime-400" /> {liveArticle.readTime}
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Inline Cover Image Upload / URL Picker Drawer */}
+        {isAdmin && showInlineCoverPicker && (
+          <CoverImagePicker
+            currentCover={editCoverImage}
+            onApplyCover={(newUrl, isCustom = true) => {
+              setEditCoverImage(newUrl);
+              setEditCoverCustomized(isCustom);
+              setShowInlineCoverPicker(false);
+              showToast("Cover selected! Click 'Save Changes' to publish update.");
+            }}
+            onCancel={() => setShowInlineCoverPicker(false)}
+          />
+        )}
       </div>
     </div>
   );
@@ -417,11 +663,22 @@ export function ArticleReader({
       {/* Sticky Companion Action Capsule */}
       {stickyBar}
 
-      {/* Article Body Content */}
-      <div
-        className="prose max-w-none font-serif text-slate-800 text-base leading-[1.85] font-normal space-y-6 pt-2 break-words"
-        dangerouslySetInnerHTML={{ __html: cleanBody }}
-      />
+      {/* Article Body Content (ClickUp Inline Editor vs Clean Reader) */}
+      {isEditingInline ? (
+        <ClickUpBlockEditor
+          value={editBody}
+          title={editTitle}
+          onChange={(html) => setEditBody(html)}
+          onTitleUpdate={(newTitle) => setEditTitle(newTitle)}
+          onToast={showToast}
+        />
+      ) : (
+        <div
+          ref={bodyRef}
+          className="prose max-w-none font-serif text-slate-800 text-base leading-[1.85] font-normal space-y-6 pt-2 break-words"
+          dangerouslySetInnerHTML={{ __html: cleanBody }}
+        />
+      )}
 
       {/* Smart Non-Intrusive Research Dossier & Citations Drawer */}
       {article.sources && article.sources.length > 0 && (
@@ -670,7 +927,7 @@ export function ArticleReader({
           Stories
         </Link>
         <span>/</span>
-        <span className="text-slate-900 font-bold">{article.category}</span>
+        <span className="text-slate-900 font-bold">{liveArticle.category}</span>
       </nav>
 
       {/* Top Full-Width Article Header & 21:9 Hero Image (Same width & format as Home Hero) */}

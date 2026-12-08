@@ -7,6 +7,8 @@ import { useToast } from "./toast";
 import { AiAssistant } from "./ai-assistant";
 import { Article } from "@/types/article";
 import { slugify, getFormattedToday, calculateReadingTime } from "@/lib/utils";
+import { TitleLengthBadge } from "./title-length-badge";
+import { CoverImagePicker } from "./cover-image-picker";
 import Link from "next/link";
 
 interface WriteModalProps {
@@ -24,6 +26,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
   const [excerpt, setExcerpt] = useState("");
   const [body, setBody] = useState("");
   const [tags, setTags] = useState("");
+  const [showCoverPicker, setShowCoverPicker] = useState(false);
 
   if (!isWriteModalOpen) return null;
 
@@ -135,8 +138,16 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Design Systems with Electric Lime Palette"
-              className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
             />
+            <div className="mt-2">
+              <TitleLengthBadge
+                title={title}
+                topicContext={category}
+                onFitTitle={(fitted) => setTitle(fitted)}
+                onToast={showToast}
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -145,7 +156,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
               >
                 <option value="UX Design">UX Design</option>
                 <option value="Brand Strategy">Brand Strategy</option>
@@ -165,20 +176,41 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
                 value={readTime}
                 onChange={(e) => setReadTime(e.target.value)}
                 placeholder="e.g. 5 MIN READ"
-                className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+                className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
               />
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-mono text-gray-300 light:text-slate-600 mb-1">COVER IMAGE URL</label>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="block text-xs font-mono text-gray-300 light:text-slate-600">COVER IMAGE (UPLOAD OR URL)</label>
+              <button
+                type="button"
+                onClick={() => setShowCoverPicker((prev) => !prev)}
+                className="text-[11px] font-bold text-lime-800 hover:underline"
+              >
+                {showCoverPicker ? "Hide Uploader" : "Upload Local Image"}
+              </button>
+            </div>
             <input
-              type="url"
+              type="text"
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
-              placeholder="https://images.unsplash.com/..."
-              className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+              placeholder="https://images.unsplash.com/... or upload image above"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
             />
+            {showCoverPicker && (
+              <CoverImagePicker
+                currentCover={coverImage}
+                onApplyCover={(url) => {
+                  setCoverImage(url);
+                  setShowCoverPicker(false);
+                  showToast("Cover image attached!");
+                }}
+                onCancel={() => setShowCoverPicker(false)}
+                compact
+              />
+            )}
           </div>
 
           <div>
@@ -189,7 +221,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               placeholder="Short preview teaser..."
-              className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
             />
           </div>
 
@@ -204,7 +236,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
                 setReadTime(calculateReadingTime(e.target.value));
               }}
               placeholder="Write your full story here or use the AI Assistant above..."
-              className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-2xl p-4 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime leading-relaxed"
+              className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-900 focus:outline-none focus:border-lime-500 leading-relaxed"
             />
           </div>
 
@@ -217,7 +249,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               value={tags}
               onChange={(e) => setTags(e.target.value)}
               placeholder="UX Design, Brand Strategy, Lime"
-              className="w-full bg-obsidian-surface light:bg-slate-50 border border-obsidian-border light:border-slate-300 rounded-full px-5 py-2.5 text-xs text-white light:text-slate-900 focus:outline-none focus:border-lime"
+              className="w-full bg-slate-50 border border-slate-200 rounded-full px-5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-lime-500"
             />
           </div>
 
@@ -225,7 +257,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
             <button
               type="button"
               onClick={closeWriteModal}
-              className="px-5 py-2 rounded-full border border-obsidian-border light:border-slate-300 text-xs text-gray-300 light:text-slate-600 hover:text-white light:hover:text-slate-900"
+              className="px-5 py-2 rounded-full border border-slate-200 text-slate-600 hover:text-white light:hover:text-slate-900"
             >
               Cancel
             </button>

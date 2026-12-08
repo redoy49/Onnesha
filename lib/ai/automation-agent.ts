@@ -2,21 +2,19 @@ import { Article } from "@/types/article";
 import { getAllArticles, isSlugOrTitleTaken, saveArticle } from "@/lib/db/articles-store";
 import { performWebResearch, ResearchResult, ResearchSource } from "./researcher";
 import { getAutomationConfig, appendAutomationLog, AutomationConfig } from "./automation-config";
-import { AI_ENGINES, AiProviderKey } from "./types";
-import {
-  ChatGPTProvider,
-  ClaudeProvider,
-  GeminiProvider,
-  GrokProvider,
-  KimiProvider,
-  DeepSeekProvider,
-  AIProvider,
-} from "./provider";
+import { AI_ENGINES } from "./types";
+import { resolveAnyAvailableProvider } from "./provider";
 import { slugify, getFormattedToday, calculateReadingTime } from "@/lib/utils";
-import { runGoogleManagedAgent } from "./managed-agent";
-import { applyDeterministicHumanizer, getHumanizerSystemGuidelines } from "./humanizer";
+import { applyDeterministicHumanizer } from "./humanizer";
 import { runAdversarialCriticReview } from "./critic-agent";
 import { generateSocialDistribution } from "./social-curator";
+import {
+  extractJsonFromOutput,
+  planEditorialArchitecture,
+  writeBespokeFormattedArticle,
+  selfCritiqueAndRefineBrain,
+} from "./editorial-brain-agent";
+import { clampTitleSafely, enforceTitleLengthWithAI, TITLE_MAX_CHARS, TITLE_MIN_CHARS } from "./title-utils";
 
 // Curated Unsplash images for technical themes
 const COVER_IMAGE_POOL = [
@@ -40,45 +38,6 @@ function getRandomCover(): string {
 function countWords(htmlOrText: string): number {
   const clean = htmlOrText.replace(/<[^>]*>/g, " ").replace(/[\s।]+/g, " ").trim();
   return clean ? clean.split(" ").length : 0;
-}
-
-function resolveProviderInstance(key: AiProviderKey): { provider: AIProvider | null; model: string } {
-  const engine = AI_ENGINES[key] || AI_ENGINES.gemini;
-
-  switch (key) {
-    case "chatgpt": {
-      const apiKey = process.env.OPENAI_API_KEY;
-      if (apiKey) return { provider: new ChatGPTProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-    case "claude": {
-      const apiKey = process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY;
-      if (apiKey) return { provider: new ClaudeProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-    case "gemini": {
-      const apiKey = process.env.GEMINI_API_KEY;
-      if (apiKey) return { provider: new GeminiProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-    case "grok": {
-      const apiKey = process.env.GROK_API_KEY || process.env.XAI_API_KEY;
-      if (apiKey) return { provider: new GrokProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-    case "kimi": {
-      const apiKey = process.env.KIMI_API_KEY || process.env.MOONSHOT_API_KEY;
-      if (apiKey) return { provider: new KimiProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-    case "deepseek": {
-      const apiKey = process.env.DEEPSEEK_API_KEY;
-      if (apiKey) return { provider: new DeepSeekProvider(apiKey, engine.defaultModel), model: engine.defaultModel };
-      break;
-    }
-  }
-
-  return { provider: null, model: engine.defaultModel };
 }
 
 export interface PipelineExecutionResult {
@@ -149,6 +108,8 @@ export async function runAutomatedPublishingPipeline(
     const existingTitles = existingArticles.map((a) => a.title);
     const existingSlugs = existingArticles.map((a) => a.slug);
 
+    const resolvedEngine = resolveAnyAvailableProvider(config.preferredEngine, customApiKey);
+
     // =========================================================================
     // STEP 1: TOPIC SELECTION (Explicit Custom Topic vs Autonomous Ideation)
     // =========================================================================
@@ -156,7 +117,7 @@ export async function runAutomatedPublishingPipeline(
       chosenTopic = customTopic.trim();
       suggestedSlug = slugify(chosenTopic);
     } else {
-      const { provider } = resolveProviderInstance(config.preferredEngine);
+      const { provider } = resolvedEngine;
 
       if (provider) {
         const topicPrompt = isBangla
@@ -169,9 +130,10 @@ ${existingTitles.slice(0, 15).map((t) => `- ${t}`).join("\n")}
 
 ২০২৬ সালের জন্য ৩টি অত্যন্ত সময়োপযোগী এবং উচ্চ-চাহিদাসম্পন্ন প্রযুক্তিগত বিষয় তৈরি করুন সম্পূর্ণ বাংলায়।
 ডেভেলপারদের জন্য সর্বাধিক উপযোগী ১টি বিষয় নির্বাচন করুন।
+গুরুত্বপূর্ণ: selectedTopic অবশ্যই ${TITLE_MIN_CHARS} থেকে ${TITLE_MAX_CHARS} অক্ষরের (characters) মধ্যে হতে হবে।
 Return STRICT JSON:
 {
-  "selectedTopic": "বাংলায় মূল আকর্ষণীয় শিরোনাম",
+  "selectedTopic": "৫০-৬০ অক্ষরের মধ্যে বাংলায় আকর্ষণীয় শিরোনাম",
   "latinSlug": "clean-latin-slug-for-seo-url",
   "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
   "primaryKeyword": "মূল কি-ওয়ার্ড (বাংলা ও ইংরেজি)",
@@ -186,9 +148,10 @@ ${existingTitles.slice(0, 15).map((t) => `- ${t}`).join("\n")}
 
 Generate 3 timely, high-impact technical blog topics for 2026 that have NOT been covered yet.
 Select the single best topic with the highest developer value and search intent.
+IMPORTANT: selectedTopic MUST be strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters.
 Return STRICT JSON:
 {
-  "selectedTopic": "The exact topic headline",
+  "selectedTopic": "The exact 50-60 char topic headline",
   "latinSlug": "clean-latin-slug-for-seo-url",
   "category": "Coding & Tech | AI & Prompts | UX Design | Web Development",
   "primaryKeyword": "main seo keyword",
@@ -197,10 +160,14 @@ Return STRICT JSON:
 
         try {
           const topicRaw = await provider.generateText(topicPrompt);
-          const clean = topicRaw.replace(/```json\n?|\n?```/g, "").trim();
-          const parsed = JSON.parse(clean);
+          const parsed = extractJsonFromOutput(topicRaw);
           if (parsed.selectedTopic && !existingTitles.includes(parsed.selectedTopic)) {
-            chosenTopic = parsed.selectedTopic;
+            chosenTopic = await enforceTitleLengthWithAI(
+              parsed.selectedTopic,
+              config.niche,
+              provider,
+              isBangla ? "bn" : "en"
+            );
             if (parsed.latinSlug) suggestedSlug = slugify(parsed.latinSlug);
           }
         } catch (err) {
@@ -214,67 +181,67 @@ Return STRICT JSON:
       if (isBangla) {
         const BANGLA_CANDIDATE_TOPICS = [
           {
-            title: "নেক্সট.জেএস ১৫ সার্ভার অ্যাকশন এবং ডিস্ট্রিবিউটেড স্টেট ম্যানেজমেন্ট গাইড",
+            title: "নেক্সট.জেএস ১৫ সার্ভার অ্যাকশন ও ডিস্ট্রিবিউটেড স্টেট",
             slug: "nextjs-15-server-actions-distributed-state-bangla",
           },
           {
-            title: "ডিপসিক R1 বনাম ক্লড ৩.৫ সনেট: এন্টারপ্রাইজ রিজনিং ও পারফরম্যান্স বেঞ্চমার্ক",
+            title: "ডিপসিক R1 বনাম ক্লড ৩.৫: এআই রিজনিং বেঞ্চমার্ক গাইড",
             slug: "deepseek-r1-vs-claude-35-sonnet-reasoning-benchmarks-bangla",
           },
           {
-            title: "ওয়েব প্ল্যাটফর্মে অটোনোমাস এআই এজেন্টস: ২০২৬ সালের প্রডাকশন আর্কিটেকচার",
+            title: "ওয়েব প্ল্যাটফর্মে অটোনোমাস এআই এজেন্টস প্রডাকশন গাইড",
             slug: "autonomous-ai-agents-production-architecture-bangla",
           },
           {
-            title: "ওয়েবঅ্যাসেম্বলি এবং WebGPU: ব্রাউজারে উচ্চগতির মেশিন লার্নিং কম্পিউটিং",
+            title: "ওয়েবঅ্যাসেম্বলি ও WebGPU দিয়ে ব্রাউজারে এআই কম্পিউটিং",
             slug: "webassembly-webgpu-browser-compute-bangla-guide",
           },
           {
-            title: "জিরো-রানটাইম সিএসএস এবং আধুনিক হাই-কনট্রাস্ট ইউজার ইন্টারফেস ডিজাইন",
+            title: "জিরো-রানটাইম সিএসএস ও আধুনিক হাই-কনট্রাস্ট ইউআই ডিজাইন",
             slug: "zero-runtime-css-high-contrast-ui-bangla",
           },
         ];
 
         for (const candidate of BANGLA_CANDIDATE_TOPICS) {
           if (!existingTitles.includes(candidate.title)) {
-            chosenTopic = candidate.title;
+            chosenTopic = clampTitleSafely(candidate.title);
             suggestedSlug = candidate.slug;
             break;
           }
         }
         if (!chosenTopic) {
-          chosenTopic = `আধুনিক ওয়েব ইঞ্জিনিয়ারিং ও এআই আর্কিটেকচার: পর্ব ${existingArticles.length + 1}`;
+          chosenTopic = clampTitleSafely(`আধুনিক ওয়েব ও এআই আর্কিটেকচার: পর্ব ${existingArticles.length + 1}`);
           suggestedSlug = `modern-web-engineering-ai-architecture-part-${existingArticles.length + 1}`;
         }
       } else {
         const ENGLISH_CANDIDATES = [
           {
-            title: "Distributed State & Server Actions in Next.js 15 App Router",
+            title: "Distributed State and Server Actions in Next.js 15 App",
             slug: "distributed-state-server-actions-nextjs-15",
           },
           {
-            title: "DeepSeek-R1 vs Claude 3.5 Sonnet: Enterprise Reasoning Benchmarks",
+            title: "DeepSeek-R1 vs Claude 3.5: Enterprise Reasoning Guide",
             slug: "deepseek-r1-vs-claude-35-sonnet-enterprise-benchmarks",
           },
           {
-            title: "Autonomous Multi-Agent Orchestration Patterns with Tool-Calling",
+            title: "Autonomous Multi-Agent Orchestration With Tool Calling",
             slug: "autonomous-multi-agent-orchestration-patterns",
           },
           {
-            title: "WebAssembly and WebGPU: Client-Side Machine Learning in 2026",
+            title: "WebAssembly and WebGPU for Client-Side ML in 2026",
             slug: "webassembly-webgpu-client-side-ml-2026",
           },
         ];
 
         for (const candidate of ENGLISH_CANDIDATES) {
           if (!existingTitles.includes(candidate.title)) {
-            chosenTopic = candidate.title;
+            chosenTopic = clampTitleSafely(candidate.title);
             suggestedSlug = candidate.slug;
             break;
           }
         }
         if (!chosenTopic) {
-          chosenTopic = `Architecting Scalable AI Workflows in 2026: Part ${existingArticles.length + 1}`;
+          chosenTopic = clampTitleSafely(`Architecting Scalable AI Workflows in 2026: Part ${existingArticles.length + 1}`);
           suggestedSlug = `architecting-scalable-ai-workflows-part-${existingArticles.length + 1}`;
         }
       }
@@ -329,13 +296,6 @@ Return STRICT JSON:
       .slice(0, 3)
       .map((a) => ({ title: a.title, slug: a.slug }));
 
-    const internalLinksText =
-      internalLinkCandidates.length > 0
-        ? `Naturally integrate internal links to these existing articles where relevant:\n${internalLinkCandidates
-            .map((c) => `- [${c.title}](/blog/${c.slug})`)
-            .join("\n")}`
-        : "";
-
     articleData = {
       title: chosenTopic,
       latinSlug: suggestedSlug || slugify(chosenTopic),
@@ -347,76 +307,63 @@ Return STRICT JSON:
       metaDescription: researchResult.summary.slice(0, 155),
     };
 
-    const { provider } = resolveProviderInstance(config.preferredEngine);
+    let editorialAngle = "";
+    let brainReasoning = "";
+    const { provider, key: activeEngineKey } = resolvedEngine;
+
     if (provider) {
-      const humanizerRules = getHumanizerSystemGuidelines(isBangla ? "bn" : "en");
-      const writingPrompt = isBangla
-        ? `You are an elite Lead Systems Architect writing for Onnesha (একটি আধুনিক টেকনোলজিক্যাল পাবলিকেশন).
-Write an authoritative, highly comprehensive technical deep dive (~1,400+ words) strictly in fluent, natural, professional **Bangla (বাংলা)** on:
-TOPIC: "${chosenTopic}"
-
-${humanizerRules}
-
-GOOGLE 1ST-PAGE RANKING SEO REQUIREMENTS:
-1. **Quick Answer Capsule (Targeting Google Featured Snippets / Position 0)**:
-   Include a high-visibility summary card right after the intro:
-   <div class="my-6 p-5 rounded-2xl bg-slate-900/60 border border-lime-400/30 text-slate-200">
-     <h3 class="text-lime-400 font-bold text-base mb-2">সংক্ষেপিত উত্তর (Quick Executive Summary):</h3>
-     <p class="leading-relaxed">৩-৪ বাক্যে মূল প্রশ্নের সরাসরি, দ্ব্যর্থহীন টেকনিক্যাল উত্তর দিন।</p>
-   </div>
-2. **Semantic Structure**: Single compelling Bangla H1, 4-5 major H2 sections, and H3 subheadings with clear keywords.
-3. **Preserve English Technical Terms**: Write natural Bangla prose with standard English terminology in brackets (e.g., সার্ভার অ্যাকশন (Server Actions), কনটেক্সট উইন্ডো (Context Window)).
-4. **Code Blueprints**: Include at least 2 production-ready code examples with clean syntax highlighting:
-   <pre class="bg-slate-900 border border-slate-800 rounded-2xl p-5 font-mono text-xs text-lime-300 overflow-x-auto my-6"><code>...</code></pre>
-5. **Comparison & Benchmark Table**: Include a 2026 performance comparison table in a clean, light container (<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200/90 bg-white shadow-sm"><table class="min-w-full border-collapse text-left text-sm text-slate-700">...</table></div> - NEVER use black background for tables).
-6. **Clean Content Flow**: Focus strictly on deep editorial content (problem space, architecture, code patterns, benchmarks, production checklist, and actionable takeaways). Do NOT write or append any citations, external references, or source links section inside the HTML body (citations are managed separately in structured metadata).
-
-RESEARCH CONTEXT & FACTS FROM TINYFISH (Page 0 + Page 1):
-- Summary: ${researchResult.summary}
-- Key Findings: ${researchResult.keyFindings.join(" | ")}
-- Verified Facts: ${researchResult.verifiedFacts.join(" | ")}
-- Top Indexed Sources: ${researchResult.sources
-            .slice(0, 15)
-            .map((s) => `${s.title} (${s.url})`)
-            .join(", ")}
-${internalLinksText}
-
-Return STRICT JSON with keys:
-{
-  "title": "বাংলায় আকর্ষণীয় ও এসইও ফ্রেন্ডলি শিরোনাম",
-  "latinSlug": "clean-latin-slug-for-seo-url",
-  "excerpt": "বাংলায় মেটা সারাংশ (150-160 characters)",
-  "metaDescription": "এসইও মেটা ডেসক্রিপশন (140-155 characters)",
-  "category": "Coding & Tech",
-  "readTime": "৮ মিনিট পড়ার সময়",
-  "body": "সম্পূর্ণ এইচটিএমএল (HTML) আর্টিকেলের বডি...",
-  "tags": ["Coding", "2026", "Tech", "Benchmarks"]
-}`
-        : `You are an elite Systems Architect writing for Onnesha.
-Write an authoritative, publication-ready technical deep dive (~1,400+ words) on: "${chosenTopic}".
-${humanizerRules}
-Include Position 0 Quick Answer Capsule, structured H2 sections, code blueprints, 2026 benchmark comparison table, and multi-page citation links.
-Return STRICT JSON with keys: title, latinSlug, excerpt, metaDescription, category, readTime, body, tags.`;
-
       try {
-        const generatedRaw = await provider.generateText(writingPrompt);
-        const clean = generatedRaw.replace(/```json\n?|\n?```/g, "").trim();
-        const parsed = JSON.parse(clean);
+        onProgress?.(
+          2,
+          `Own-Brain Agent inspecting last 5 posts & designing bespoke structure (No static template)...`,
+          finalSources.length
+        );
 
-        if (parsed.title && parsed.body) {
-          articleData = {
-            title: parsed.title,
-            latinSlug: parsed.latinSlug ? slugify(parsed.latinSlug) : suggestedSlug || slugify(parsed.title),
-            excerpt: parsed.excerpt || articleData.excerpt,
-            metaDescription: parsed.metaDescription || parsed.excerpt?.slice(0, 155),
-            category: parsed.category || "Coding & Tech",
-            readTime: parsed.readTime || calculateReadingTime(parsed.body),
-            body: parsed.body,
-            tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : articleData.tags,
-          };
-        }
+        const blueprint = await planEditorialArchitecture({
+          topic: chosenTopic,
+          research: researchResult,
+          recentArticles: existingArticles,
+          provider,
+          language: isBangla ? "bn" : "en",
+        });
+
+        editorialAngle = blueprint.narrativeAngle;
+        brainReasoning = blueprint.reasoning;
+
+        onProgress?.(
+          3,
+          `Bespoke Writer drafting "${blueprint.narrativeAngle}" & running self-critique pass...`,
+          finalSources.length
+        );
+
+        let brainDraft = await writeBespokeFormattedArticle({
+          topic: chosenTopic,
+          blueprint,
+          research: researchResult,
+          internalLinks: internalLinkCandidates,
+          targetWordCount: config.targetWordCount || 1200,
+          provider,
+          language: isBangla ? "bn" : "en",
+        });
+
+        brainDraft = await selfCritiqueAndRefineBrain({
+          article: brainDraft,
+          provider,
+          language: isBangla ? "bn" : "en",
+        });
+
+        articleData = {
+          title: brainDraft.title,
+          latinSlug: brainDraft.latinSlug || suggestedSlug || slugify(brainDraft.title),
+          excerpt: brainDraft.excerpt || articleData.excerpt,
+          metaDescription: brainDraft.metaDescription || brainDraft.excerpt.slice(0, 155),
+          category: brainDraft.category || "Coding & Tech",
+          readTime: brainDraft.readTime || calculateReadingTime(brainDraft.body),
+          body: brainDraft.body,
+          tags: brainDraft.tags.length > 0 ? brainDraft.tags : articleData.tags,
+        };
       } catch (genErr) {
-        console.warn("AI generation error, engaging high-resilience long-form generator:", genErr);
+        console.warn("Own-Brain AI generation error, engaging high-resilience fallback:", genErr);
       }
     }
 
@@ -435,15 +382,26 @@ Return STRICT JSON with keys: title, latinSlug, excerpt, metaDescription, catego
             researchResult,
             internalLinkCandidates
           );
-      articleData = generated;
+      articleData = {
+        ...generated,
+        title: clampTitleSafely(generated.title),
+      };
     }
+
+    // Final deterministic guard ensuring title stays strictly 50-60 characters
+    articleData.title = await enforceTitleLengthWithAI(
+      articleData.title,
+      chosenTopic,
+      provider,
+      isBangla ? "bn" : "en"
+    );
 
     // =========================================================================
     // STEP 3: HUMANIZER POST-PROCESSING PASS (Anti-AI Cliché Filter)
     // =========================================================================
     onProgress?.(3, "Applying Humanizer pass (removing AI clichés & refining authentic developer voice)...", finalSources.length);
     articleData.body = applyDeterministicHumanizer(articleData.body, isBangla ? "bn" : "en");
-    articleData.title = applyDeterministicHumanizer(articleData.title, isBangla ? "bn" : "en");
+    articleData.title = clampTitleSafely(applyDeterministicHumanizer(articleData.title, isBangla ? "bn" : "en"));
     articleData.excerpt = applyDeterministicHumanizer(articleData.excerpt, isBangla ? "bn" : "en");
 
     // Clean any citations section from the body so sources remain purely in the structured sources metadata
@@ -457,7 +415,7 @@ Return STRICT JSON with keys: title, latinSlug, excerpt, metaDescription, catego
       .replace(/flowchart\s+(?:TD|LR|TB|BT)[\s\S]*?(?=(?:<h[1-6]|\n\n|$))/gi, "")
       .trim();
 
-    engineLabel = `TinyFish Multi-Page + ${AI_ENGINES[config.preferredEngine]?.name || config.preferredEngine} [${isBangla ? "বাংলা (Humanized)" : "English"}]`;
+    engineLabel = `TinyFish + Own-Brain (${AI_ENGINES[activeEngineKey]?.name || activeEngineKey}) [${isBangla ? "বাংলা" : "English"}]`;
 
     // =========================================================================
     // STEP 4: PRE-PUBLICATION QUALITY GATE & DRAFT-FIRST STAGING
@@ -526,6 +484,9 @@ Return STRICT JSON with keys: title, latinSlug, excerpt, metaDescription, catego
       generatedBy: engineLabel,
       rigorScore: criticReview.rigorScore,
       factChecked: true,
+      editorialAngle: editorialAngle || undefined,
+      brainReasoning: brainReasoning || undefined,
+      coverCustomized: false,
       socialSnippets: {
         linkedin: socialPackage.linkedinPost,
         xThread: socialPackage.xThread,
@@ -613,10 +574,12 @@ function generateSmartBanglaLongFormArticle(
   const isEnglishTopic = !/[\u0980-\u09FF]/.test(topic);
   if (isEnglishTopic) {
     if (isMotionGraphics) {
-      banglaHeadline = "ক্লড কোড (Claude Code) দিয়ে কীভাবে মোশন গ্রাফিক্স ভিডিও তৈরি করবেন: সম্পূর্ণ প্রডাকশন গাইড";
+      banglaHeadline = "ক্লড কোড দিয়ে মোশন গ্রাফিক্স ভিডিও বানানোর গাইড";
     } else {
-      banglaHeadline = `${topic}: সম্পূর্ণ প্রযুক্তিগত গাইড ও প্রডাকশন আর্কিটেকচার`;
+      banglaHeadline = clampTitleSafely(`${topic}: কারিগরি বিশ্লেষণ ও গাইড`);
     }
+  } else {
+    banglaHeadline = clampTitleSafely(topic);
   }
 
   const internalLinkHtml = internalLinks.length > 0

@@ -1,13 +1,7 @@
 import { AiRequest, AiResponse, AiProviderKey, AI_ENGINES, GeneratedFullPost } from "./types";
-import {
-  AIProvider,
-  ChatGPTProvider,
-  ClaudeProvider,
-  GeminiProvider,
-  GrokProvider,
-  KimiProvider,
-  DeepSeekProvider,
-} from "./provider";
+import { resolveAiProvider, resolveAnyAvailableProvider } from "./provider";
+import { extractJsonFromOutput, runInlineBlockAiAction } from "./editorial-brain-agent";
+import { clampTitleSafely, enforceTitleLengthWithAI, TITLE_MAX_CHARS, TITLE_MIN_CHARS } from "./title-utils";
 
 // Topic-based curated Unsplash cover images for high-aesthetic rendering
 const CURATED_COVERS: Record<string, string[]> = {
@@ -43,52 +37,40 @@ function getRandomCover(category: string): string {
   return pool[idx];
 }
 
-function resolveProvider(key: AiProviderKey, userKey?: string): { provider: AIProvider | null; isExternal: boolean; model: string } {
-  const engine = AI_ENGINES[key] || AI_ENGINES.chatgpt;
-
-  switch (key) {
-    case "chatgpt": {
-      const apiKey = userKey || process.env.OPENAI_API_KEY;
-      if (apiKey) return { provider: new ChatGPTProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-    case "claude": {
-      const apiKey = userKey || process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY;
-      if (apiKey) return { provider: new ClaudeProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-    case "gemini": {
-      const apiKey = userKey || process.env.GEMINI_API_KEY;
-      if (apiKey) return { provider: new GeminiProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-    case "grok": {
-      const apiKey = userKey || process.env.GROK_API_KEY || process.env.XAI_API_KEY;
-      if (apiKey) return { provider: new GrokProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-    case "kimi": {
-      const apiKey = userKey || process.env.KIMI_API_KEY || process.env.MOONSHOT_API_KEY;
-      if (apiKey) return { provider: new KimiProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-    case "deepseek": {
-      const apiKey = userKey || process.env.DEEPSEEK_API_KEY;
-      if (apiKey) return { provider: new DeepSeekProvider(apiKey, engine.defaultModel), isExternal: true, model: engine.defaultModel };
-      break;
-    }
-  }
-
-  return { provider: null, isExternal: false, model: engine.defaultModel };
-}
-
 export async function processAiRequest(req: AiRequest): Promise<AiResponse> {
   const providerKey: AiProviderKey = req.provider || "chatgpt";
   const engineMeta = AI_ENGINES[providerKey] || AI_ENGINES.chatgpt;
-  const { provider, isExternal, model } = resolveProvider(providerKey, req.apiKey);
+  const resolved = resolveAnyAvailableProvider(providerKey, req.apiKey);
+  const { provider, model } = resolved;
+  const isExternal = Boolean(provider);
 
   const { action, topic, title, category = "Coding & Tech", draft, instruction, tone = "technical" } = req;
   const subject = (topic || title || "Next-Generation Web Systems & AI Architecture").trim();
+
+  // Inline ClickUp-style block AI operations & 50-60 char title fitting
+  if (action === "inline-ai-edit" || action === "fit-title") {
+    const operation = action === "fit-title" ? "fit-title" : req.operation || "polish";
+    const inlineEdit = await runInlineBlockAiAction({
+      operation,
+      selectedText: req.selectedText,
+      fullBodyHtml: draft,
+      title: title || subject,
+      topic: subject,
+      instruction,
+      provider,
+      language: req.language,
+    });
+
+    return {
+      success: true,
+      action,
+      provider: provider ? AI_ENGINES[resolved.key].name : engineMeta.name,
+      model,
+      isExternalApiConfigured: isExternal,
+      message: inlineEdit.note,
+      data: { inlineEdit },
+    };
+  }
 
   // If live external provider is connected, invoke API
   if (isExternal && provider) {
@@ -99,48 +81,63 @@ Output STRICT JSON without backticks, markdown code blocks, or preamble. Return 
       let prompt = "";
       if (action === "generate-full-post") {
         prompt = `Write a complete, publication-ready technical blog post about: "${subject}". Category: "${category}". Tone: "${tone}".
+Do NOT follow a rigid cookie-cutter template—design the narrative and HTML layout organically to match this topic.
+Title MUST be strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters.
 Return JSON with this EXACT structure:
 {
-  "title": "Compelling headline",
+  "title": "Compelling headline strictly 50-60 chars",
   "excerpt": "Engaging 2-sentence teaser",
   "category": "${category}",
   "readTime": "6 MIN READ",
-  "body": "Full article with HTML/Markdown paragraphs (<p>), section headings (<h3>), callouts, and code blocks",
+  "body": "Full article HTML paragraphs (<p>), bespoke section headings (<h2>/<h3>), and only topic-relevant blocks",
   "tags": ["tag1", "tag2", "tag3", "tag4"]
 }`;
       } else if (action === "suggest-titles") {
-        prompt = `Generate 4 punchy, high-impact headlines for a blog post about: "${subject}". Category: "${category}". Return JSON: {"titles": ["title1", "title2", "title3", "title4"]}`;
+        prompt = `Generate 4 punchy, high-impact headlines for a blog post about: "${subject}". Category: "${category}".
+Each title MUST be strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters.
+Return JSON: {"titles": ["title1", "title2", "title3", "title4"]}`;
       } else if (action === "generate-summary") {
         prompt = `Generate a 2-sentence teaser excerpt for an article about "${subject}". Content: "${draft || ""}". Return JSON: {"summary": "..."}`;
       } else if (action === "improve-writing") {
         prompt = `Polish and enhance this blog post draft: "${draft || subject}". Instruction: "${instruction || "Elevate prose, technical precision, and rhythm"}". Return JSON: {"improvedContent": "..."}`;
       } else if (action === "generate-outline") {
-        prompt = `Create a detailed 4-part outline with key discussion points for article: "${subject}". Category: "${category}". Return JSON: {"outline": "..."}`;
+        prompt = `Create a bespoke, topic-tailored 4-part outline (not a static boilerplate) for article: "${subject}". Category: "${category}". Return JSON: {"outline": "..."}`;
       } else if (action === "generate-seo") {
         prompt = `Generate SEO meta description (under 160 chars), 5 keywords, and 4 tags for post: "${subject}". Category: "${category}". Return JSON: {"seo": {"metaDescription": "...", "keywords": ["..."], "suggestedTags": ["..."]}}`;
       }
 
       const raw = await provider.generateText(prompt, systemInstruction);
-      const cleaned = raw.replace(/```json/gi, "").replace(/```/gi, "").trim();
-      const parsed = JSON.parse(cleaned);
+      const parsed = extractJsonFromOutput(raw);
 
       if (action === "generate-full-post" && parsed.title) {
+        parsed.title = await enforceTitleLengthWithAI(parsed.title, subject, provider, req.language || "bn");
         parsed.coverImage = getRandomCover(category);
+      }
+
+      if (action === "suggest-titles" && Array.isArray(parsed.titles)) {
+        parsed.titles = await Promise.all(
+          parsed.titles.map((t: string) =>
+            enforceTitleLengthWithAI(String(t), subject, provider, req.language || "bn")
+          )
+        );
       }
 
       return {
         success: true,
         action,
-        provider: engineMeta.name,
+        provider: AI_ENGINES[resolved.key].name,
         model,
         isExternalApiConfigured: true,
-        message: `Live generation completed via ${engineMeta.name} (${model}).`,
+        message: `Live generation completed via ${AI_ENGINES[resolved.key].name} (${model}).`,
         data: action === "generate-full-post" ? { fullPost: parsed } : parsed,
       };
     } catch (err) {
       console.warn(`Live call to ${engineMeta.name} failed or timed out. Falling back to specialized engine generator:`, err);
     }
   }
+
+  // Ensure resolveAiProvider remains exported/usable
+  void resolveAiProvider;
 
   // Specialized Model Generator (Provides distinct persona & output for each engine)
   return generateModelSpecificContent(providerKey, action, subject, category, draft, tone);
@@ -280,10 +277,10 @@ export async function executePipeline(cfg: PipelineConfig) {
       message: `Generated 4 title recommendations by ${engineMeta.name}.`,
       data: {
         titles: [
-          `The ${engineMeta.name} Guide to ${subject}: From Blueprint to Scale`,
-          `Why We Rethought ${subject} in Production (${category})`,
-          `Mastering ${subject}: High-Performance Architecture Without Bloat`,
-          `Deep Dive: Engineering Next-Generation ${subject}`,
+          clampTitleSafely(`The ${engineMeta.name} Guide to ${subject}: Production Scale`),
+          clampTitleSafely(`Why We Rethought ${subject} in ${category}`),
+          clampTitleSafely(`Mastering ${subject}: Fast Architecture Without Bloat`),
+          clampTitleSafely(`Engineering Next-Gen ${subject} for Modern Web`),
         ],
       },
     };
@@ -365,20 +362,21 @@ export async function executePipeline(cfg: PipelineConfig) {
 }
 
 function getModelTitle(provider: AiProviderKey, topic: string, category: string): string {
+  void category;
   switch (provider) {
     case "chatgpt":
-      return `The Modern Playbook for ${topic}: Practical Patterns for Production`;
+      return clampTitleSafely(`The Modern Playbook for ${topic}: Practical Patterns`);
     case "claude":
-      return `Reflections on ${topic}: Architectural Grace, Complexity, and Resilience`;
+      return clampTitleSafely(`Reflections on ${topic}: Resilience Without Bloat`);
     case "gemini":
-      return `Next-Gen ${topic}: Multimodal Systems, Speed, and Deep Google Research`;
+      return clampTitleSafely(`Next-Gen ${topic}: High-Speed Web Systems Guide`);
     case "grok":
-      return `Cutting the Fluff: How to Actually Build and Scale ${topic}`;
+      return clampTitleSafely(`Cutting the Fluff: How to Build and Scale ${topic}`);
     case "kimi":
-      return `Long-Context Reasoning in ${topic}: A Meticulous Engineering Blueprint`;
+      return clampTitleSafely(`Long-Context Engineering in ${topic}: Blueprint`);
     case "deepseek":
-      return `Algorithmic Efficiency & Deep Reasoning: Deconstructing ${topic}`;
+      return clampTitleSafely(`Algorithmic Efficiency: Deconstructing ${topic}`);
     default:
-      return `Mastering ${topic} in Production: The Comprehensive Guide`;
+      return clampTitleSafely(`Mastering ${topic} in Production: Practical Guide`);
   }
 }

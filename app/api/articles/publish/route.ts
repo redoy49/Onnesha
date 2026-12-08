@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { publishArticle } from "@/lib/db/articles-store";
 
 export const dynamic = "force-dynamic";
@@ -59,6 +60,9 @@ export async function POST(req: NextRequest) {
         { status: 404 }
       );
     }
+
+    revalidatePath("/", "layout");
+    revalidatePath(`/blog/${updated.slug}`, "page");
 
     return NextResponse.json({
       success: true,

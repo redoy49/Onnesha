@@ -1,0 +1,846 @@
+"use client";
+
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Placeholder from "@tiptap/extension-placeholder";
+import Image from "@tiptap/extension-image";
+import { Table, TableRow, TableHeader, TableCell } from "@tiptap/extension-table";
+import TaskList from "@tiptap/extension-task-list";
+import TaskItem from "@tiptap/extension-task-item";
+import {
+  FaBold,
+  FaItalic,
+  FaCode,
+  FaLink,
+  FaHeading,
+  FaListUl,
+  FaListOl,
+  FaListCheck,
+  FaTable,
+  FaQuoteLeft,
+  FaImage,
+  FaWandMagicSparkles,
+  FaSpinner,
+  FaPlus,
+  FaCheck,
+  FaXmark,
+  FaFileCode,
+  FaSquarePollHorizontal,
+  FaCompress,
+  FaExpand,
+} from "react-icons/fa6";
+import { CalloutBox } from "./callout-extension";
+import { compressImageFileToDataUrl } from "@/lib/image-utils";
+import { sanitizeEditorialHtml } from "@/lib/sanitize";
+import { AiResponse } from "@/lib/ai/types";
+
+interface SlashCommandItem {
+  id: string;
+  group: "ai" | "block";
+  label: string;
+  description: string;
+  keywords: string[];
+  icon: React.ReactNode;
+}
+
+interface ClickUpBlockEditorProps {
+  value: string;
+  title?: string;
+  onChange: (html: string) => void;
+  onTitleUpdate?: (newTitle: string) => void;
+  onToast?: (msg: string) => void;
+  language?: "bn" | "en";
+}
+
+export function ClickUpBlockEditor({
+  value,
+  title = "",
+  onChange,
+  onTitleUpdate,
+  onToast,
+  language = "bn",
+}: ClickUpBlockEditorProps) {
+  const [isHtmlMode, setIsHtmlMode] = useState(false);
+  const [rawHtml, setRawHtml] = useState(value);
+
+  // Slash Menu State
+  const [slashOpen, setSlashOpen] = useState(false);
+  const [slashQuery, setSlashQuery] = useState("");
+  const [slashSelectedIdx, setSlashSelectedIdx] = useState(0);
+  const [slashCoords, setSlashCoords] = useState<{ top: number; left: number }>({ top: 60, left: 24 });
+  const [slashRange, setSlashRange] = useState<{ from: number; to: number } | null>(null);
+
+  // Bubble Toolbar State
+  const [bubbleVisible, setBubbleVisible] = useState(false);
+  const [bubbleCoords, setBubbleCoords] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+  const [selectedSnippet, setSelectedSnippet] = useState("");
+  const [selectionRange, setSelectionRange] = useState<{ from: number; to: number } | null>(null);
+
+  // Inline AI Suggestion / Prompt State
+  const [isAiBusy, setIsAiBusy] = useState(false);
+  const [aiSuggestion, setAiSuggestion] = useState<{
+    html: string;
+    note: string;
+    range: { from: number; to: number };
+  } | null>(null);
+  const [showAiWritePrompt, setShowAiWritePrompt] = useState(false);
+  const [aiWriteInstruction, setAiWriteInstruction] = useState("");
+
+  // Inline Image Upload State
+  const inlineImgInputRef = useRef<HTMLInputElement>(null);
+  const editorWrapperRef = useRef<HTMLDivElement>(null);
+  const lastExternalValueRef = useRef(value);
+
+  const editor = useEditor({
+    immediatelyRender: false,
+    extensions: [
+      StarterKit.configure({
+        heading: { levels: [2, 3, 4] },
+        codeBlock: {
+          HTMLAttributes: {
+            class:
+              "bg-slate-900 border border-slate-800 rounded-2xl p-5 font-mono text-xs text-lime-300 overflow-x-auto my-6",
+          },
+        },
+        blockquote: {
+          HTMLAttributes: {
+            class:
+              "border-l-4 border-lime-500 pl-6 italic text-slate-800 my-6 py-3 bg-lime-50/70 rounded-r-2xl font-medium",
+          },
+        },
+        link: {
+          openOnClick: false,
+          HTMLAttributes: {
+            class: "text-lime-700 underline font-semibold hover:text-lime-800",
+          },
+        },
+      }),
+      Placeholder.configure({
+        placeholder: "Write naturally, or type '/' for blocks & AI Brain commands...",
+      }),
+      Image.configure({
+        HTMLAttributes: {
+          class: "rounded-2xl border border-slate-200 shadow-sm my-6 max-w-full",
+        },
+      }),
+      Table.configure({
+        resizable: false,
+        HTMLAttributes: {
+          class: "min-w-full border-collapse text-left text-sm text-slate-700",
+        },
+      }),
+      TableRow,
+      TableHeader,
+      TableCell,
+      TaskList,
+      TaskItem.configure({ nested: true }),
+      CalloutBox,
+    ],
+    content: value || "<p></p>",
+    editorProps: {
+      attributes: {
+        class:
+          "prose max-w-none font-serif text-slate-800 text-base leading-[1.85] focus:outline-none min-h-[340px] px-1",
+      },
+    },
+    onUpdate: ({ editor: ed }) => {
+      const html = ed.getHTML();
+      lastExternalValueRef.current = html;
+      setRawHtml(html);
+      onChange(html);
+
+      // Detect "/" slash trigger in current text block
+      const { state, view } = ed;
+      const { from, empty } = state.selection;
+      if (!empty) {
+        setSlashOpen(false);
+        return;
+      }
+
+      const $pos = state.selection.$from;
+      const textBefore = $pos.parent.textBetween(0, $pos.parentOffset, "\n", "\0");
+      const slashMatch = textBefore.match(/(?:^|\s)\/([a-zA-Z0-9-]*)$/);
+
+      if (slashMatch) {
+        const query = slashMatch[1] || "";
+        const matchStartOffset = textBefore.length - query.length - 1;
+        const blockStart = $pos.start();
+        const coords = view.coordsAtPos(from);
+        const wrapperRect = editorWrapperRef.current?.getBoundingClientRect();
+
+        if (wrapperRect) {
+          setSlashCoords({
+            top: coords.bottom - wrapperRect.top + 8,
+            left: Math.min(Math.max(0, coords.left - wrapperRect.left), Math.max(0, wrapperRect.width - 300)),
+          });
+        }
+
+        setSlashQuery(query.toLowerCase());
+        setSlashRange({ from: blockStart + matchStartOffset, to: from });
+        setSlashSelectedIdx(0);
+        setSlashOpen(true);
+      } else {
+        setSlashOpen(false);
+      }
+    },
+    onSelectionUpdate: ({ editor: ed }) => {
+      const { state, view } = ed;
+      const { from, to, empty } = state.selection;
+      if (empty || to - from < 2) {
+        setBubbleVisible(false);
+        return;
+      }
+
+      const selected = state.doc.textBetween(from, to, " ").trim();
+      if (!selected) {
+        setBubbleVisible(false);
+        return;
+      }
+
+      const startCoords = view.coordsAtPos(from);
+      const endCoords = view.coordsAtPos(to);
+      const wrapperRect = editorWrapperRef.current?.getBoundingClientRect();
+
+      if (wrapperRect) {
+        const midX = (startCoords.left + endCoords.right) / 2 - wrapperRect.left;
+        setBubbleCoords({
+          top: Math.max(4, startCoords.top - wrapperRect.top - 52),
+          left: Math.min(Math.max(8, midX - 210), Math.max(8, wrapperRect.width - 440)),
+        });
+      }
+
+      setSelectedSnippet(selected);
+      setSelectionRange({ from, to });
+      setBubbleVisible(true);
+    },
+  });
+
+  // Sync external updates (e.g. from AI Reformat Entire Post) into Tiptap editor
+  useEffect(() => {
+    if (editor && value !== lastExternalValueRef.current && !isHtmlMode) {
+      lastExternalValueRef.current = value;
+      setRawHtml(value);
+      editor.commands.setContent(value || "<p></p>", { emitUpdate: false });
+    }
+  }, [value, editor, isHtmlMode]);
+
+  const slashItems: SlashCommandItem[] = [
+    {
+      id: "ai-write",
+      group: "ai",
+      label: "AI Write Section",
+      description: "Ask AI Brain to draft a fresh section here",
+      keywords: ["ai", "write", "brain", "section"],
+      icon: <FaWandMagicSparkles className="text-lime-700" />,
+    },
+    {
+      id: "ai-reformat-post",
+      group: "ai",
+      label: "AI Reformat Entire Post",
+      description: "Re-architect layout dynamically (no static format)",
+      keywords: ["ai", "reformat", "layout", "format"],
+      icon: <FaWandMagicSparkles className="text-lime-700" />,
+    },
+    {
+      id: "h2",
+      group: "block",
+      label: "Heading 2",
+      description: "Major editorial section heading",
+      keywords: ["h2", "heading", "title"],
+      icon: <FaHeading className="text-slate-600" />,
+    },
+    {
+      id: "h3",
+      group: "block",
+      label: "Heading 3",
+      description: "Sub-section heading",
+      keywords: ["h3", "subheading"],
+      icon: <FaHeading className="text-slate-500 text-xs" />,
+    },
+    {
+      id: "callout-lime",
+      group: "block",
+      label: "Callout Card (Lime)",
+      description: "Highlight insight or key takeaway",
+      keywords: ["callout", "box", "note", "highlight"],
+      icon: <FaSquarePollHorizontal className="text-lime-600" />,
+    },
+    {
+      id: "code",
+      group: "block",
+      label: "Code Block",
+      description: "Syntax-styled dark code blueprint",
+      keywords: ["code", "pre", "snippet"],
+      icon: <FaCode className="text-slate-700" />,
+    },
+    {
+      id: "table",
+      group: "block",
+      label: "Comparison Table",
+      description: "Clean 3×3 responsive data table",
+      keywords: ["table", "matrix", "compare"],
+      icon: <FaTable className="text-slate-700" />,
+    },
+    {
+      id: "checklist",
+      group: "block",
+      label: "Checklist",
+      description: "Interactive task checklist items",
+      keywords: ["checklist", "todo", "task"],
+      icon: <FaListCheck className="text-slate-700" />,
+    },
+    {
+      id: "bullet",
+      group: "block",
+      label: "Bullet List",
+      description: "Standard unordered bullet points",
+      keywords: ["list", "bullet", "ul"],
+      icon: <FaListUl className="text-slate-700" />,
+    },
+    {
+      id: "numbered",
+      group: "block",
+      label: "Numbered List",
+      description: "Step-by-step ordered sequence",
+      keywords: ["numbered", "ol", "steps"],
+      icon: <FaListOl className="text-slate-700" />,
+    },
+    {
+      id: "quote",
+      group: "block",
+      label: "Blockquote",
+      description: "Editorial pull quote",
+      keywords: ["quote", "blockquote"],
+      icon: <FaQuoteLeft className="text-slate-700" />,
+    },
+    {
+      id: "image",
+      group: "block",
+      label: "Image (Upload / URL)",
+      description: "Insert inline image into article",
+      keywords: ["image", "photo", "img", "upload"],
+      icon: <FaImage className="text-slate-700" />,
+    },
+  ];
+
+  const filteredSlashItems = slashItems.filter((item) => {
+    if (!slashQuery) return true;
+    return (
+      item.label.toLowerCase().includes(slashQuery) ||
+      item.keywords.some((k) => k.includes(slashQuery))
+    );
+  });
+
+  const runAiOperation = useCallback(
+    async (
+      operation: "polish" | "condense" | "expand" | "reformat-callout" | "write-section" | "reformat-full-post",
+      targetText: string,
+      range: { from: number; to: number },
+      instruction?: string
+    ) => {
+      if (!editor) return;
+      setIsAiBusy(true);
+      setBubbleVisible(false);
+
+      try {
+        const res = await fetch("/api/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "inline-ai-edit",
+            operation,
+            selectedText: targetText,
+            draft: editor.getHTML(),
+            title,
+            topic: title,
+            instruction,
+            language,
+            provider: "gemini",
+          }),
+        });
+
+        const data: AiResponse = await res.json();
+        const inlineResult = data?.data?.inlineEdit;
+        if (!data.success || !inlineResult?.resultText) {
+          onToast?.(data.message || "Could not complete AI action.");
+          return;
+        }
+
+        if (operation === "reformat-full-post") {
+          const clean = sanitizeEditorialHtml(inlineResult.resultText);
+          editor.commands.setContent(clean);
+          onChange(clean);
+          if (inlineResult.updatedTitle && onTitleUpdate) {
+            onTitleUpdate(inlineResult.updatedTitle);
+          }
+          onToast?.(inlineResult.note || "Full post reformatted by AI Brain!");
+          return;
+        }
+
+        if (operation === "write-section") {
+          editor.chain().focus().insertContentAt(range, inlineResult.resultText).run();
+          onToast?.(inlineResult.note || "AI section inserted!");
+          return;
+        }
+
+        setAiSuggestion({
+          html: inlineResult.resultText,
+          note: inlineResult.note,
+          range,
+        });
+      } catch (err) {
+        console.error("Inline AI error:", err);
+        onToast?.("Failed to connect to AI Brain service.");
+      } finally {
+        setIsAiBusy(false);
+      }
+    },
+    [editor, title, language, onChange, onTitleUpdate, onToast]
+  );
+
+  const executeSlashCommand = useCallback(
+    (item: SlashCommandItem) => {
+      if (!editor) return;
+      const deleteRange = slashRange;
+      setSlashOpen(false);
+      setSlashRange(null);
+
+      let chain = editor.chain().focus();
+      if (deleteRange) {
+        chain = chain.deleteRange(deleteRange);
+      }
+
+      switch (item.id) {
+        case "ai-write":
+          chain.run();
+          setShowAiWritePrompt(true);
+          break;
+        case "ai-reformat-post": {
+          chain.run();
+          const fullPos = { from: 0, to: editor.state.doc.content.size };
+          runAiOperation("reformat-full-post", editor.getHTML(), fullPos);
+          break;
+        }
+        case "h2":
+          chain.toggleHeading({ level: 2 }).run();
+          break;
+        case "h3":
+          chain.toggleHeading({ level: 3 }).run();
+          break;
+        case "callout-lime":
+          chain.wrapIn("calloutBox", { tone: "lime" }).run();
+          break;
+        case "code":
+          chain.toggleCodeBlock().run();
+          break;
+        case "table":
+          chain.insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+          break;
+        case "checklist":
+          chain.toggleTaskList().run();
+          break;
+        case "bullet":
+          chain.toggleBulletList().run();
+          break;
+        case "numbered":
+          chain.toggleOrderedList().run();
+          break;
+        case "quote":
+          chain.toggleBlockquote().run();
+          break;
+        case "image":
+          chain.run();
+          inlineImgInputRef.current?.click();
+          break;
+      }
+    },
+    [editor, slashRange, runAiOperation]
+  );
+
+  // Keyboard navigation when Slash menu is open
+  useEffect(() => {
+    if (!slashOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (filteredSlashItems.length === 0) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSlashSelectedIdx((prev) => (prev + 1) % filteredSlashItems.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSlashSelectedIdx((prev) => (prev - 1 + filteredSlashItems.length) % filteredSlashItems.length);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = filteredSlashItems[slashSelectedIdx];
+        if (chosen) executeSlashCommand(chosen);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setSlashOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [slashOpen, filteredSlashItems, slashSelectedIdx, executeSlashCommand]);
+
+  const handleInsertImageFile = async (file: File | undefined | null) => {
+    if (!file || !editor) return;
+    try {
+      const { dataUrl } = await compressImageFileToDataUrl(file);
+      editor.chain().focus().setImage({ src: dataUrl, alt: file.name }).run();
+      onToast?.("Inline image inserted!");
+    } catch (err: any) {
+      onToast?.(err?.message || "Failed to insert image.");
+    }
+  };
+
+  const handleSetLink = () => {
+    if (!editor) return;
+    const prevUrl = editor.getAttributes("link").href || "";
+    const url = window.prompt("Enter link URL:", prevUrl);
+    if (url === null) return;
+    if (url.trim() === "") {
+      editor.chain().focus().unsetLink().run();
+    } else {
+      editor.chain().focus().setLink({ href: url.trim() }).run();
+    }
+  };
+
+  const handleToggleHtmlMode = () => {
+    if (!isHtmlMode) {
+      const current = editor?.getHTML() || rawHtml;
+      setRawHtml(current);
+      setIsHtmlMode(true);
+    } else {
+      const safe = sanitizeEditorialHtml(rawHtml);
+      lastExternalValueRef.current = safe;
+      editor?.commands.setContent(safe || "<p></p>", { emitUpdate: false });
+      onChange(safe);
+      setIsHtmlMode(false);
+    }
+  };
+
+  return (
+    <div
+      ref={editorWrapperRef}
+      className="relative bg-white border border-slate-200 rounded-3xl shadow-sm p-4 sm:p-6 space-y-4 text-left"
+    >
+      {/* Top Quick Bar (Block Insert + AI Reformat + HTML Toggle) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setSlashRange(null);
+              setSlashQuery("");
+              setSlashCoords({ top: 56, left: 16 });
+              setSlashOpen((prev) => !prev);
+            }}
+            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-lime-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition"
+          >
+            <FaPlus className="text-[10px]" />
+            <span>Insert Block (/)</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={isAiBusy || isHtmlMode}
+            onClick={() => setShowAiWritePrompt((prev) => !prev)}
+            className="px-3 py-1.5 rounded-full bg-lime-100 hover:bg-lime-300 border border-lime-300 text-lime-950 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+          >
+            <FaWandMagicSparkles className="text-[10px]" />
+            <span>AI Write Section</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={isAiBusy || isHtmlMode || !editor}
+            onClick={() => {
+              if (!editor) return;
+              runAiOperation("reformat-full-post", editor.getHTML(), {
+                from: 0,
+                to: editor.state.doc.content.size,
+              });
+            }}
+            className="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+          >
+            {isAiBusy ? (
+              <FaSpinner className="animate-spin text-[10px]" />
+            ) : (
+              <FaWandMagicSparkles className="text-[10px]" />
+            )}
+            <span>AI Brain Reformat Post</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleHtmlMode}
+          className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold border flex items-center gap-1.5 transition ${
+            isHtmlMode
+              ? "bg-slate-900 text-lime-300 border-slate-900"
+              : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+          }`}
+        >
+          <FaFileCode className="text-[11px]" />
+          <span>{isHtmlMode ? "Visual Blocks" : "HTML Source"}</span>
+        </button>
+      </div>
+
+      {/* Inline AI Section Writer Prompt */}
+      {showAiWritePrompt && (
+        <div className="p-3.5 rounded-2xl bg-lime-50 border border-lime-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            type="text"
+            value={aiWriteInstruction}
+            onChange={(e) => setAiWriteInstruction(e.target.value)}
+            placeholder="Describe the section you want AI Brain to write..."
+            className="flex-1 bg-white border border-lime-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-lime-600"
+          />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={isAiBusy || !aiWriteInstruction.trim() || !editor}
+              onClick={() => {
+                if (!editor) return;
+                const pos = editor.state.selection.from;
+                setShowAiWritePrompt(false);
+                runAiOperation(
+                  "write-section",
+                  "",
+                  { from: pos, to: pos },
+                  aiWriteInstruction.trim()
+                );
+                setAiWriteInstruction("");
+              }}
+              className="px-4 py-2 rounded-full lime-cta-btn text-xs font-bold disabled:opacity-50"
+            >
+              Generate
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowAiWritePrompt(false)}
+              className="px-3 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-semibold"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Hidden File Input for /image Slash Command */}
+      <input
+        ref={inlineImgInputRef}
+        type="file"
+        accept="image/*"
+        onChange={(e) => handleInsertImageFile(e.target.files?.[0])}
+        className="hidden"
+      />
+
+      {/* Editor Canvas (WYSIWYG or HTML Source) */}
+      {isHtmlMode ? (
+        <textarea
+          rows={18}
+          value={rawHtml}
+          onChange={(e) => {
+            setRawHtml(e.target.value);
+            onChange(sanitizeEditorialHtml(e.target.value));
+          }}
+          className="w-full bg-slate-900 text-lime-200 font-mono text-xs p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-lime-400 leading-relaxed"
+        />
+      ) : (
+        <EditorContent editor={editor} />
+      )}
+
+      {/* Floating Bubble Selection Toolbar (ClickUp Style + AI Actions) */}
+      {bubbleVisible && !isHtmlMode && editor && selectionRange && (
+        <div
+          style={{ top: `${bubbleCoords.top}px`, left: `${bubbleCoords.left}px` }}
+          className="absolute z-40 bg-slate-900 text-white rounded-full px-2.5 py-1.5 shadow-2xl border border-slate-700 flex items-center gap-1"
+          onMouseDown={(e) => e.preventDefault()}
+        >
+          <button
+            type="button"
+            onClick={() => editor.chain().focus().toggleBold().run()}
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
+              editor.isActive("bold") ? "text-lime-400" : "text-slate-200"
+            }`}
+            title="Bold"
+          >
+            <FaBold />
+          </button>
+          <button
+            type="button"
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
+              editor.isActive("italic") ? "text-lime-400" : "text-slate-200"
+            }`}
+            title="Italic"
+          >
+            <FaItalic />
+          </button>
+          <button
+            type="button"
+            onClick={() => editor.chain().focus().toggleCode().run()}
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
+              editor.isActive("code") ? "text-lime-400" : "text-slate-200"
+            }`}
+            title="Inline Code"
+          >
+            <FaCode />
+          </button>
+          <button
+            type="button"
+            onClick={handleSetLink}
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
+              editor.isActive("link") ? "text-lime-400" : "text-slate-200"
+            }`}
+            title="Link"
+          >
+            <FaLink />
+          </button>
+          <button
+            type="button"
+            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+            className={`px-2 py-1 rounded-full text-[11px] font-bold hover:bg-slate-800 ${
+              editor.isActive("heading", { level: 2 }) ? "text-lime-400" : "text-slate-200"
+            }`}
+            title="Heading 2"
+          >
+            H2
+          </button>
+
+          <div className="h-4 w-px bg-slate-700 mx-1" />
+
+          <div className="flex items-center gap-1 bg-lime-400 text-slate-950 rounded-full px-2 py-0.5 font-bold text-[11px]">
+            <FaWandMagicSparkles className="text-[10px]" />
+            <button
+              type="button"
+              onClick={() => runAiOperation("polish", selectedSnippet, selectionRange)}
+              className="hover:underline px-1"
+            >
+              AI Polish
+            </button>
+            <span className="opacity-40">|</span>
+            <button
+              type="button"
+              onClick={() => runAiOperation("condense", selectedSnippet, selectionRange)}
+              className="hover:underline px-1 flex items-center gap-0.5"
+            >
+              <FaCompress className="text-[9px]" /> Condense
+            </button>
+            <span className="opacity-40">|</span>
+            <button
+              type="button"
+              onClick={() => runAiOperation("expand", selectedSnippet, selectionRange)}
+              className="hover:underline px-1 flex items-center gap-0.5"
+            >
+              <FaExpand className="text-[9px]" /> Expand
+            </button>
+            <span className="opacity-40">|</span>
+            <button
+              type="button"
+              onClick={() => runAiOperation("reformat-callout", selectedSnippet, selectionRange)}
+              className="hover:underline px-1"
+            >
+              Callout
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Floating "/" Slash Command Menu */}
+      {slashOpen && !isHtmlMode && (
+        <div
+          style={{ top: `${slashCoords.top}px`, left: `${slashCoords.left}px` }}
+          className="absolute z-40 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
+        >
+          <div className="max-h-80 overflow-y-auto p-1.5 space-y-1">
+            {filteredSlashItems.length === 0 ? (
+              <div className="p-3 text-xs text-slate-500 text-center">No matching blocks</div>
+            ) : (
+              filteredSlashItems.map((item, idx) => {
+                const isSelected = idx === slashSelectedIdx;
+                const isAi = item.group === "ai";
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      executeSlashCommand(item);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 transition ${
+                      isAi
+                        ? isSelected
+                          ? "bg-lime-200 text-slate-950"
+                          : "bg-lime-50 hover:bg-lime-100 text-slate-900"
+                        : isSelected
+                        ? "bg-slate-100 text-slate-900"
+                        : "hover:bg-slate-50 text-slate-800"
+                    }`}
+                  >
+                    <span className="mt-0.5 shrink-0">{item.icon}</span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold leading-tight">{item.label}</div>
+                      <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                        {item.description}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Inline AI Suggestion Preview Card */}
+      {aiSuggestion && editor && (
+        <div className="p-4 rounded-2xl bg-white border-2 border-lime-400 shadow-lg space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-950 text-[11px] font-bold">
+              <FaWandMagicSparkles className="text-[10px]" />
+              <span>AI Brain Suggestion</span>
+            </span>
+            <span className="text-[11px] font-mono text-slate-500">{aiSuggestion.note}</span>
+          </div>
+
+          <div
+            className="prose prose-sm max-w-none text-slate-800 bg-slate-50 p-3.5 rounded-xl border border-slate-200"
+            dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(aiSuggestion.html) }}
+          />
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                editor
+                  .chain()
+                  .focus()
+                  .insertContentAt(aiSuggestion.range, aiSuggestion.html)
+                  .run();
+                setAiSuggestion(null);
+                onToast?.("Applied AI Brain edit!");
+              }}
+              className="px-4 py-1.5 rounded-full lime-cta-btn text-xs font-bold flex items-center gap-1.5"
+            >
+              <FaCheck className="text-[10px]" />
+              <span>Apply Edit</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAiSuggestion(null)}
+              className="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1"
+            >
+              <FaXmark className="text-[10px]" />
+              <span>Discard</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

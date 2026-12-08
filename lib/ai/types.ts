@@ -18,9 +18,22 @@ export const AiActionSchema = z.enum([
   "improve-writing",
   "generate-seo",
   "generate-outline",
+  "inline-ai-edit",
+  "fit-title",
 ]);
 
 export type AiAction = z.infer<typeof AiActionSchema>;
+
+export const InlineAiOperationSchema = z.enum([
+  "polish",
+  "condense",
+  "expand",
+  "reformat-callout",
+  "reformat-table",
+  "write-section",
+  "reformat-full-post",
+  "fit-title",
+]);
 
 export const AiRequestSchema = z.object({
   action: AiActionSchema,
@@ -32,6 +45,9 @@ export const AiRequestSchema = z.object({
   instruction: z.string().optional(),
   tone: z.string().optional(),
   apiKey: z.string().optional(),
+  operation: InlineAiOperationSchema.optional(),
+  selectedText: z.string().optional(),
+  language: z.enum(["bn", "en"]).optional(),
 });
 
 export type AiRequest = z.infer<typeof AiRequestSchema>;
@@ -64,6 +80,11 @@ export interface AiResponse {
     };
     outline?: string;
     fullPost?: GeneratedFullPost;
+    inlineEdit?: {
+      resultText: string;
+      updatedTitle?: string;
+      note: string;
+    };
   };
 }
 

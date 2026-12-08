@@ -8,6 +8,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
@@ -44,13 +47,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [article.coverImage],
     },
   };
-}
-
-export async function generateStaticParams() {
-  const articles = await getAllArticles();
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
 }
 
 export default async function BlogPostPage({ params }: Props) {

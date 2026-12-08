@@ -30,11 +30,8 @@ export function GoogleAdBanner({
           </div>
         </div>
 
-        {/* High-Impact Visual Display Creative Card (Trial Demo) */}
-        <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white p-5 space-y-4 shadow-inner">
-          {/* Subtle Ambient Radial Glow inside Banner */}
-          <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-lime-400/20 blur-2xl pointer-events-none" />
-
+        {/* Light Editorial Display Card */}
+        <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-gradient-to-br from-lime-50/70 via-white to-slate-50 text-slate-900 p-5 space-y-4">
           {/* Top Brand Pill & Size Indicator */}
           <div className="flex items-center justify-between text-[10px] font-mono">
             <span className="px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-950 font-bold tracking-wider uppercase">
@@ -45,30 +42,30 @@ export function GoogleAdBanner({
 
           {/* Visual Creative Graphic / Tech Badge */}
           <div className="space-y-2 pt-2">
-            <div className="w-10 h-10 rounded-xl bg-lime-400/20 border border-lime-400/30 flex items-center justify-center text-lime-400">
+            <div className="w-10 h-10 rounded-xl bg-lime-100 border border-lime-300 flex items-center justify-center text-lime-800">
               <FaGoogle className="text-lg" />
             </div>
-            <h4 className="font-extrabold text-base leading-snug tracking-tight text-white font-serif">
-              Enterprise Cloud &amp; AI Data Pipelines
+            <h4 className="font-extrabold text-base leading-snug tracking-tight text-slate-900 font-serif">
+              Cloud Hosting for Modern Web Apps
             </h4>
-            <p className="text-xs text-slate-300 leading-relaxed font-sans">
-              Accelerate distributed agent workflows with sub-second latency and automated fact verification.
+            <p className="text-xs text-slate-600 leading-relaxed font-sans">
+              Deploy Next.js and Postgres apps with fast edge caching and simple zero-config previews.
             </p>
           </div>
 
           {/* Feature Bullets */}
-          <div className="space-y-1.5 pt-2 border-t border-slate-700/60 text-[11px] font-mono text-slate-300">
+          <div className="space-y-1.5 pt-2 border-t border-slate-200/80 text-[11px] font-mono text-slate-700">
             <div className="flex items-center gap-2">
-              <span className="text-lime-400 font-bold">✓</span>
-              <span>99.99% Global Uptime SLA</span>
+              <span className="text-lime-700 font-bold">✓</span>
+              <span>99.99% Global Uptime</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-lime-400 font-bold">✓</span>
-              <span>1-Click Vercel &amp; Next.js Setup</span>
+              <span className="text-lime-700 font-bold">✓</span>
+              <span>1-Click Next.js Deploys</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-lime-400 font-bold">✓</span>
-              <span>Zero-Config Distributed Cache</span>
+              <span className="text-lime-700 font-bold">✓</span>
+              <span>Built-In Edge Cache</span>
             </div>
           </div>
 

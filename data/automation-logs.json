@@ -1,1 +1,115 @@
-[]
+[
+  {
+    "id": "job-1796741232599",
+    "timestamp": "2026-12-08T14:47:12.599Z",
+    "topic": "নরসিংদীর সেরা ৫ কলেজ: এইচএসসি শিক্ষার্থীদের সাফল্যের গল্প",
+    "slug": "top-5-colleges-narsingdi-hsc",
+    "status": "draft",
+    "engine": "TinyFish + Own-Brain (Gemini) [বাংলা]",
+    "wordCount": 601,
+    "sourcesCount": 20,
+    "sources": [
+      {
+        "title": "এইচএসসির ফলাফলে আবারও দেশসেরা আব্দুল কাদির মোল্লা সিটি কলেজ | AwaazBD",
+        "url": "https://awaazbd.com/article/abdul-kadir-molla-city-college-once-again-ranks-best-in-the-country-in-hsc-results",
+        "snippet": "সাফল্যের ধারাবাহিকতায় এবারও দেশসেরা ফলাফল অর্জন করেছে নরসিংদীর আব্দুল কাদির মোল্লা সিটি কলেজ। শনিবার (৩১ অক্টোবর) প্রকাশিত উচ্চমাধ্যমিক সার্টিফিকেট পরীক্ষার ফলাফলে প্রতিষ্ঠানটির পাসের হার ৯৯ দশমিক ৯৪"
+      },
+      {
+        "title": "ফলাফলে আবারো অনন্য রেকর্ড গড়লো নরসিংদীর আবদুল কাদির মোল্লা সিটি কলেজ",
+        "url": "https://ayar.news/article/f96b28cc-2e27-49c4-89ae-f67ee6747e9e",
+        "snippet": "প্রতিষ্ঠার পর থেকে দীর্ঘ ১৯ বছরের সাফল্যের ধারাবাহিকতা বজায় রেখে ২০২৬ সালের উচ্চ মাধ্যমিক সার্টিফিকেট (এইচএসসি) পরীক্ষায় আবারও ঈর্ষণীয় ফলাফল অর্জন করেছে নরসিংদীর আব্দুল কাদির মোল্লা সিটি কলেজ।"
+      },
+      {
+        "title": "২১টি বাংলাদেশের সেরা কলেজের তালিকা ২০২৪",
+        "url": "https://rkraihan.com/2022/12/bangladesher-sera-college.html",
+        "snippet": "শিক্ষা বোর্ড কর্তৃপক্ষ কর্তৃক নির্ধারিত শীর্ষ\n\n03. সেরা কলেজের তালিকায় নরসিংদীর আবদুল কাদির মোল্লা সিটি কলেজ ৯৫ দশমিক ৮৮ পয়েন্ট নিয়ে দ্বিতীয় হয়েছে। এর 388 জন পরীক্ষার্থী জিপিএ 5 পেয়েছে।"
+      },
+      {
+        "title": "আবদুল কাদির মোল্লা সিটি কলেজের এইচএসসি ফলাফল ২০২৬",
+        "url": "https://portubangla.com/abdul-kadir-mollah-city-college-hsc-result-2026",
+        "snippet": "২০২৬ সালের এইচএসসি পরীক্ষায় অসাধারণ সাফল্য অর্জন করেছে নরসিংদীর আবদুল কাদির মোল্লা সিটি কলেজ। প্রতিষ্ঠানটি থেকে পরীক্ষায় অংশ নেওয়া ১ হাজার ৫৫২ জন শিক্ষার্থীর মধ্যে পাস করেছেন ১ হাজার ৫৫১ জন।"
+      },
+      {
+        "title": "একজনের জন্য হলো না শতভাগ পাস, তবুও শীর্ষে কাদির মোল্লা কলেজ",
+        "url": "https://npbnews.com/bangladesh-news/narsingdi/58075",
+        "snippet": "ধারাবাহিকতা ধরে রেখে এবারও উচ্চ মাধ্যমিক সার্টিফিকেট (এইচএসসি) পরীক্ষায় ঈর্ষণীয় ফলাফল করেছে নরসিংদীর আবদুল কাদির মোল্লা সিটি কলেজ। প্রকাশিত ফলাফলে প্রতিষ্ঠানটি থেকে অংশ নেওয়া ১ হাজার ৫৫২ জন"
+      },
+      {
+        "title": "HAZI ABED ALI COLLEGE (হাজী আবেদ আলী কলেজ) EIIN 112717 — Official Profile, Results & Reviews (5.0★) | institution.bd",
+        "url": "https://institution.bd/eiin/112717",
+        "snippet": "(EIIN: **112717**) হলো বাংলাদেশের শিক্ষা ব্যবস্থার নিবন্ধিত একটি ঐতিহ্যবাহী **কলেজ**। প্রতিষ্ঠানটি নরসিংদী সদর, নরসিংদী, ঢাকা অঞ্চলে অবস্থিত এবং সরকারি শিক্ষা কারিকুলাম অনুসরণ করে নিয়মিত পাঠদান ও"
+      },
+      {
+        "title": "বাংলাদেশের আধুনিক শিক্ষাব্যবস্থায় যে কয়েকটি বেসরকারি শিক্ষাপ্রতিষ্ঠান গুণগত মান, কঠোর শৃঙ্খলা এবং ধারাবাহিক শতভাগ সাফল্যের দৃষ্টান্ত স্থাপন করেছে, তার মধ্যে শীর্ষে রয়েছে নরসিংদীর নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস্। রাজধানীর নামীদামি কলেজ-স্কুলগুলোর",
+        "url": "https://eyenews.news/education-campus/news/65259",
+        "snippet": "## **বাংলাদেশের আধুনিক শিক্ষাব্যবস্থায় যে কয়েকটি বেসরকারি শিক্ষাপ্রতিষ্ঠান গুণগত মান, কঠোর শৃঙ্খলা এবং ধারাবাহিক শতভাগ সাফল্যের দৃষ্টান্ত স্থাপন করেছে, তার মধ্যে শীর্ষে রয়েছে নরসিংদীর নাছিমা কাদির"
+      },
+      {
+        "title": "নরসিংদীর সেরা ৫টি কলেজ (সরকারি ও প্রাইভেট)",
+        "url": "https://cosecmart.com/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%E0%A6%B0-%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C/",
+        "snippet": "নরসিংদীর সেরা কলেজ ১. আবদুল কাদির মোল্লা সিটি কলেজ ২. নরসিংদী মডেল কলেজ … নরসিংদী মডেল কলেজে প্রায় ১২০০ ছাত্র-ছাত্রীর জন্য ৫৫ জনের মতো শিক্ষক রয়েছেন।"
+      },
+      {
+        "title": "Top 12 College in Narsingdi City | Narsingdi Top College 2023 | নরসিংদী সেরা কয়েকটি কলেজ | SSC 2023",
+        "url": "https://www.youtube.com/watch?v=kij30FakrNk",
+        "snippet": "... Mollah City College 2.Narsingdi Govt College 3.Narsingdi Model college 4.Narsingdi Science College 5.National College of Education, Narsingdi 6."
+      },
+      {
+        "title": "নরসিংদীর TOP 20 কলেজ! আপনার GPA-তে কোন কলেজ হবে? তালিকাটা দেখুন!  নরসিংদীতে একাদশ শ্রেণিতে ভর্তি হতে চান? তাহলে এই ভিডিওটি শেষ পর্যন্ত দেখুন! নরসিংদী জেলার শিক্ষার্থীরা, এক",
+        "url": "https://www.facebook.com/easymethodacademy/videos/-%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%E0%A6%B0-top-20-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0-gpa-%E0%A6%A4%E0%A7%87-%E0%A6%95%E0%A7%8B%E0%A6%A8-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A6%B9%E0%A6%AC%E0%A7%87-%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE-%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%81%E0%A6%A8-%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%E0%A6%A4%E0%A7%87-%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%B6-%E0%A6%B6/1396966699319416/",
+        "snippet": "Verified source citation via TinyFish Search Index."
+      },
+      {
+        "title": "এইচএসসির ফলাফলে আবারও দেশসেরা আব্দুল কাদির মোল্লা সিটি কলেজ | AwaazBD",
+        "url": "https://awaazbd.us/article/abdul-kadir-molla-city-college-once-again-ranks-best-in-the-country-in-hsc-results",
+        "snippet": "সাফল্যের ধারাবাহিকতায় এবারও দেশসেরা ফলাফল অর্জন করেছে নরসিংদীর আব্দুল কাদির মোল্লা সিটি কলেজ। শনিবার (৩১ অক্টোবর) প্রকাশিত উচ্চমাধ্যমিক সার্টিফিকেট পরীক্ষার ফলাফলে প্রতিষ্ঠানটির পাসের হার ৯৯ দশমিক ৯৪"
+      },
+      {
+        "title": "নরসিংদী জেলার অন্যতম সেরা কলেজ, শৃঙ্খলা রক্ষায় অনন্য শিক্ষা প্রতিষ্ঠান ন্যাশনাল কলেজ অব ...",
+        "url": "https://www.facebook.com/nce.edu.bd/videos/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80-%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE%E0%A6%B0-%E0%A6%85%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%A4%E0%A6%AE-%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A6%B6%E0%A7%83%E0%A6%99%E0%A7%8D%E0%A6%96%E0%A6%B2%E0%A6%BE-%E0%A6%B0%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A7%9F-%E0%A6%85%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%AF-%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE%E0%A6%A8-%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2-%E0%A6%95/28223830483925306/",
+        "snippet": "Verified source citation via TinyFish Search Index."
+      },
+      {
+        "title": "দেশ সেরা ১০ এর তালিকায় নরসিংদীর কাদির মোল্লা কলেজ | Abdul Kadir Mollah City College",
+        "url": "https://www.youtube.com/watch?v=22Er3kTe2XE",
+        "snippet": "দেশ সেরা ১০ এর তালিকায় নরসিংদীর কাদির মোল্লা কলেজ | Abdul Kadir Mollah City College | HSC Result. Telephone Number: +88 02 58817001-5 Fax: +88 02 58817541-2 ..."
+      },
+      {
+        "title": "দেশ সেরা ১০ এর তালিকায় নরসিংদীর কাদির মোল্লা কলেজ | Boishakhi Tv News",
+        "url": "https://www.facebook.com/BoishakhiTvNews/videos/%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE-%E0%A7%A7%E0%A7%A6-%E0%A6%8F%E0%A6%B0-%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A7%9F-%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80%E0%A6%B0-%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%B0-%E0%A6%AE%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-akmcc-hscresult-topcollege-boi/2892866654424116/",
+        "snippet": "Verified source citation via TinyFish Search Index."
+      },
+      {
+        "title": "শিক্ষা প্রতিষ্ঠানের তালিকা - নরসিংদী সদর",
+        "url": "https://narsingdisadar.narsingdi.gov.bd/pages/education-institutes?",
+        "snippet": "নরসিংদী শহরের একটি স্বনামধন্য শিক্ষা প্রতিষ্ঠান স্কলাস্টিকা মডেল কলেজ। শিক্ষাথীদের ..."
+      },
+      {
+        "title": "এইচএসসি ২০২৫ ফলে সেরা কলেজ: জিপিএ-৫-এ শীর্ষে যারা, একাদশে ভর্তির বাছাই",
+        "url": "https://kemonschool.com/bn/blog/top-colleges-hsc-2025",
+        "snippet": "এইচএসসি ২০২৫-এ সবচেয়ে বেশি ও সর্বোচ্চ হারে জিপিএ-৫ পাওয়া কলেজ — নটর ডেম, রাজউক, হলি ক্রস, আদমজী প্রভৃতি — আর একাদশে কলেজ বাছাইয়ে তালিকাটির ব্যবহার।"
+      },
+      {
+        "title": "নরসিংদী সেরা দশটি কলেজ একাদশে ভর্তির। 👇🏫 আবদুল কাদির মোল্লা সিটি কলেজ ১১৮৩ জন।🅰️➕ (২) ...",
+        "url": "https://www.facebook.com/groups/2620872814819543/posts/4065337233706420/",
+        "snippet": "নরসিংদী সেরা দশটি কলেজ একাদশে ভর্তির। 👇🏫 আবদুল কাদির মোল্লা সিটি কলেজ ১১৮৩ জন।🅰️➕ নরসিংদী বিজ্ঞান কলেজ ৩৬২ জন।🅰️➕🧑‍✈️🧕 … শতকরা হিসাব অনুযায়ী কমপক্ষে ১০০ জন শিক্ষার্থী প্রয়োজন।"
+      },
+      {
+        "title": "নরসিংদীর সেরা ১০ কলেজ তালিকা ২০২৫ একাদশ ভর্তির জন্য",
+        "url": "https://www.facebook.com/narsingdigovtcolleg/posts/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80-%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE-%E0%A6%A6%E0%A6%B6%E0%A6%9F%E0%A6%BF-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A7%87-%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%B0-%E0%A6%86%E0%A6%AC%E0%A6%A6%E0%A7%81%E0%A6%B2-%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%B0-%E0%A6%AE%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE-%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A7%A7%E0%A7%A7%E0%A7%AE%E0%A7%A9-%E0%A6%9C%E0%A6%A8%EF%B8%8F%E0%A7%A8-%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF/652010151223054/",
+        "snippet": "নরসিংদী সেরা দশটি কলেজ একাদশে ভর্তির। সিটি কলেজ ১১৮৩. College 2-Narsingdi Science College (NSC) 3-ন্যাশনাল কলেজ অব এডুকেশন 4-Narsingdi Model College 5-Narsingdi ..."
+      },
+      {
+        "title": "বাংলাদেশের সেরা কলেজ — এইচএসসি রেজাল্ট ২০২৫ র‍্যাঙ্কিং ও…",
+        "url": "https://kemonschool.com/bn/rankings/hsc",
+        "snippet": "৩,৯৮৭টি প্রতিষ্ঠান, ২০২৫ সালের ফলাফল অনুযায়ী কেমন স্কুল স্কোরে সাজানো; কমপক্ষে ২০ জন পরীক্ষার্থী। স্কোরে পাসের হার (৪৫%), জিপিএ-৫ হার (৪০%) ও পাঁচ বছরের ধারাবাহিকতা (১৫%) ধরা হয় — এটি শুধু পরীক্ষার"
+      },
+      {
+        "title": "নরসিংদী সদরের সেরা ১০ কলেজের এইচএসসি ২০২৬ ফলাফল ও এ+ তালিকা",
+        "url": "https://www.facebook.com/narsingdigovtcolleg/posts/%E0%A6%A8%E0%A6%B0%E0%A6%B8%E0%A6%BF%E0%A6%82%E0%A6%A6%E0%A7%80-%E0%A6%B8%E0%A6%A6%E0%A6%B0%E0%A7%87-%E0%A6%B8%E0%A7%87%E0%A6%B0%E0%A6%BE-%E0%A6%A6%E0%A6%B6-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%E0%A6%B0%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%B2%E0%A7%8D%E0%A6%9F-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC-%E0%A7%A7-%E0%A6%86%E0%A6%AC%E0%A6%A6%E0%A7%81%E0%A6%B2-%E0%A6%95%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%B0-%E0%A6%AE%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE-%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF-%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C-%EF%B8%8F-%E0%A7%AB%E0%A7%AC%E0%A7%A7%E0%A7%A8-%E0%A6%A8%E0%A6%B0%E0%A6%B8/1054120627678669/",
+        "snippet": "🅰️➕ (২) নরসিংদী বিজ্ঞান কলেজ ৩৬২ জন।🅰️➕ ‍✈️ (৩) নরসিংদী সরকারি কলেজ ৩২২ জন।🅰️➕ ‍ ..."
+      }
+    ],
+    "executionTimeMs": 709321
+  }
+]

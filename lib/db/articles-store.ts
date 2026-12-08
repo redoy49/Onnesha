@@ -241,10 +241,16 @@ export async function saveArticle(article: Article): Promise<Article> {
           title = EXCLUDED.title,
           category = EXCLUDED.category,
           read_time = EXCLUDED.read_time,
+          cover_image = EXCLUDED.cover_image,
           body = EXCLUDED.body,
           excerpt = EXCLUDED.excerpt,
           meta_description = EXCLUDED.meta_description,
           tags = EXCLUDED.tags,
+          likes = EXCLUDED.likes,
+          claps = EXCLUDED.claps,
+          bookmarked = EXCLUDED.bookmarked,
+          featured = EXCLUDED.featured,
+          comments = EXCLUDED.comments,
           status = EXCLUDED.status,
           sources = EXCLUDED.sources,
           seo_keywords = EXCLUDED.seo_keywords,
@@ -326,6 +332,28 @@ export async function clearAllArticles(): Promise<boolean> {
   memoryArticles = [];
   writeStoredArticles([]);
   return true;
+}
+
+/**
+ * Partially update an existing article by ID or slug (e.g., coverImage, title, body, category, status)
+ */
+export async function updateArticleByIdOrSlug(
+  idOrSlug: number | string,
+  patch: Partial<Article>
+): Promise<Article | null> {
+  const all = await getAllArticles();
+  const key = String(idOrSlug);
+  const existing = all.find((a) => String(a.id) === key || a.slug === key);
+  if (!existing) return null;
+
+  const updated: Article = {
+    ...existing,
+    ...patch,
+    id: existing.id,
+    slug: existing.slug,
+  };
+
+  return saveArticle(updated);
 }
 
 /**

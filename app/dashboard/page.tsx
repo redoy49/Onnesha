@@ -31,14 +31,18 @@ import {
   FaWandMagicSparkles,
   FaFilePen,
   FaBookOpen,
+  FaPenToSquare,
 } from "react-icons/fa6";
 import { useAuth } from "@/components/auth-context";
 import { useToast } from "@/components/toast";
 import { Header } from "@/components/header";
 import { AutomationConfig, AutomationLog } from "@/lib/ai/automation-config";
+import { AI_ENGINES, AiProviderKey } from "@/lib/ai/types";
+import { countTitleChars, isTitleInRange } from "@/lib/ai/title-utils";
 import { Article } from "@/types/article";
 import { initialArticles } from "@/lib/data/articles";
 import { NextPostCountdown } from "@/components/next-post-countdown";
+import { ArticleEditorModal } from "@/components/article-editor-modal";
 
 type ActiveTab = "articles" | "automation";
 
@@ -62,6 +66,13 @@ export default function AdminDashboardPage() {
   const [isSavingConfig, setIsSavingConfig] = useState(false);
   const [customTestTopic, setCustomTestTopic] = useState("২০২৬ সালে সেরা ৫টি প্রোগ্রামিং ল্যাঙ্গুয়েজ ও প্রডাকশন আর্কিটেকচার");
   const [testAsDraft, setTestAsDraft] = useState(true);
+  const [selectedEngine, setSelectedEngine] = useState<AiProviderKey>("gemini");
+  const [editingArticle, setEditingArticle] = useState<Article | null>(null);
+  const [lastBrainDecision, setLastBrainDecision] = useState<{
+    title: string;
+    angle?: string;
+    reasoning?: string;
+  } | null>(null);
 
   // Admin login password field if not authenticated
   const [authPasswordInput, setAuthPasswordInput] = useState("");
@@ -98,7 +109,12 @@ export default function AdminDashboardPage() {
       const res = await fetch("/api/cron/config");
       if (res.ok) {
         const data = await res.json();
-        if (data.config) setAutomationConfig(data.config);
+        if (data.config) {
+          setAutomationConfig(data.config);
+          if (data.config.preferredEngine) {
+            setSelectedEngine(data.config.preferredEngine);
+          }
+        }
         if (Array.isArray(data.logs)) setAutomationLogs(data.logs);
       }
     } catch (err) {
@@ -239,11 +255,44 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleSaveEditedArticle = async (updatedArticle: Article) => {
+    const res = await fetch("/api/articles", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${adminToken || ""}`,
+      },
+      body: JSON.stringify({
+        idOrSlug: updatedArticle.slug || updatedArticle.id,
+        patch: updatedArticle,
+      }),
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || "Failed to update article");
+    }
+
+    const data = await res.json();
+    const persisted: Article = data.article || updatedArticle;
+    setArticles((prev) => {
+      const next = prev.map((a) =>
+        String(a.id) === String(persisted.id) || a.slug === persisted.slug ? persisted : a
+      );
+      try {
+        localStorage.setItem("onnesha-articles", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    showToast("Article & custom cover image updated!");
+  };
+
   const handleRunAutomationNow = async (options?: { customTopic?: string; forceDraft?: boolean }) => {
     if (isRunningAutomation) return;
     setIsRunningAutomation(true);
     setAutomationProgressStep(1);
     setAutomationElapsedSec(0);
+    setLastBrainDecision(null);
     setAutomationRunStatus("Initializing TinyFish multi-page web research...");
 
     const timer = setInterval(() => {
@@ -260,6 +309,7 @@ export default function AdminDashboardPage() {
         body: JSON.stringify({
           customTopic: options?.customTopic || customTestTopic,
           forceDraft: options?.forceDraft !== undefined ? options.forceDraft : testAsDraft,
+          customConfig: { preferredEngine: selectedEngine },
         }),
       });
 
@@ -294,7 +344,12 @@ export default function AdminDashboardPage() {
                 setAutomationRunStatus("Complete! Article safely staged as Draft.");
                 showToast("বাংলা আর্টিকেল ড্রাফট সফলভাবে তৈরি হয়েছে!");
                 if (payload.result?.article) {
-                  const newArticle = payload.result.article;
+                  const newArticle: Article = payload.result.article;
+                  setLastBrainDecision({
+                    title: newArticle.title,
+                    angle: newArticle.editorialAngle,
+                    reasoning: newArticle.brainReasoning,
+                  });
                   setArticles((prev) => {
                     const filtered = prev.filter(
                       (a) => a.id !== newArticle.id && a.slug !== newArticle.slug
@@ -655,6 +710,15 @@ export default function AdminDashboardPage() {
                               <span className="text-[11px] font-mono text-slate-500">
                                 {article.date} • {article.readTime}
                               </span>
+                              <span
+                                className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border ${
+                                  isTitleInRange(article.title)
+                                    ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                                    : "bg-slate-100 text-slate-600 border-slate-200"
+                                }`}
+                              >
+                                {countTitleChars(article.title)} chars {isTitleInRange(article.title) ? "✓" : ""}
+                              </span>
                               {article.sources && article.sources.length > 0 && (
                                 <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md flex items-center gap-1">
                                   <FaBookOpen className="text-[9px]" />
@@ -728,6 +792,25 @@ export default function AdminDashboardPage() {
                             </span>
                           </button>
 
+                          <button
+                            type="button"
+                            onClick={() => setEditingArticle(article)}
+                            className="px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-lime-50 hover:border-lime-400 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+                            title="Edit post, change custom cover image, or format with AI"
+                          >
+                            <FaPenToSquare className="text-[11px] text-lime-700" />
+                            <span>Edit / Cover</span>
+                          </button>
+
+                          <Link
+                            href={`/blog/${article.slug}?edit=1`}
+                            className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-900 hover:text-lime-300 text-slate-700 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
+                            title="Open ClickUp-style inline editor directly on post page"
+                          >
+                            <span className="text-[11px]">Edit Inline</span>
+                            <FaArrowUpRightFromSquare className="text-[9px]" />
+                          </Link>
+
                           <Link
                             href={`/blog/${article.slug}`}
                             className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-lime-400 hover:bg-lime-50 transition"
@@ -768,13 +851,40 @@ export default function AdminDashboardPage() {
               onToggleSchedule={handleToggleScheduler}
             />
 
-            {/* 1-Click Instant Bangla Post Generator Card */}
+            {/* 1-Click Instant Own-Brain Post Generator Card */}
             <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div>
-                <h2 className="font-bold text-xl sm:text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                  <FaBolt className="text-lime-600 text-lg" />
-                  <span>১-ক্লিক বাংলা টেকনিক্যাল আর্টিকেল জেনারেটর</span>
-                </h2>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-bold text-xl sm:text-2xl text-slate-800 tracking-tight flex items-center gap-2">
+                    <FaBolt className="text-lime-600 text-lg" />
+                    <span>AI Blog Writer &amp; Custom Formatter</span>
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Checks your last 5 posts so every article gets a fresh layout, with titles kept between 50 and 60 characters.
+                  </p>
+                </div>
+              </div>
+
+              {/* AI Provider Selector Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(Object.keys(AI_ENGINES) as AiProviderKey[]).map((key) => {
+                  const meta = AI_ENGINES[key];
+                  const isActive = selectedEngine === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setSelectedEngine(key)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                        isActive
+                          ? "bg-lime-100 text-lime-950 border-lime-500 shadow-xs"
+                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      {key === "gemini" ? "Gemini / Antigravity" : meta.name}
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Topic Input Box */}
@@ -826,31 +936,50 @@ export default function AdminDashboardPage() {
 
               {/* Live Multi-Step Progress Tracker */}
               {(isRunningAutomation || automationProgressStep > 0) && (
-                <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white shadow-xl space-y-4">
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span className="flex items-center gap-2">
-                      <FaSpinner className="animate-spin text-lime-400" />
-                      <span>লাইভ পাইপলাইন এক্সেকিউশন</span>
+                <div className="p-6 rounded-3xl bg-white border border-lime-300 text-slate-900 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                    <span className="flex items-center gap-2 font-bold text-lime-800">
+                      <FaSpinner className="animate-spin text-lime-600" />
+                      <span>লাইভ পাইপলাইন চলছে</span>
                     </span>
-                    <span className="text-lime-400 font-bold">{automationElapsedSec}s</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-900 font-bold">{automationElapsedSec}s</span>
                   </div>
 
-                  <p className="text-sm font-semibold text-slate-200">{automationRunStatus}</p>
+                  <p className="text-sm font-semibold text-slate-800">{automationRunStatus}</p>
 
-                  <div className="grid grid-cols-4 gap-2 pt-2 text-[11px] font-mono">
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 1 ? "bg-lime-950/60 border-lime-500 text-lime-300 font-bold" : "bg-slate-800/40 border-slate-700 text-slate-400"}`}>
-                      ১. TinyFish Web Research
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 text-[11px] font-mono">
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 1 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                      ১. Web Research
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 2 ? "bg-lime-950/60 border-lime-500 text-lime-300 font-bold" : "bg-slate-800/40 border-slate-700 text-slate-400"}`}>
-                      ২. বাংলা ড্রাফট রাইটার
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 2 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                      ২. Layout Planner
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 3 ? "bg-lime-950/60 border-lime-500 text-lime-300 font-bold" : "bg-slate-800/40 border-slate-700 text-slate-400"}`}>
-                      ৩. Humanizer Anti-AI Pass
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 3 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                      ৩. Writer &amp; Review
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 4 ? "bg-lime-950/60 border-lime-500 text-lime-300 font-bold" : "bg-slate-800/40 border-slate-700 text-slate-400"}`}>
-                      ৪. Staged in Drafts
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 4 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                      ৪. 50–60 Title &amp; Draft
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* AI Editorial Brain Decision Summary */}
+              {lastBrainDecision && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-lime-50 border border-lime-300 space-y-1.5 text-left">
+                  <div className="text-xs font-extrabold text-lime-950 flex items-center gap-2">
+                    <FaWandMagicSparkles className="text-lime-700" />
+                    <span>AI Editorial Brain Decision</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">
+                      {countTitleChars(lastBrainDecision.title)} chars
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-800 font-medium">
+                    {lastBrainDecision.reasoning ||
+                      (lastBrainDecision.angle
+                        ? `Selected custom narrative angle: "${lastBrainDecision.angle}" based on topic & past posts.`
+                        : `Generated unique structure and staged "${lastBrainDecision.title}" as draft.`)}
+                  </p>
                 </div>
               )}
             </div>
@@ -1123,6 +1252,14 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </main>
+
+      <ArticleEditorModal
+        article={editingArticle}
+        isOpen={Boolean(editingArticle)}
+        onClose={() => setEditingArticle(null)}
+        onSaveArticle={handleSaveEditedArticle}
+        onToast={showToast}
+      />
     </div>
   );
 }

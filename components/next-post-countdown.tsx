@@ -109,71 +109,71 @@ export function NextPostCountdown({
   const minutesRemaining = Math.floor((secondsRemaining % 3600) / 60);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 text-white p-6 sm:p-8 shadow-2xl">
-      {/* Background glow according to status */}
+    <div className="relative overflow-hidden rounded-3xl bg-white border border-slate-200 text-slate-900 p-6 sm:p-8 shadow-sm">
+      {/* Subtle light ambient glow */}
       <div
         className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-all duration-1000 ${
           !isEnabled
-            ? "bg-slate-700/20"
+            ? "bg-slate-200/50"
             : colorClass === "green"
-            ? "bg-emerald-500/15"
+            ? "bg-lime-200/45"
             : colorClass === "orange"
-            ? "bg-amber-500/15"
-            : "bg-rose-500/20"
+            ? "bg-amber-200/45"
+            : "bg-rose-200/45"
         }`}
       />
 
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         {/* Left / Info Section */}
         <div className="flex-1 space-y-4 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lime-50 border border-lime-200 text-xs font-mono">
             <span
               className={`w-2 h-2 rounded-full ${
                 isExecuting
-                  ? "bg-amber-400 animate-ping"
+                  ? "bg-amber-500 animate-ping"
                   : isEnabled
-                  ? "bg-emerald-400 animate-pulse"
-                  : "bg-slate-500"
+                  ? "bg-lime-600 animate-pulse"
+                  : "bg-slate-400"
               }`}
             />
-            <span className="text-slate-300 font-semibold tracking-wide uppercase">
+            <span className="text-lime-900 font-bold tracking-wide uppercase">
               {isExecuting
-                ? "Pipeline Executing Live"
+                ? "Writing Post Now"
                 : isEnabled
-                ? "Autonomous Schedule Active"
+                ? "Daily Schedule Active"
                 : "Schedule Paused"}
             </span>
           </div>
 
           <div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Next Automated Blog Post
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              Next Scheduled Post
             </h3>
-            <p className="text-slate-400 text-sm sm:text-base mt-1.5 max-w-xl">
-              The AI autonomous agent scans verified industry web sources, synthesizes ~1,200 words in Bangla, and publishes automatically every day.
+            <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-xl leading-relaxed">
+              Researches current web sources, writes 1,000 to 1,200+ words in Bangla, and publishes or saves a draft on your daily schedule.
             </p>
           </div>
 
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Target Time</div>
-              <div className="text-sm sm:text-base font-bold text-slate-100 mt-0.5">
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Time</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
                 {timezone === "Asia/Dhaka" || timezone === "BST"
-                  ? `${scheduleTime} AM Dhaka (BST)`
+                  ? `${scheduleTime} Dhaka (BST)`
                   : `${scheduleTime} ${timezone}`}
               </div>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Local Trigger</div>
-              <div className="text-sm sm:text-base font-bold text-slate-100 mt-0.5">
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Next Run</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
                 {nextScheduledDateStr || "Calculating..."}
               </div>
             </div>
-            <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Target Length</div>
-              <div className="text-sm sm:text-base font-bold text-lime-400 mt-0.5">
-                1,000 – 1,200+ Words
+            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-lime-50/70 border border-lime-200">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-lime-800">Target Length</div>
+              <div className="text-sm sm:text-base font-bold text-lime-900 mt-0.5">
+                1,000 to 1,200+ Words
               </div>
             </div>
           </div>
@@ -185,10 +185,10 @@ export function NextPostCountdown({
                 type="button"
                 onClick={onRunNow}
                 disabled={isExecuting}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-lime-500/20 active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full lime-cta-btn font-bold text-sm transition shadow-sm disabled:opacity-50"
               >
                 <Zap className="w-4 h-4" />
-                <span>{isExecuting ? "Executing Pipeline..." : "Run Automation Now"}</span>
+                <span>{isExecuting ? "Writing Post..." : "Run Now"}</span>
               </button>
             )}
 
@@ -196,16 +196,16 @@ export function NextPostCountdown({
               <button
                 type="button"
                 onClick={onToggleSchedule}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-sm transition active:scale-95"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm transition shadow-xs"
               >
                 {isEnabled ? (
                   <>
-                    <Pause className="w-4 h-4 text-amber-400" />
+                    <Pause className="w-4 h-4 text-amber-600" />
                     <span>Pause Daily Schedule</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-4 h-4 text-emerald-400" />
+                    <Play className="w-4 h-4 text-emerald-600" />
                     <span>Resume Daily Schedule</span>
                   </>
                 )}
@@ -243,7 +243,7 @@ export function NextPostCountdown({
 
             .base-timer__path-elapsed {
               stroke-width: 7px;
-              stroke: #334155;
+              stroke: #E2E8F0;
             }
 
             .base-timer__path-remaining {
@@ -316,53 +316,53 @@ export function NextPostCountdown({
             <div className="base-timer__label px-4">
               {isExecuting ? (
                 <div className="flex flex-col items-center space-y-1 animate-pulse">
-                  <RefreshCw className="w-8 h-8 text-amber-400 animate-spin mb-1" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
-                    GENERATING
+                  <RefreshCw className="w-8 h-8 text-amber-500 animate-spin mb-1" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-700">
+                    WRITING
                   </span>
-                  <span className="text-sm font-semibold text-slate-200">
-                    Live Dispatch
+                  <span className="text-sm font-semibold text-slate-800">
+                    In Progress
                   </span>
                 </div>
               ) : !isEnabled ? (
                 <div className="flex flex-col items-center space-y-1">
                   <Pause className="w-8 h-8 text-slate-400 mb-1" />
-                  <span className="text-xl font-bold tracking-widest text-slate-300">
+                  <span className="text-xl font-bold tracking-widest text-slate-700">
                     PAUSED
                   </span>
-                  <span className="text-xs font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-500">
                     Schedule inactive
                   </span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-semibold mb-0.5">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-0.5">
                     REMAINING TIME
                   </span>
-                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-white">
+                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-slate-900">
                     {formattedTime}
                   </span>
-                  <span className="text-xs font-medium text-slate-400 mt-1">
+                  <span className="text-xs font-medium text-slate-500 mt-1">
                     {hoursRemaining > 0
                       ? `approx ${hoursRemaining}h ${minutesRemaining}m`
                       : `${minutesRemaining} minutes remaining`}
                   </span>
-                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-300">
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-600">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         colorClass === "green"
-                          ? "bg-emerald-400"
+                          ? "bg-emerald-500"
                           : colorClass === "orange"
-                          ? "bg-amber-400"
-                          : "bg-rose-400"
+                          ? "bg-amber-500"
+                          : "bg-rose-500"
                       }`}
                     />
                     <span>
                       {colorClass === "green"
-                        ? "Optimal Window"
+                        ? "On Schedule"
                         : colorClass === "orange"
-                        ? "Imminent Run"
-                        : "Triggering Soon"}
+                        ? "Running Soon"
+                        : "Starting Soon"}
                     </span>
                   </div>
                 </div>
