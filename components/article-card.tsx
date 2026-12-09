@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FaBookmark, FaRegBookmark, FaArrowRight } from "react-icons/fa6";
 import { Article, LayoutMode } from "@/types/article";
 
@@ -28,9 +29,12 @@ export function ArticleCard({
             href={`/blog/${article.slug}`}
             className="aspect-[16/9] rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
           >
-            <img
+            <Image
               src={article.coverImage}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+              unoptimized={article.coverImage?.startsWith("data:")}
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
               alt={article.title}
             />
             <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
@@ -55,8 +59,11 @@ export function ArticleCard({
 
         <div className="flex items-center justify-between pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/70">
           <div className="flex items-center gap-2.5">
-            <img
+            <Image
               src={article.authorAvatar}
+              width={28}
+              height={28}
+              unoptimized={article.authorAvatar?.startsWith("data:")}
               className="w-7 h-7 rounded-full border border-lime-400 object-cover"
               alt={article.author}
             />
@@ -96,9 +103,12 @@ export function ArticleCard({
         href={`/blog/${article.slug}`}
         className="w-full sm:w-48 h-36 shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
       >
-        <img
+        <Image
           src={article.coverImage}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          fill
+          sizes="(max-width: 640px) 100vw, 192px"
+          unoptimized={article.coverImage?.startsWith("data:")}
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
           alt={article.title}
         />
         <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
@@ -136,8 +146,11 @@ export function ArticleCard({
 
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-center gap-2">
-            <img
+            <Image
               src={article.authorAvatar}
+              width={24}
+              height={24}
+              unoptimized={article.authorAvatar?.startsWith("data:")}
               className="w-6 h-6 rounded-full border border-lime-400 object-cover"
               alt={article.author}
             />

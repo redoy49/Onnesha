@@ -17,6 +17,31 @@ interface HomeFeedClientProps {
   initialArticles: Article[];
 }
 
+const PHONETIC_ALIASES: Record<string, string[]> = {
+  narsingdi: ["নরসিংদী", "নরসিংদি", "narsingdi"],
+  নরসিংদী: ["narsingdi", "নরসিংদী", "নরসিংদি"],
+  islam: ["ইসলাম", "ইসলামিক", "islamic", "islam", "আমল", "কুরআন", "হাদিস"],
+  ইসলাম: ["islam", "islamic", "ইসলাম", "ইসলামিক"],
+  education: ["শিক্ষা", "পড়াশোনা", "পড়াশোনা", "স্কিল", "ক্যারিয়ার", "education", "study"],
+  শিক্ষা: ["education", "study", "শিক্ষা", "ক্যারিয়ার"],
+  ai: ["এআই", "কৃত্রিম বুদ্ধিমত্তা", "ai", "artificial intelligence"],
+  tech: ["প্রযুক্তি", "টেক", "সফটওয়্যার", "tech", "technology"],
+  nextjs: ["নেক্সট", "next.js", "nextjs"],
+};
+
+function expandSearchTerms(query: string): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const terms = new Set<string>([q]);
+  for (const [key, aliases] of Object.entries(PHONETIC_ALIASES)) {
+    if (q.includes(key) || aliases.some((a) => a.toLowerCase() === q)) {
+      aliases.forEach((a) => terms.add(a.toLowerCase()));
+      terms.add(key);
+    }
+  }
+  return Array.from(terms);
+}
+
 export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -88,11 +113,18 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
       }
 
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesTitle = post.title.toLowerCase().includes(q);
-        const matchesExcerpt = post.excerpt.toLowerCase().includes(q);
-        const matchesAuthor = post.author.toLowerCase().includes(q);
-        if (!matchesTitle && !matchesExcerpt && !matchesAuthor) return false;
+        const terms = expandSearchTerms(searchQuery);
+        const haystack = [
+          post.title,
+          post.excerpt,
+          post.author,
+          post.category,
+          ...(post.tags || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        const matches = terms.some((term) => haystack.includes(term));
+        if (!matches) return false;
       }
 
       if (selectedQuickTags.length > 0 && currentCategory === "All") {

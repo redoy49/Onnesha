@@ -77,12 +77,18 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-6 border-t border-slate-200 dark:border-slate-800/70 gap-4">
           <p>© {new Date().getFullYear()} Onnesha. All rights reserved. High-Contrast Personal Tech Blog.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <Link href="/" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
               Home
             </Link>
             <Link href="/about" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
-              About Author
+              About
+            </Link>
+            <Link href="/contact" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
+              Contact &amp; Sponsor
+            </Link>
+            <Link href="/privacy" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
+              Privacy Policy
             </Link>
             {isAdmin ? (
               <Link href="/dashboard" className="text-lime-700 dark:text-lime-400 font-bold hover:underline transition flex items-center gap-1">

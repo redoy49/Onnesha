@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaCircleInfo, FaArrowUpRightFromSquare, FaGoogle } from "react-icons/fa6";
 
 interface GoogleAdBannerProps {
@@ -87,15 +88,19 @@ export function GoogleAdBanner({
           </p>
         </div>
 
-        {/* Secondary Compact Notice Card */}
-        <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/70 text-left space-y-0.5">
-          <div className="text-[11px] font-semibold text-slate-800 dark:text-slate-100">
-            Advertise with Onnesha
+        {/* Secondary Compact Notice Card (Narsingdi & Tech Sponsorship CTA) */}
+        <Link
+          href="/contact?type=sponsor"
+          className="block p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/70 hover:border-lime-400 dark:hover:border-lime-500 text-left space-y-0.5 transition group"
+        >
+          <div className="text-[11px] font-semibold text-slate-800 dark:text-slate-100 group-hover:text-lime-700 dark:group-hover:text-lime-400 flex items-center justify-between">
+            <span>Advertise with Onnesha</span>
+            <FaArrowUpRightFromSquare className="text-[9px] text-slate-400 group-hover:text-lime-600" />
           </div>
           <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono leading-snug">
-            Reach 120k+ software engineers, AI researchers, and architects.
+            Sponsor Narsingdi local features, Tech &amp; Education banners.
           </p>
-        </div>
+        </Link>
       </div>
     </aside>
   );

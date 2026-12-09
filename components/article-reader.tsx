@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   FaArrowLeft,
@@ -13,6 +14,9 @@ import {
   FaXmark,
   FaXTwitter,
   FaLinkedinIn,
+  FaWhatsapp,
+  FaFacebookF,
+  FaListOl,
   FaArrowRight,
   FaCheck,
   FaArrowUpRightFromSquare,
@@ -33,6 +37,7 @@ import { generateSocialDistribution } from "@/lib/ai/social-curator";
 import { GoogleAdBanner } from "./google-ad-banner";
 import { ClickUpBlockEditor } from "./clickup-block-editor";
 import { CoverImagePicker } from "./cover-image-picker";
+import { ArticleComments } from "./article-comments";
 import { TitleLengthBadge } from "./title-length-badge";
 import { sanitizeEditorialHtml } from "@/lib/sanitize";
 import { calculateReadingTime } from "@/lib/utils";
@@ -193,9 +198,11 @@ export function ArticleReader({
     }
   };
 
-  // Sanitize and ensure responsive containers for embedded content
-  const cleanBody = React.useMemo(() => {
-    if (!liveArticle.body) return "";
+  // Sanitize, inject heading anchors for Table of Contents, and ensure responsive containers
+  const { cleanBody, tocItems } = React.useMemo(() => {
+    if (!liveArticle.body) {
+      return { cleanBody: "", tocItems: [] as { id: string; text: string; level: 2 | 3 }[] };
+    }
     let body = sanitizeEditorialHtml(liveArticle.body)
       .replace(
         /<(?:h[1-6]|section|div)[^>]*>[\s\S]*?(?:তথ্যসূত্র|External Citations|Verified Multi-Page Citations|Verified External Citations|যাচাইকৃত রেফারেন্স|সাইটেশন)[\s\S]*$/i,
@@ -223,6 +230,22 @@ export function ArticleReader({
       .replace(/bg-lime-50(?:\/\d+)?(?!\s*dark:)/g, "bg-lime-50 dark:bg-lime-950/40")
       .replace(/bg-slate-50(?:\/\d+)?(?!\s*dark:)/g, "bg-slate-50 dark:bg-slate-900");
 
+    // Extract H2/H3 headings for Table of Contents and attach anchor IDs
+    const extractedToc: { id: string; text: string; level: 2 | 3 }[] = [];
+    let headingIdx = 0;
+    body = body.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi, (_full, tag: string, attrs: string, inner: string) => {
+      const plainText = inner.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+      if (!plainText) return `<${tag}${attrs}>${inner}</${tag}>`;
+      const idMatch = attrs.match(/\sid=["']([^"']+)["']/i);
+      const id = idMatch ? idMatch[1] : `sec-${headingIdx}`;
+      headingIdx += 1;
+      extractedToc.push({ id, text: plainText, level: tag.toLowerCase() === "h2" ? 2 : 3 });
+      if (idMatch) {
+        return `<${tag}${attrs}>${inner}</${tag}>`;
+      }
+      return `<${tag} id="${id}"${attrs}>${inner}</${tag}>`;
+    });
+
     // Strip any pre-existing overflow-x-auto table wrapper to prevent double-bordered boxes
     body = body.replace(
       /<div[^>]*class="[^"]*(?:overflow-x-auto|table-wrapper)[^"]*"[^>]*>\s*(<table[\s\S]*?<\/table>)\s*<\/div>/gi,
@@ -234,7 +257,7 @@ export function ArticleReader({
       return `<div class="overflow-x-auto my-6 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-sm bg-white dark:bg-slate-900">${match}</div>`;
     });
 
-    return body;
+    return { cleanBody: body, tocItems: extractedToc };
   }, [liveArticle.body]);
 
   const getHostname = (url: string) => {
@@ -356,6 +379,17 @@ export function ArticleReader({
   const shareOnLinkedIn = () => {
     const url = encodeURIComponent(getArticleUrl());
     window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank", "noopener,noreferrer");
+  };
+
+  const shareOnWhatsApp = () => {
+    const url = getArticleUrl();
+    const text = encodeURIComponent(`${liveArticle.title} — ${url}`);
+    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+  };
+
+  const shareOnFacebook = () => {
+    const url = encodeURIComponent(getArticleUrl());
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank", "noopener,noreferrer");
   };
 
   // Companion Sticky Bar (Floating action bar for reader: sticky on mobile for effortless back navigation, static on desktop)
@@ -561,10 +595,26 @@ export function ArticleReader({
         </div>
 
         {/* Share Row */}
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono font-bold tracking-wider mr-1">
             SHARE:
           </span>
+          <button
+            onClick={shareOnWhatsApp}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-emerald-500 dark:hover:bg-emerald-500 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-white transition shadow-sm"
+            title="Share on WhatsApp"
+            type="button"
+          >
+            <FaWhatsapp className="text-xs sm:text-sm" />
+          </button>
+          <button
+            onClick={shareOnFacebook}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 border border-slate-200 dark:border-slate-700 hover:border-blue-600 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-white transition shadow-sm"
+            title="Share on Facebook"
+            type="button"
+          >
+            <FaFacebookF className="text-xs sm:text-sm" />
+          </button>
           <button
             onClick={shareOnTwitter}
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 transition shadow-sm"
@@ -605,10 +655,14 @@ export function ArticleReader({
       <div className="space-y-4">
         <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 dark:border-slate-800 shadow-md block">
           <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
-            <img
+            <Image
               src={isEditingInline ? editCoverImage : liveArticle.coverImage}
               alt={isEditingInline ? editTitle : liveArticle.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
+              unoptimized={(isEditingInline ? editCoverImage : liveArticle.coverImage)?.startsWith("data:")}
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
             {/* Subtle Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
@@ -677,6 +731,31 @@ export function ArticleReader({
     <article className="space-y-8 text-left w-full">
       {/* Sticky Companion Action Capsule */}
       {stickyBar}
+
+      {/* Table of Contents (for long multi-section articles) */}
+      {!isEditingInline && tocItems.length >= 2 && (
+        <nav
+          aria-label="Table of Contents"
+          className="p-4 sm:p-5 rounded-2xl card-pastel-support space-y-2.5"
+        >
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+            <FaListOl className="text-lime-700 dark:text-lime-400" />
+            <span>সূচিপত্র (Table of Contents)</span>
+          </div>
+          <ul className="space-y-1.5 text-sm">
+            {tocItems.map((item) => (
+              <li key={item.id} className={item.level === 3 ? "pl-4" : ""}>
+                <a
+                  href={`#${item.id}`}
+                  className="text-slate-700 dark:text-slate-300 hover:text-lime-700 dark:hover:text-lime-400 transition hover:underline inline-block"
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* Article Body Content (ClickUp Inline Editor vs Clean Reader) */}
       {isEditingInline ? (
@@ -827,9 +906,12 @@ export function ArticleReader({
 
       {/* Author Profile Card */}
       <div className="p-6 rounded-2xl card-pastel-support flex flex-col sm:flex-row items-start sm:items-center gap-5">
-        <img
+        <Image
           src={article.authorAvatar}
           alt={article.author}
+          width={64}
+          height={64}
+          unoptimized={article.authorAvatar?.startsWith("data:")}
           className="w-16 h-16 rounded-full object-cover border-2 border-lime-400 shrink-0"
         />
         <div className="space-y-1.5 flex-1">
@@ -870,10 +952,13 @@ export function ArticleReader({
               >
                 <div className="space-y-3">
                   <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
-                    <img
+                    <Image
                       src={rel.coverImage}
                       alt={rel.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      fill
+                      sizes="(max-width: 640px) 100vw, 400px"
+                      unoptimized={rel.coverImage?.startsWith("data:")}
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
                       {rel.category}
@@ -904,6 +989,8 @@ export function ArticleReader({
           </div>
         </div>
       )}
+      {/* Reader Comments & Discussion */}
+      {!isModal && <ArticleComments slug={article.slug} />}
     </article>
   );
 

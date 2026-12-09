@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FaArrowRight, FaClock } from "react-icons/fa6";
 import { Article } from "@/types/article";
 
@@ -28,8 +29,11 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
 
         {/* Top Right Author Snippet */}
         <div className="flex items-center gap-4 border-l-2 border-lime-400 pl-4 py-1">
-          <img
+          <Image
             src={featuredArticle.authorAvatar}
+            width={48}
+            height={48}
+            unoptimized={featuredArticle.authorAvatar?.startsWith("data:")}
             className="w-12 h-12 rounded-full object-cover border-2 border-lime-400 shrink-0"
             alt={featuredArticle.author}
           />
@@ -54,10 +58,14 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
         className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 dark:border-slate-800/80 shadow-md block"
       >
         <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
-          <img
+          <Image
             src={featuredArticle.coverImage}
-            alt="Hero Architecture Visual"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            alt={featuredArticle.title || "Hero Architecture Visual"}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
+            unoptimized={featuredArticle.coverImage?.startsWith("data:")}
+            className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
           {/* Subtle Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
