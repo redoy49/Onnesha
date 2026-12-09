@@ -75,14 +75,14 @@ export function CoverImagePicker({
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-7 h-7 rounded-xl bg-lime-100 text-lime-800 flex items-center justify-center text-xs">
+          <span className="w-7 h-7 rounded-xl bg-lime-100 dark:bg-lime-900/40 text-lime-800 dark:text-lime-300 flex items-center justify-center text-xs">
             <FaImage />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-slate-800">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
               Set Custom Cover Image
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Upload your own image file or paste any custom image URL
             </p>
           </div>
@@ -92,7 +92,7 @@ export function CoverImagePicker({
           <button
             type="button"
             onClick={onCancel}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition"
+            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition"
             aria-label="Close cover picker"
           >
             <FaXmark className="text-xs" />
@@ -101,14 +101,14 @@ export function CoverImagePicker({
       </div>
 
       {/* Mode Switch Tabs */}
-      <div className="inline-flex bg-slate-100 p-1 rounded-full gap-1">
+      <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-full gap-1">
         <button
           type="button"
           onClick={() => setActiveMode("upload")}
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
             activeMode === "upload"
               ? "bg-lime-400 text-slate-800 shadow-sm"
-              : "text-slate-600 hover:text-slate-800"
+              : "text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
           }`}
         >
           <FaUpload className="text-[10px]" />
@@ -120,7 +120,7 @@ export function CoverImagePicker({
           className={`px-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
             activeMode === "url"
               ? "bg-lime-400 text-slate-800 shadow-sm"
-              : "text-slate-600 hover:text-slate-800"
+              : "text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
           }`}
         >
           <FaLink className="text-[10px]" />
@@ -135,21 +135,21 @@ export function CoverImagePicker({
             e.preventDefault();
             handleFileSelected(e.dataTransfer.files?.[0]);
           }}
-          className="border-2 border-dashed border-lime-400 bg-lime-50/60 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="border-2 border-dashed border-lime-400 dark:border-lime-600/70 bg-lime-50/60 dark:bg-lime-950/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <img
               src={previewUrl || DEFAULT_FALLBACK_COVER}
               alt="Cover preview"
-              className="w-24 h-14 object-cover rounded-xl border border-slate-200 shrink-0 bg-slate-100"
+              className="w-24 h-14 object-cover rounded-xl border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-800"
             />
             <div className="min-w-0">
-              <div className="text-xs font-bold text-slate-800 truncate">
+              <div className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                 {isProcessing
                   ? "Compressing image..."
                   : uploadMeta || "Drop PNG, JPG, or WebP here"}
               </div>
-              <div className="text-[11px] text-lime-800 font-semibold mt-0.5 flex items-center gap-1">
+              <div className="text-[11px] text-lime-800 dark:text-lime-300 font-semibold mt-0.5 flex items-center gap-1">
                 <FaCheck className="text-[10px]" />
                 <span>Auto-compressed (1200px WebP) &amp; saved to DB</span>
               </div>
@@ -167,7 +167,7 @@ export function CoverImagePicker({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isProcessing}
-            className="px-4 py-2 rounded-full bg-white hover:bg-lime-100 border border-lime-500 text-lime-950 text-xs font-bold shrink-0 transition shadow-sm"
+            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-100 dark:hover:bg-slate-700 border border-lime-500 dark:border-lime-500/70 text-lime-950 dark:text-lime-300 text-xs font-bold shrink-0 transition shadow-sm"
           >
             Browse File...
           </button>
@@ -180,11 +180,11 @@ export function CoverImagePicker({
               value={urlInput}
               onChange={(e) => handleUrlPreview(e.target.value)}
               placeholder="https://images.unsplash.com/... or https://your-cdn.com/cover.webp"
-              className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500"
+              className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-500"
             />
           </div>
           {previewUrl && (
-            <div className="aspect-[21/9] max-h-36 w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+            <div className="aspect-[21/9] max-h-36 w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
               <img
                 src={previewUrl}
                 alt="Custom URL preview"
@@ -196,13 +196,13 @@ export function CoverImagePicker({
       )}
 
       {errorMsg && (
-        <p className="text-xs text-rose-600 font-mono bg-rose-50 px-3 py-2 rounded-xl border border-rose-200">
+        <p className="text-xs text-rose-600 dark:text-rose-400 font-mono bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-800/70">
           {errorMsg}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-        <span className="text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
           Updates feed cards, hero banner, and OpenGraph image
         </span>
         <div className="flex items-center gap-2">
@@ -214,7 +214,7 @@ export function CoverImagePicker({
               setUploadMeta("");
               onApplyCover(DEFAULT_FALLBACK_COVER, false);
             }}
-            className="px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-semibold flex items-center gap-1.5 transition"
+            className="px-3.5 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition"
           >
             <FaRotateLeft className="text-[10px]" />
             <span>Reset Default</span>

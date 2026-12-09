@@ -27,7 +27,7 @@ export function CategoryPills({
   onToggleLayout,
 }: CategoryPillsProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800/70">
       {/* Category Scroll Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none whitespace-nowrap">
         {CATEGORIES.map((cat) => {
@@ -39,11 +39,11 @@ export function CategoryPills({
               className={`category-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 isActive
                   ? "bg-lime-400 text-slate-800 font-bold shadow-sm border border-lime-500"
-                  : "bg-white border border-slate-200 text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/60 font-normal shadow-sm"
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 dark:hover:border-lime-400 hover:bg-lime-50/60 dark:hover:bg-slate-800 font-normal shadow-sm"
               }`}
               type="button"
             >
-              {cat.icon && <FaBookmark className={isActive ? "text-slate-800" : "text-lime-700"} />}
+              {cat.icon && <FaBookmark className={isActive ? "text-slate-800" : "text-lime-700 dark:text-lime-400"} />}
               <span>{cat.label}</span>
             </button>
           );
@@ -52,13 +52,13 @@ export function CategoryPills({
 
       {/* Layout Toggle */}
       <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-        <span className="text-xs text-slate-500 font-mono">View:</span>
+        <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">View:</span>
         <button
           onClick={() => onToggleLayout("list")}
           className={`p-2 rounded-full transition-all ${
             layoutMode === "list"
               ? "bg-lime-400 text-slate-800 shadow-sm"
-              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-800 hover:border-lime-400 shadow-sm"
+              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 dark:hover:border-lime-400 shadow-sm"
           }`}
           title="List View"
           type="button"
@@ -70,7 +70,7 @@ export function CategoryPills({
           className={`p-2 rounded-full transition-all ${
             layoutMode === "grid"
               ? "bg-lime-400 text-slate-800 shadow-sm"
-              : "bg-white text-slate-600 border border-slate-200 hover:text-slate-800 hover:border-lime-400 shadow-sm"
+              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 dark:hover:border-lime-400 shadow-sm"
           }`}
           title="Grid View"
           type="button"

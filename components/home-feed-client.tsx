@@ -199,13 +199,13 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
 
             {filteredArticles.length === 0 ? (
               <div className="py-16 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-lime-100 text-lime-800 border border-lime-300 flex items-center justify-center mx-auto text-2xl shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-lime-100 dark:bg-lime-500/15 text-lime-800 dark:text-lime-400 border border-lime-300 dark:border-lime-500/40 flex items-center justify-center mx-auto text-2xl shadow-sm">
                   <FaFolderOpen />
                 </div>
-                <h3 className="font-semibold text-xl text-slate-800">
+                <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100">
                   No matching articles found
                 </h3>
-                <p className="text-slate-600 text-xs max-w-md mx-auto">
+                <p className="text-slate-600 dark:text-slate-400 text-xs max-w-md mx-auto">
                   Try clearing search keywords or switching category filters.
                 </p>
                 <button

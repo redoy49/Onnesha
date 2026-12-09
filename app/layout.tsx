@@ -138,6 +138,25 @@ export default function RootLayout({
   return (
     <html lang="bn" className={`${roboto.variable} ${solaimanLipi.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          id="theme-fouc-guard"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem("color-scheme") ?? "light dark";
+                  var scheme = stored === "light" || stored === "dark" ? stored : "light dark";
+                  var meta = document.querySelector('meta[name="color-scheme"]');
+                  if (meta) meta.setAttribute("content", scheme);
+                  var isDark = scheme === "dark" || (scheme === "light dark" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+                  document.documentElement.classList.toggle("dark", isDark);
+                  document.documentElement.classList.toggle("light", !isDark);
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
         {/* Guard against browser extensions (Bitdefender, Bypass Paywalls) injecting bis_skin_checked before React hydration */}
         <script
           id="anti-hydration-mismatch-guard"
@@ -198,7 +217,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="bg-surface-canvas text-slate-800 font-sans antialiased min-h-screen flex flex-col bg-mesh-glow selection:bg-lime-200 selection:text-lime-950"
+        className="bg-surface-canvas dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col bg-mesh-glow selection:bg-lime-200 selection:text-lime-950"
         suppressHydrationWarning
       >
         <Providers>

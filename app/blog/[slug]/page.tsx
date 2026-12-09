@@ -126,17 +126,32 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen w-full relative bg-white flex flex-col text-slate-800">
+    <div className="min-h-screen w-full relative bg-white dark:bg-slate-950 flex flex-col text-slate-800 dark:text-slate-100">
       {/* Soft Ambient Brand Mesh Glow Top (Contained in dedicated wrapper so window sticky is never broken) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[650px] overflow-hidden z-0">
         <div
-          className="w-full h-full"
+          className="w-full h-full dark:hidden"
           style={{
             background: "#ffffff",
             backgroundImage: `
               radial-gradient(
                 circle at top center,
                 rgba(204, 235, 155, 0.2),
+                transparent 70%
+              )
+            `,
+            filter: "blur(80px)",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        <div
+          className="hidden dark:block w-full h-full"
+          style={{
+            background: "#020617",
+            backgroundImage: `
+              radial-gradient(
+                circle at top center,
+                rgba(209, 254, 23, 0.12),
                 transparent 70%
               )
             `,

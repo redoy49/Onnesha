@@ -13,6 +13,7 @@ export interface AutomationConfig {
   researchProvider: "gemini-grounding" | "tavily" | "smart-offline";
   targetWordCount: number; // default 1200
   autoPublish: boolean; // true = publish live, false = save as draft
+  pendingTopic?: string; // optional queued title for scheduled cron; automation stays off when empty
 }
 
 export interface AutomationLog {
@@ -51,6 +52,7 @@ const DEFAULT_CONFIG: AutomationConfig = {
   researchProvider: "gemini-grounding",
   targetWordCount: 1200,
   autoPublish: true,
+  pendingTopic: "",
 };
 
 // In-memory fallbacks

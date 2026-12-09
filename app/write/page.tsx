@@ -30,27 +30,27 @@ export default function WritePageRedirect() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
       <Header />
       <main className="flex-1 flex items-center justify-center p-4">
         <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-md text-center">
-          <div className="w-16 h-16 rounded-3xl bg-lime-100 text-lime-800 border border-lime-300 flex items-center justify-center text-3xl mx-auto shadow-sm">
+          <div className="w-16 h-16 rounded-3xl bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 flex items-center justify-center text-3xl mx-auto shadow-sm">
             <FaShieldHalved />
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-bold text-2xl text-slate-800">
+            <h1 className="font-bold text-2xl text-slate-800 dark:text-slate-100">
               Admin Studio Protected
             </h1>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Only authorized Admins can generate and publish blogs using ChatGPT, Claude, Gemini, Grok, Kimi, and DeepSeek. Readers have read-only access.
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4 text-left">
             <div>
-              <label className="block text-xs font-mono text-slate-600 mb-1 flex items-center gap-1.5">
-                <FaKey className="text-lime-700 text-[10px]" />
+              <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+                <FaKey className="text-lime-700 dark:text-lime-400 text-[10px]" />
                 <span>ADMIN ACCESS SECRET KEY</span>
               </label>
               <input
@@ -58,7 +58,7 @@ export default function WritePageRedirect() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin secret key"
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100 dark:focus:ring-lime-900/40"
               />
             </div>
 
@@ -77,10 +77,10 @@ export default function WritePageRedirect() {
             </div>
           </form>
 
-          <div className="pt-2 border-t border-slate-200">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
             <Link
               href="/"
-              className="text-xs text-slate-600 hover:text-lime-700 transition flex items-center justify-center gap-1.5"
+              className="text-xs text-slate-600 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition flex items-center justify-center gap-1.5"
             >
               <FaArrowLeft className="text-[10px]" />
               <span>Return to Public Reader Feed</span>

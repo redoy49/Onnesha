@@ -289,6 +289,11 @@ export default function AdminDashboardPage() {
 
   const handleRunAutomationNow = async (options?: { customTopic?: string; forceDraft?: boolean }) => {
     if (isRunningAutomation) return;
+    const topicToUse = (options?.customTopic ?? customTestTopic).trim();
+    if (!topicToUse) {
+      showToast("আগে একটি টাইটেল/বিষয় লিখুন — টাইটেল ছাড়া অটোমেশন চালু হবে না।");
+      return;
+    }
     setIsRunningAutomation(true);
     setAutomationProgressStep(1);
     setAutomationElapsedSec(0);
@@ -307,7 +312,7 @@ export default function AdminDashboardPage() {
           Authorization: `Bearer ${adminToken || ""}`,
         },
         body: JSON.stringify({
-          customTopic: options?.customTopic || customTestTopic,
+          customTopic: topicToUse,
           forceDraft: options?.forceDraft !== undefined ? options.forceDraft : testAsDraft,
           customConfig: { preferredEngine: selectedEngine },
         }),
@@ -444,14 +449,14 @@ export default function AdminDashboardPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center items-center px-4">
         <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-xl text-center">
-          <div className="w-14 h-14 rounded-2xl bg-lime-100 border border-lime-300 flex items-center justify-center mx-auto text-lime-900 text-2xl shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 flex items-center justify-center mx-auto text-lime-900 dark:text-lime-300 text-2xl shadow-sm">
             <FaShieldHalved />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-800">Admin Authentication Required</h1>
-            <p className="text-xs text-slate-600 mt-1">
+            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Admin Authentication Required</h1>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
               Please enter the secret admin passphrase to manage Onnesha editorial controls.
             </p>
           </div>
@@ -472,9 +477,9 @@ export default function AdminDashboardPage() {
               placeholder="Secret Passphrase"
               value={authPasswordInput}
               onChange={(e) => setAuthPasswordInput(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-lime-500 font-mono"
+              className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-500 font-mono"
             />
-            {authError && <div className="text-rose-600 text-xs font-semibold">{authError}</div>}
+            {authError && <div className="text-rose-600 dark:text-rose-400 text-xs font-semibold">{authError}</div>}
             <button
               type="submit"
               className="w-full py-3 rounded-2xl lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm"
@@ -483,7 +488,7 @@ export default function AdminDashboardPage() {
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium"
             >
               <FaArrowLeft className="text-[10px]" /> Return to Public Feed
             </Link>
@@ -497,20 +502,20 @@ export default function AdminDashboardPage() {
   const draftsCount = articles.filter((a) => a.status === "draft").length;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col">
       <Header />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
         {/* Top Control Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-lime-500 animate-pulse"></span>
-              <span className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 EDITORIAL DESK & AUTOMATION
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">
               Onnesha Publisher Control Center
             </h1>
           </div>
@@ -518,7 +523,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
             >
               <FaArrowLeft className="text-xs" />
               <span>Public Feed</span>
@@ -529,7 +534,7 @@ export default function AdminDashboardPage() {
                 logout();
                 router.push("/");
               }}
-              className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-rose-600 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
               type="button"
             >
               <FaRightFromBracket className="text-xs" />
@@ -539,13 +544,13 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Streamlined 2-Tab Navigation Bar */}
-        <div className="flex items-center gap-3 border-b border-slate-200 pb-4 overflow-x-auto scrollbar-none whitespace-nowrap">
+        <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 overflow-x-auto scrollbar-none whitespace-nowrap">
           <button
             onClick={() => setActiveTab("articles")}
             className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
               activeTab === "articles"
                 ? "lime-cta-btn font-bold shadow-sm"
-                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-800 hover:border-lime-400 font-semibold shadow-sm"
+                : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
             <FaListCheck className="text-xs" />
@@ -557,7 +562,7 @@ export default function AdminDashboardPage() {
             className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
               activeTab === "automation"
                 ? "lime-cta-btn font-bold shadow-sm"
-                : "bg-white text-slate-700 border border-slate-200 hover:text-slate-800 hover:border-lime-400 font-semibold shadow-sm"
+                : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
             <FaBolt className="text-xs" />
@@ -571,12 +576,12 @@ export default function AdminDashboardPage() {
         {/* ============================================================== */}
         {activeTab === "articles" && (
           <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
               <div>
-                <h2 className="font-bold text-xl text-slate-800">
+                <h2 className="font-bold text-xl text-slate-800 dark:text-slate-100">
                   Technical Dispatches & Drafts ({articles.length})
                 </h2>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                   Review automated Bangla AI drafts, publish live to reader feed, or pin featured articles.
                 </p>
               </div>
@@ -587,8 +592,8 @@ export default function AdminDashboardPage() {
                   onClick={() => setArticleFilter("all")}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
                     articleFilter === "all"
-                      ? "bg-slate-800 text-white border-slate-800 font-bold"
-                      : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
+                      ? "bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-100 font-bold"
+                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                   }`}
                 >
                   All ({articles.length})
@@ -599,7 +604,7 @@ export default function AdminDashboardPage() {
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
                     articleFilter === "published"
                       ? "bg-emerald-600 text-white border-emerald-600 font-bold"
-                      : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
+                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                   }`}
                 >
                   Live ({publishedCount})
@@ -610,7 +615,7 @@ export default function AdminDashboardPage() {
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
                     articleFilter === "draft"
                       ? "bg-amber-500 text-white border-amber-500 font-bold"
-                      : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
+                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                   }`}
                 >
                   Drafts ({draftsCount})
@@ -627,7 +632,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={handleClearAllArticles}
-                  className="px-3.5 py-2 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition"
+                  className="px-3.5 py-2 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition"
                   title="Delete all articles and start with a clean slate"
                 >
                   <FaTrash className="text-xs" />
@@ -638,7 +643,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={handleClearDrafts}
-                    className="px-3.5 py-2 rounded-full border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold flex items-center gap-1.5 transition"
+                    className="px-3.5 py-2 rounded-full border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition"
                     title="Delete all drafts and keep only published posts"
                   >
                     <FaTrash className="text-xs" />
@@ -653,19 +658,19 @@ export default function AdminDashboardPage() {
               if (articleFilter === "draft") return a.status === "draft";
               return true;
             }).length === 0 ? (
-              <div className="p-12 text-center border border-dashed border-slate-200 rounded-2xl space-y-3">
-                <FaListCheck className="text-3xl text-slate-300 mx-auto" />
-                <div className="font-bold text-sm text-slate-700">
+              <div className="p-12 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-2xl space-y-3">
+                <FaListCheck className="text-3xl text-slate-300 dark:text-slate-600 mx-auto" />
+                <div className="font-bold text-sm text-slate-700 dark:text-slate-200">
                   No {articleFilter === "draft" ? "drafts" : "articles"} found
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {articleFilter === "draft"
                     ? "Generate a new Bangla technical article in the AI Publisher tab."
                     : "No published articles available in this view."}
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {articles
                   .filter((a) => {
                     if (articleFilter === "published") return a.status !== "draft";
@@ -685,54 +690,54 @@ export default function AdminDashboardPage() {
                           <img
                             src={article.coverImage}
                             alt={article.title}
-                            className="w-16 h-12 object-cover rounded-xl shrink-0 border border-slate-200"
+                            className="w-16 h-12 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
                           />
                           <div className="space-y-1 min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               {isDraft ? (
-                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
                                   <FaFilePen className="text-[10px]" />
                                   <span>DRAFT • HUMANIZED</span>
                                 </span>
                               ) : (
-                                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 text-[10px] font-bold uppercase tracking-wider">
                                   LIVE
                                 </span>
                               )}
-                              <span className="px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[10px] font-bold uppercase">
+                              <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-[10px] font-bold uppercase">
                                 {article.category}
                               </span>
                               {article.featured && (
-                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold flex items-center gap-1">
+                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-bold flex items-center gap-1">
                                   <FaStar className="text-[9px]" /> HERO PINNED
                                 </span>
                               )}
-                              <span className="text-[11px] font-mono text-slate-500">
+                              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                                 {article.date} • {article.readTime}
                               </span>
                               <span
                                 className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border ${
                                   isTitleInRange(article.title)
-                                    ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                                    : "bg-slate-100 text-slate-600 border-slate-200"
+                                    ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/60"
+                                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                                 }`}
                               >
                                 {countTitleChars(article.title)} chars {isTitleInRange(article.title) ? "✓" : ""}
                               </span>
                               {article.sources && article.sources.length > 0 && (
-                                <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md flex items-center gap-1">
                                   <FaBookOpen className="text-[9px]" />
                                   <span>{article.sources.length} Sources</span>
                                 </span>
                               )}
                               {article.rigorScore && (
-                                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-md flex items-center gap-1 font-bold">
-                                  <FaShieldHalved className="text-[9px] text-emerald-600" />
+                                <span className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/60 px-2 py-0.5 rounded-md flex items-center gap-1 font-bold">
+                                  <FaShieldHalved className="text-[9px] text-emerald-600 dark:text-emerald-400" />
                                   <span>{article.rigorScore}% Rigor</span>
                                 </span>
                               )}
                             </div>
-                            <h3 className="font-semibold text-sm text-slate-800 truncate hover:text-lime-700 transition-colors">
+                            <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
                               {article.title}
                             </h3>
                           </div>
@@ -770,10 +775,10 @@ export default function AdminDashboardPage() {
                               navigator.clipboard.writeText(text);
                               showToast("১-ক্লিক লিঙ্কডইন পোস্ট টেক্সট কপি হয়েছে!");
                             }}
-                            className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-lime-300 text-slate-700 hover:text-slate-800 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
+                            className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-300 dark:hover:bg-lime-400 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
                             title="Copy 1-Click LinkedIn & X Social Post Package"
                           >
-                            <FaBolt className="text-[10px] text-lime-700" />
+                            <FaBolt className="text-[10px] text-lime-700 dark:text-lime-400" />
                             <span className="text-[11px]">Social Post</span>
                           </button>
 
@@ -781,12 +786,12 @@ export default function AdminDashboardPage() {
                             onClick={() => handleToggleFeatured(article.id)}
                             className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition ${
                               article.featured
-                                ? "bg-amber-100 text-amber-900 border-amber-300 font-bold"
-                                : "border-slate-200 text-slate-600 hover:text-amber-700 hover:border-amber-300"
+                                ? "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700/60 font-bold"
+                                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-600"
                             }`}
                             title="Set as Hero featured article"
                           >
-                            {article.featured ? <FaStar className="text-amber-600" /> : <FaRegStar />}
+                            {article.featured ? <FaStar className="text-amber-600 dark:text-amber-400" /> : <FaRegStar />}
                             <span className="text-[11px]">
                               {article.featured ? "Featured" : "Set Hero"}
                             </span>
@@ -795,16 +800,16 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => setEditingArticle(article)}
-                            className="px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-lime-50 hover:border-lime-400 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+                            className="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
                             title="Edit post, change custom cover image, or format with AI"
                           >
-                            <FaPenToSquare className="text-[11px] text-lime-700" />
+                            <FaPenToSquare className="text-[11px] text-lime-700 dark:text-lime-400" />
                             <span>Edit / Cover</span>
                           </button>
 
                           <Link
                             href={`/blog/${article.slug}?edit=1`}
-                            className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-900 hover:text-lime-300 text-slate-700 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
+                            className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-lime-400 hover:text-lime-300 dark:hover:text-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition shadow-sm"
                             title="Open ClickUp-style inline editor directly on post page"
                           >
                             <span className="text-[11px]">Edit Inline</span>
@@ -813,7 +818,7 @@ export default function AdminDashboardPage() {
 
                           <Link
                             href={`/blog/${article.slug}`}
-                            className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50 transition"
+                            className="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50 dark:hover:bg-slate-800 transition"
                             title="Preview / View Article"
                           >
                             <FaEye className="text-xs" />
@@ -821,7 +826,7 @@ export default function AdminDashboardPage() {
 
                           <button
                             onClick={() => handleDeleteArticle(article.id)}
-                            className="p-2 rounded-full border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition"
+                            className="p-2 rounded-full border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:border-rose-300 dark:hover:border-rose-700 transition"
                             title="Delete Article"
                           >
                             <FaTrash className="text-xs" />
@@ -855,11 +860,11 @@ export default function AdminDashboardPage() {
             <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-bold text-xl sm:text-2xl text-slate-800 tracking-tight flex items-center gap-2">
-                    <FaBolt className="text-lime-600 text-lg" />
+                  <h2 className="font-bold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                    <FaBolt className="text-lime-600 dark:text-lime-400 text-lg" />
                     <span>AI Blog Writer &amp; Custom Formatter</span>
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     Checks your last 5 posts so every article gets a fresh layout, with titles kept between 50 and 60 characters.
                   </p>
                 </div>
@@ -877,8 +882,8 @@ export default function AdminDashboardPage() {
                       onClick={() => setSelectedEngine(key)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
                         isActive
-                          ? "bg-lime-100 text-lime-950 border-lime-500 shadow-xs"
-                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300"
+                          ? "bg-lime-100 dark:bg-lime-950/70 text-lime-950 dark:text-lime-300 border-lime-500 shadow-xs"
+                          : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                       }`}
                     >
                       {key === "gemini" ? "Gemini / Antigravity" : meta.name}
@@ -889,7 +894,7 @@ export default function AdminDashboardPage() {
 
               {/* Topic Input Box */}
               <div className="space-y-3">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                   আর্টিকেলের বিষয়বস্তু বা শিরোনাম লিখুন:
                 </label>
                 <div className="relative">
@@ -898,13 +903,13 @@ export default function AdminDashboardPage() {
                     value={customTestTopic}
                     onChange={(e) => setCustomTestTopic(e.target.value)}
                     placeholder="যেমন: ২০২৬ সালে সেরা ৫টি প্রোগ্রামিং ল্যাঙ্গুয়েজ..."
-                    className="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3.5 text-sm text-slate-800 focus:outline-none focus:border-lime-500 transition shadow-inner font-medium"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-500 transition shadow-inner font-medium"
                   />
                   {customTestTopic && (
                     <button
                       type="button"
                       onClick={() => setCustomTestTopic("")}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-2 py-1"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-bold px-2 py-1"
                     >
                       Clear
                     </button>
@@ -936,28 +941,28 @@ export default function AdminDashboardPage() {
 
               {/* Live Multi-Step Progress Tracker */}
               {(isRunningAutomation || automationProgressStep > 0) && (
-                <div className="p-6 rounded-2xl card-pastel-primary text-slate-800 space-y-4">
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-500">
-                    <span className="flex items-center gap-2 font-bold text-lime-800">
-                      <FaSpinner className="animate-spin text-lime-600" />
+                <div className="p-6 rounded-2xl card-pastel-primary text-slate-800 dark:text-slate-100 space-y-4">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <span className="flex items-center gap-2 font-bold text-lime-800 dark:text-lime-400">
+                      <FaSpinner className="animate-spin text-lime-600 dark:text-lime-400" />
                       <span>লাইভ পাইপলাইন চলছে</span>
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-900 font-bold">{automationElapsedSec}s</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 font-bold">{automationElapsedSec}s</span>
                   </div>
 
-                  <p className="text-sm font-semibold text-slate-800">{automationRunStatus}</p>
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{automationRunStatus}</p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 text-[11px] font-mono">
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 1 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 1 ? "bg-lime-50 dark:bg-lime-950/50 border-lime-400 dark:border-lime-600 text-lime-950 dark:text-lime-300 font-bold" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400"}`}>
                       ১. Web Research
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 2 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 2 ? "bg-lime-50 dark:bg-lime-950/50 border-lime-400 dark:border-lime-600 text-lime-950 dark:text-lime-300 font-bold" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400"}`}>
                       ২. Layout Planner
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 3 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 3 ? "bg-lime-50 dark:bg-lime-950/50 border-lime-400 dark:border-lime-600 text-lime-950 dark:text-lime-300 font-bold" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400"}`}>
                       ৩. Writer &amp; Review
                     </div>
-                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 4 ? "bg-lime-50 border-lime-400 text-lime-950 font-bold" : "bg-slate-50 border-slate-200 text-slate-500"}`}>
+                    <div className={`p-2.5 rounded-xl border ${automationProgressStep >= 4 ? "bg-lime-50 dark:bg-lime-950/50 border-lime-400 dark:border-lime-600 text-lime-950 dark:text-lime-300 font-bold" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400"}`}>
                       ৪. 50–60 Title &amp; Draft
                     </div>
                   </div>
@@ -967,14 +972,14 @@ export default function AdminDashboardPage() {
               {/* AI Editorial Brain Decision Summary */}
               {lastBrainDecision && (
                 <div className="p-4 sm:p-5 rounded-2xl card-pastel-primary space-y-1.5 text-left">
-                  <div className="text-xs font-semibold text-lime-950 flex items-center gap-2">
-                    <FaWandMagicSparkles className="text-lime-700" />
+                  <div className="text-xs font-semibold text-lime-950 dark:text-lime-300 flex items-center gap-2">
+                    <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400" />
                     <span>AI Editorial Brain Decision</span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono text-[10px]">
                       {countTitleChars(lastBrainDecision.title)} chars
                     </span>
                   </div>
-                  <p className="text-xs text-slate-800 font-medium">
+                  <p className="text-xs text-slate-800 dark:text-slate-200 font-medium">
                     {lastBrainDecision.reasoning ||
                       (lastBrainDecision.angle
                         ? `Selected custom narrative angle: "${lastBrainDecision.angle}" based on topic & past posts.`
@@ -988,12 +993,12 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Schedule Settings (Clutter-Free) */}
               <div className="lg:col-span-5 card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                  <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">
-                    <FaGear className="text-lime-700" />
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                  <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <FaGear className="text-lime-700 dark:text-lime-400" />
                     <span>শিডিউল ও ক্রন কনফিগারেশন</span>
                   </h3>
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                     SERVER CRON
                   </span>
                 </div>
@@ -1001,13 +1006,13 @@ export default function AdminDashboardPage() {
                 {automationConfig && (
                   <form onSubmit={handleSaveAutomationConfig} className="space-y-5">
                     {/* Enable Toggle */}
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                       <div>
-                        <div className="font-bold text-xs text-slate-800">
+                        <div className="font-bold text-xs text-slate-800 dark:text-slate-100">
                           প্রতিদিনের স্বয়ংক্রিয় শিডিউল
                         </div>
-                        <div className="text-[11px] text-slate-500">
-                          নির্দিষ্ট সময়ে ব্যাকগ্রাউন্ডে রান হবে
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                          নির্দিষ্ট সময়ে রান হবে (শুধু টাইটেল দেওয়া থাকলে)
                         </div>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
@@ -1022,14 +1027,14 @@ export default function AdminDashboardPage() {
                           }
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime-500"></div>
+                        <div className="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime-500"></div>
                       </label>
                     </div>
 
                     {/* Schedule Time & Timezone */}
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-mono font-bold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-mono font-bold text-slate-700 dark:text-slate-200 mb-1">
                           সময় (24H FORMAT)
                         </label>
                         <input
@@ -1042,12 +1047,12 @@ export default function AdminDashboardPage() {
                             })
                           }
                           placeholder="06:00"
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500 font-bold"
+                          className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500 font-bold"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-mono font-bold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-mono font-bold text-slate-700 dark:text-slate-200 mb-1">
                           টাইমজোন
                         </label>
                         <select
@@ -1058,7 +1063,7 @@ export default function AdminDashboardPage() {
                               timezone: e.target.value,
                             })
                           }
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-lime-500"
+                          className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500"
                         >
                           <option value="Asia/Dhaka">Asia/Dhaka (বাংলাদেশ সময়)</option>
                           <option value="UTC">UTC (00:00 UTC)</option>
@@ -1071,10 +1076,10 @@ export default function AdminDashboardPage() {
                     {/* Target Word Count */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-mono font-bold text-slate-700">
+                        <label className="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-200">
                           টার্গেট ওয়ার্ড কাউন্ট: ~{automationConfig.targetWordCount} শব্দ
                         </label>
-                        <span className="text-xs font-mono text-lime-800 font-bold">
+                        <span className="text-xs font-mono text-lime-800 dark:text-lime-400 font-bold">
                           {automationConfig.targetWordCount} words
                         </span>
                       </div>
@@ -1117,13 +1122,13 @@ export default function AdminDashboardPage() {
 
               {/* Right Column: Execution History & Research Audit Logs */}
               <div className="lg:col-span-7 card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div>
-                    <h3 className="font-bold text-base text-slate-800 flex items-center gap-2">
-                      <FaListCheck className="text-lime-700" />
+                    <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                      <FaListCheck className="text-lime-700 dark:text-lime-400" />
                       <span>Automation Activity & Research Citations</span>
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       TinyFish সোর্স ভেরিফিকেশন ও এক্সিকিউশন ইতিহাস
                     </p>
                   </div>
@@ -1133,7 +1138,7 @@ export default function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={handleClearAutomationLogs}
-                        className="px-3 py-1.5 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition"
+                        className="px-3 py-1.5 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition"
                         title="Clear execution history"
                       >
                         <FaTrash className="text-xs" />
@@ -1146,7 +1151,7 @@ export default function AdminDashboardPage() {
                         loadAutomationData();
                         showToast("Logs refreshed.");
                       }}
-                      className="p-2 rounded-full border border-slate-200 text-slate-600 hover:text-slate-800 transition"
+                      className="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 transition"
                       title="Refresh logs"
                     >
                       <FaArrowRotateRight className="text-xs" />
@@ -1155,7 +1160,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {automationLogs.length === 0 ? (
-                  <div className="p-8 text-center text-slate-400 text-xs font-mono">
+                  <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs font-mono">
                     No automation executions recorded yet.
                   </div>
                 ) : (
@@ -1163,30 +1168,30 @@ export default function AdminDashboardPage() {
                     {automationLogs.map((log) => (
                       <div
                         key={log.id}
-                        className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-left"
+                        className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2.5 text-left"
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                               log.status === "published"
-                                ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                                ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/60"
                                 : log.status === "draft"
-                                ? "bg-amber-50 text-amber-800 border-amber-300"
-                                : "bg-rose-50 text-rose-800 border-rose-300"
+                                ? "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/60"
+                                : "bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700/60"
                             }`}
                           >
                             {log.status === "draft" ? "DRAFT • HUMANIZED" : log.status}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500">
+                          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                             {new Date(log.timestamp).toLocaleString()}
                           </span>
                         </div>
 
                         <div>
-                          <div className="font-semibold text-sm text-slate-800">
+                          <div className="font-semibold text-sm text-slate-800 dark:text-slate-100">
                             {log.topic}
                           </div>
-                          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 mt-1">
+                          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
                             <span>~{log.wordCount} words</span>
                             <span>•</span>
                             <span>{log.sourcesCount || (log.sources ? log.sources.length : 0)} Sources Cited</span>
@@ -1195,9 +1200,9 @@ export default function AdminDashboardPage() {
 
                         {/* Citations List */}
                         {log.sources && log.sources.length > 0 && (
-                          <div className="space-y-1.5 pt-2 border-t border-slate-200">
-                            <div className="text-[10px] font-mono font-bold text-slate-600 uppercase flex items-center gap-1.5">
-                              <FaGlobe className="text-[9px] text-lime-700" />
+                          <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
+                            <div className="text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300 uppercase flex items-center gap-1.5">
+                              <FaGlobe className="text-[9px] text-lime-700 dark:text-lime-400" />
                               <span>TinyFish Verified Web Sources ({log.sources.length}):</span>
                             </div>
                             <div className="flex flex-wrap gap-1.5">
@@ -1207,7 +1212,7 @@ export default function AdminDashboardPage() {
                                   href={source.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[11px] bg-white border border-slate-200 text-slate-700 hover:text-lime-800 hover:border-lime-400 px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
+                                  className="text-[11px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-lime-800 dark:hover:text-lime-400 hover:border-lime-400 px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
                                 >
                                   <span className="truncate max-w-[180px]">{source.title}</span>
                                   <FaArrowUpRightFromSquare className="text-[9px] text-slate-400 shrink-0" />
@@ -1217,29 +1222,29 @@ export default function AdminDashboardPage() {
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
                           {log.slug ? (
                             <Link
                               href={`/blog/${log.slug}`}
                               target="_blank"
-                              className="text-xs font-bold text-lime-800 hover:text-lime-950 flex items-center gap-1.5 transition"
+                              className="text-xs font-bold text-lime-800 dark:text-lime-400 hover:text-lime-950 dark:hover:text-lime-300 flex items-center gap-1.5 transition"
                             >
                               <span>View Post</span>
                               <FaArrowUpRightFromSquare className="text-[10px]" />
                             </Link>
                           ) : (
-                            <span className="text-xs text-slate-500 font-mono">No article URL</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">No article URL</span>
                           )}
 
                           {log.status === "draft" && (
-                            <span className="text-[11px] font-mono text-amber-700 flex items-center gap-1 font-bold">
+                            <span className="text-[11px] font-mono text-amber-700 dark:text-amber-400 flex items-center gap-1 font-bold">
                               <FaCheck className="text-[10px]" /> Staged as Reviewable Draft
                             </span>
                           )}
                         </div>
 
                         {log.error && (
-                          <p className="text-[11px] text-rose-600 font-mono bg-white p-2.5 rounded-xl border border-rose-200">
+                          <p className="text-[11px] text-rose-600 dark:text-rose-400 font-mono bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-rose-200 dark:border-rose-800/60">
                             {log.error}
                           </p>
                         )}

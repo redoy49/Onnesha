@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
       <Header />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16 w-full space-y-10 text-left">
@@ -40,17 +40,17 @@ export default function AboutPage() {
               alt={defaultAuthor.name}
             />
             <div className="space-y-2 text-center sm:text-left">
-              <span className="px-3.5 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-xs font-mono font-bold uppercase shadow-sm">
+              <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-xs font-mono font-bold uppercase shadow-sm">
                 AUTHOR & RESEARCHER
               </span>
-              <h1 className="font-bold text-3xl sm:text-4xl text-slate-800 tracking-tight">
+              <h1 className="font-bold text-3xl sm:text-4xl text-slate-800 dark:text-slate-100 tracking-tight">
                 {defaultAuthor.name}
               </h1>
-              <p className="text-sm font-mono text-lime-800 font-bold">{defaultAuthor.role}</p>
+              <p className="text-sm font-mono text-lime-800 dark:text-lime-400 font-bold">{defaultAuthor.role}</p>
             </div>
           </div>
 
-          <p className="text-slate-700 text-base sm:text-lg leading-relaxed pt-4 border-t border-slate-100">
+          <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed pt-4 border-t border-slate-100 dark:border-slate-800">
             {defaultAuthor.bio}
           </p>
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
             >
               <FaXTwitter /> <span>Twitter</span>
             </a>
@@ -67,7 +67,7 @@ export default function AboutPage() {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
             >
               <FaLinkedinIn /> <span>LinkedIn</span>
             </a>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:text-slate-800 hover:border-lime-400 hover:bg-lime-50/50 transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
             >
               <FaDribbble /> <span>Dribbble</span>
             </a>
@@ -84,16 +84,16 @@ export default function AboutPage() {
 
         {/* Editorial Mission */}
         <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 border border-lime-300 text-lime-900 text-xs font-bold uppercase tracking-wider shadow-sm">
-            <FaBolt className="text-lime-700 text-xs" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-bold uppercase tracking-wider shadow-sm">
+            <FaBolt className="text-lime-700 dark:text-lime-400 text-xs" />
             THE ONNESHA MANIFESTO
           </div>
 
-          <h2 className="font-bold text-2xl sm:text-3xl text-slate-800 tracking-tight">
+          <h2 className="font-bold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 tracking-tight">
             Bridging AI Augmentation, Modern 60-30-10 Design, and Systems Architecture
           </h2>
 
-          <div className="prose max-w-none text-slate-700 text-base leading-relaxed space-y-4">
+          <div className="prose max-w-none text-slate-700 dark:text-slate-300 text-base leading-relaxed space-y-4">
             <p>
               Onnesha was born out of a desire to create a digital editorial experience that marries
               refined aesthetics with uncompromising web engineering performance.
@@ -108,26 +108,26 @@ export default function AboutPage() {
 
         {/* Tech Stack Specs */}
         <section className="card-pastel-support rounded-2xl p-8 space-y-6">
-          <h3 className="font-bold text-xl text-slate-800 tracking-tight">
+          <h3 className="font-bold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
             Platform Architecture & Multi-Model AI Engine
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="font-mono text-lime-800 font-bold">Framework</span>
-              <p className="text-slate-800 font-semibold">Next.js 15 (App Router) + React 19</p>
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Framework</span>
+              <p className="text-slate-800 dark:text-slate-100 font-semibold">Next.js 15 (App Router) + React 19</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="font-mono text-lime-800 font-bold">Styling & Design Tokens</span>
-              <p className="text-slate-800 font-semibold">Tailwind CSS + 60-30-10 Electric Lime</p>
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Styling & Design Tokens</span>
+              <p className="text-slate-800 dark:text-slate-100 font-semibold">Tailwind CSS + 60-30-10 Electric Lime</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="font-mono text-lime-800 font-bold">Typography</span>
-              <p className="text-slate-800 font-semibold">SolaimanLipi (Self-Hosted Local Font)</p>
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Typography</span>
+              <p className="text-slate-800 dark:text-slate-100 font-semibold">SolaimanLipi (Self-Hosted Local Font)</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="font-mono text-lime-800 font-bold">Role Access & Security</span>
-              <p className="text-slate-800 font-semibold">Admin-Gated AI Publishing / Read-Only Readers</p>
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Role Access & Security</span>
+              <p className="text-slate-800 dark:text-slate-100 font-semibold">Admin-Gated AI Publishing / Read-Only Readers</p>
             </div>
           </div>
         </section>

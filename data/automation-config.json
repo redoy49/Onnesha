@@ -15,5 +15,6 @@
   "preferredEngine": "gemini",
   "researchProvider": "gemini-grounding",
   "targetWordCount": 1200,
-  "autoPublish": true
+  "autoPublish": true,
+  "pendingTopic": ""
 }

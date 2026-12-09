@@ -106,13 +106,13 @@ export function ClickUpBlockEditor({
         blockquote: {
           HTMLAttributes: {
             class:
-              "card-pastel-support pl-6 pr-5 italic text-slate-800 my-6 py-4 rounded-2xl font-medium",
+              "card-pastel-support pl-6 pr-5 italic text-slate-800 dark:text-slate-100 my-6 py-4 rounded-2xl font-medium",
           },
         },
         link: {
           openOnClick: false,
           HTMLAttributes: {
-            class: "text-lime-700 underline font-semibold hover:text-lime-800",
+            class: "text-lime-700 dark:text-lime-400 underline font-semibold hover:text-lime-800 dark:hover:text-lime-300",
           },
         },
       }),
@@ -121,13 +121,13 @@ export function ClickUpBlockEditor({
       }),
       Image.configure({
         HTMLAttributes: {
-          class: "rounded-2xl border border-slate-200 shadow-sm my-6 max-w-full",
+          class: "rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm my-6 max-w-full",
         },
       }),
       Table.configure({
         resizable: false,
         HTMLAttributes: {
-          class: "min-w-full border-collapse text-left text-sm text-slate-700",
+          class: "min-w-full border-collapse text-left text-sm text-slate-700 dark:text-slate-200",
         },
       }),
       TableRow,
@@ -141,7 +141,7 @@ export function ClickUpBlockEditor({
     editorProps: {
       attributes: {
         class:
-          "prose max-w-none font-serif text-slate-800 text-base leading-[1.85] focus:outline-none min-h-[340px] px-1",
+          "prose dark:prose-invert max-w-none font-serif text-slate-800 dark:text-slate-200 text-base leading-[1.85] focus:outline-none min-h-[340px] px-1",
       },
     },
     onUpdate: ({ editor: ed }) => {
@@ -232,7 +232,7 @@ export function ClickUpBlockEditor({
       label: "AI Write Section",
       description: "Ask AI Brain to draft a fresh section here",
       keywords: ["ai", "write", "brain", "section"],
-      icon: <FaWandMagicSparkles className="text-lime-700" />,
+      icon: <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400" />,
     },
     {
       id: "ai-reformat-post",
@@ -240,7 +240,7 @@ export function ClickUpBlockEditor({
       label: "AI Reformat Entire Post",
       description: "Re-architect layout dynamically (no static format)",
       keywords: ["ai", "reformat", "layout", "format"],
-      icon: <FaWandMagicSparkles className="text-lime-700" />,
+      icon: <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400" />,
     },
     {
       id: "h2",
@@ -248,7 +248,7 @@ export function ClickUpBlockEditor({
       label: "Heading 2",
       description: "Major editorial section heading",
       keywords: ["h2", "heading", "title"],
-      icon: <FaHeading className="text-slate-600" />,
+      icon: <FaHeading className="text-slate-600 dark:text-slate-300" />,
     },
     {
       id: "h3",
@@ -256,7 +256,7 @@ export function ClickUpBlockEditor({
       label: "Heading 3",
       description: "Sub-section heading",
       keywords: ["h3", "subheading"],
-      icon: <FaHeading className="text-slate-500 text-xs" />,
+      icon: <FaHeading className="text-slate-500 dark:text-slate-400 text-xs" />,
     },
     {
       id: "callout-lime",
@@ -264,7 +264,7 @@ export function ClickUpBlockEditor({
       label: "Callout Card (Lime)",
       description: "Highlight insight or key takeaway",
       keywords: ["callout", "box", "note", "highlight"],
-      icon: <FaSquarePollHorizontal className="text-lime-600" />,
+      icon: <FaSquarePollHorizontal className="text-lime-600 dark:text-lime-400" />,
     },
     {
       id: "code",
@@ -272,7 +272,7 @@ export function ClickUpBlockEditor({
       label: "Code Block",
       description: "Syntax-styled dark code blueprint",
       keywords: ["code", "pre", "snippet"],
-      icon: <FaCode className="text-slate-700" />,
+      icon: <FaCode className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "table",
@@ -280,7 +280,7 @@ export function ClickUpBlockEditor({
       label: "Comparison Table",
       description: "Clean 3×3 responsive data table",
       keywords: ["table", "matrix", "compare"],
-      icon: <FaTable className="text-slate-700" />,
+      icon: <FaTable className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "checklist",
@@ -288,7 +288,7 @@ export function ClickUpBlockEditor({
       label: "Checklist",
       description: "Interactive task checklist items",
       keywords: ["checklist", "todo", "task"],
-      icon: <FaListCheck className="text-slate-700" />,
+      icon: <FaListCheck className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "bullet",
@@ -296,7 +296,7 @@ export function ClickUpBlockEditor({
       label: "Bullet List",
       description: "Standard unordered bullet points",
       keywords: ["list", "bullet", "ul"],
-      icon: <FaListUl className="text-slate-700" />,
+      icon: <FaListUl className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "numbered",
@@ -304,7 +304,7 @@ export function ClickUpBlockEditor({
       label: "Numbered List",
       description: "Step-by-step ordered sequence",
       keywords: ["numbered", "ol", "steps"],
-      icon: <FaListOl className="text-slate-700" />,
+      icon: <FaListOl className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "quote",
@@ -312,7 +312,7 @@ export function ClickUpBlockEditor({
       label: "Blockquote",
       description: "Editorial pull quote",
       keywords: ["quote", "blockquote"],
-      icon: <FaQuoteLeft className="text-slate-700" />,
+      icon: <FaQuoteLeft className="text-slate-700 dark:text-slate-300" />,
     },
     {
       id: "image",
@@ -320,7 +320,7 @@ export function ClickUpBlockEditor({
       label: "Image (Upload / URL)",
       description: "Insert inline image into article",
       keywords: ["image", "photo", "img", "upload"],
-      icon: <FaImage className="text-slate-700" />,
+      icon: <FaImage className="text-slate-700 dark:text-slate-300" />,
     },
   ];
 
@@ -528,7 +528,7 @@ export function ClickUpBlockEditor({
       className="relative card-pastel-support rounded-2xl p-4 sm:p-6 space-y-4 text-left"
     >
       {/* Top Quick Bar (Block Insert + AI Reformat + HTML Toggle) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -538,7 +538,7 @@ export function ClickUpBlockEditor({
               setSlashCoords({ top: 56, left: 16 });
               setSlashOpen((prev) => !prev);
             }}
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-lime-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center gap-1.5 transition"
           >
             <FaPlus className="text-[10px]" />
             <span>Insert Block (/)</span>
@@ -548,7 +548,7 @@ export function ClickUpBlockEditor({
             type="button"
             disabled={isAiBusy || isHtmlMode}
             onClick={() => setShowAiWritePrompt((prev) => !prev)}
-            className="px-3 py-1.5 rounded-full bg-lime-100 hover:bg-lime-300 border border-lime-300 text-lime-950 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
           >
             <FaWandMagicSparkles className="text-[10px]" />
             <span>AI Write Section</span>
@@ -564,7 +564,7 @@ export function ClickUpBlockEditor({
                 to: editor.state.doc.content.size,
               });
             }}
-            className="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
           >
             {isAiBusy ? (
               <FaSpinner className="animate-spin text-[10px]" />
@@ -580,8 +580,8 @@ export function ClickUpBlockEditor({
           onClick={handleToggleHtmlMode}
           className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold border flex items-center gap-1.5 transition ${
             isHtmlMode
-              ? "bg-slate-900 text-lime-300 border-slate-900"
-              : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+              ? "bg-slate-900 text-lime-300 border-slate-900 dark:border-lime-500/50"
+              : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
           }`}
         >
           <FaFileCode className="text-[11px]" />
@@ -591,13 +591,13 @@ export function ClickUpBlockEditor({
 
       {/* Inline AI Section Writer Prompt */}
       {showAiWritePrompt && (
-        <div className="p-3.5 rounded-2xl bg-lime-50 border border-lime-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="p-3.5 rounded-2xl bg-lime-50 dark:bg-lime-950/40 border border-lime-300 dark:border-lime-800/70 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <input
             type="text"
             value={aiWriteInstruction}
             onChange={(e) => setAiWriteInstruction(e.target.value)}
             placeholder="Describe the section you want AI Brain to write..."
-            className="flex-1 bg-white border border-lime-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-lime-600"
+            className="flex-1 bg-white dark:bg-slate-900 border border-lime-300 dark:border-lime-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-600"
           />
           <div className="flex items-center gap-2">
             <button
@@ -622,7 +622,7 @@ export function ClickUpBlockEditor({
             <button
               type="button"
               onClick={() => setShowAiWritePrompt(false)}
-              className="px-3 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-semibold"
+              className="px-3 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold"
             >
               Cancel
             </button>
@@ -755,11 +755,11 @@ export function ClickUpBlockEditor({
       {slashOpen && !isHtmlMode && (
         <div
           style={{ top: `${slashCoords.top}px`, left: `${slashCoords.left}px` }}
-          className="absolute z-40 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
+          className="absolute z-40 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden"
         >
           <div className="max-h-80 overflow-y-auto p-1.5 space-y-1">
             {filteredSlashItems.length === 0 ? (
-              <div className="p-3 text-xs text-slate-500 text-center">No matching blocks</div>
+              <div className="p-3 text-xs text-slate-500 dark:text-slate-400 text-center">No matching blocks</div>
             ) : (
               filteredSlashItems.map((item, idx) => {
                 const isSelected = idx === slashSelectedIdx;
@@ -775,17 +775,17 @@ export function ClickUpBlockEditor({
                     className={`w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 transition ${
                       isAi
                         ? isSelected
-                          ? "bg-lime-200 text-slate-800"
-                          : "bg-lime-50 hover:bg-lime-100 text-slate-800"
+                          ? "bg-lime-200 dark:bg-lime-900/60 text-slate-800 dark:text-lime-200"
+                          : "bg-lime-50 dark:bg-lime-950/40 hover:bg-lime-100 dark:hover:bg-lime-900/50 text-slate-800 dark:text-slate-100"
                         : isSelected
-                        ? "bg-slate-100 text-slate-800"
-                        : "hover:bg-slate-50 text-slate-800"
+                        ? "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                        : "hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200"
                     }`}
                   >
                     <span className="mt-0.5 shrink-0">{item.icon}</span>
                     <div className="min-w-0">
                       <div className="text-xs font-bold leading-tight">{item.label}</div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {item.description}
                       </div>
                     </div>
@@ -801,15 +801,15 @@ export function ClickUpBlockEditor({
       {aiSuggestion && editor && (
         <div className="p-4 rounded-2xl card-pastel-primary space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-950 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-900/50 text-lime-950 dark:text-lime-200 text-[11px] font-bold">
               <FaWandMagicSparkles className="text-[10px]" />
               <span>AI Brain Suggestion</span>
             </span>
-            <span className="text-[11px] font-mono text-slate-500">{aiSuggestion.note}</span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{aiSuggestion.note}</span>
           </div>
 
           <div
-            className="prose prose-sm max-w-none text-slate-800 bg-slate-50 p-3.5 rounded-xl border border-slate-200"
+            className="prose dark:prose-invert prose-sm max-w-none text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/80 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700"
             dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(aiSuggestion.html) }}
           />
 
@@ -833,7 +833,7 @@ export function ClickUpBlockEditor({
             <button
               type="button"
               onClick={() => setAiSuggestion(null)}
-              className="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1"
+              className="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1"
             >
               <FaXmark className="text-[10px]" />
               <span>Discard</span>

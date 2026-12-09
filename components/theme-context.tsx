@@ -18,27 +18,82 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
+type ColorScheme = "light" | "dark" | "light dark";
+
+function getSystemDark(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function getStoredScheme(): ColorScheme {
+  if (typeof window === "undefined") return "light dark";
+  const value = localStorage.getItem("color-scheme");
+  return value === "light" || value === "dark" ? value : "light dark";
+}
+
+function applyDocumentColorScheme(scheme: ColorScheme, dark: boolean) {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.classList.toggle("light", !dark);
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.setAttribute("content", scheme);
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isDark] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const [isPaletteModalOpen, setIsPaletteModalOpen] = useState(false);
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
   const [currentTheme, setCurrentTheme] = useState<ThemeConfig>(themeConfig);
 
   useEffect(() => {
-    // Night theme removed: enforce pure light theme across the application
-    if (typeof document !== "undefined") {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.classList.add("light");
-    }
+    const syncTheme = () => {
+      const scheme = getStoredScheme();
+      const nextDark =
+        scheme === "dark" ? true : scheme === "light" ? false : getSystemDark();
+      setIsDark(nextDark);
+      applyDocumentColorScheme(scheme, nextDark);
+    };
+
+    syncTheme();
 
     const savedPreset = localStorage.getItem("onnesha-preset");
     if (savedPreset && themePresets[savedPreset]) {
       applyPreset(themePresets[savedPreset]);
     }
+
+    const mediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const handleMediaChange = () => syncTheme();
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === "color-scheme") {
+        syncTheme();
+      }
+    };
+
+    mediaQuery?.addEventListener("change", handleMediaChange);
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      mediaQuery?.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   const toggleTheme = () => {
-    // Night theme removed per user request: site is exclusively light theme
+    const nextDark = !isDark;
+    const systemDark = getSystemDark();
+    const scheme: ColorScheme =
+      nextDark === systemDark ? "light dark" : nextDark ? "dark" : "light";
+
+    if (scheme === "light dark") {
+      localStorage.removeItem("color-scheme");
+    } else {
+      localStorage.setItem("color-scheme", scheme);
+    }
+
+    setIsDark(nextDark);
+    applyDocumentColorScheme(scheme, nextDark);
   };
 
   const applyPreset = (theme: ThemeConfig) => {

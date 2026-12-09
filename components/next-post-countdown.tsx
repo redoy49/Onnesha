@@ -109,34 +109,34 @@ export function NextPostCountdown({
   const minutesRemaining = Math.floor((secondsRemaining % 3600) / 60);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl card-pastel-primary text-slate-800 p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-2xl card-pastel-primary text-slate-800 dark:text-slate-100 p-6 sm:p-8">
       {/* Subtle light ambient glow */}
       <div
         className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-all duration-1000 ${
           !isEnabled
-            ? "bg-slate-200/50"
+            ? "bg-slate-200/50 dark:bg-slate-700/30"
             : colorClass === "green"
-            ? "bg-lime-200/45"
+            ? "bg-lime-200/45 dark:bg-lime-500/15"
             : colorClass === "orange"
-            ? "bg-amber-200/45"
-            : "bg-rose-200/45"
+            ? "bg-amber-200/45 dark:bg-amber-500/15"
+            : "bg-rose-200/45 dark:bg-rose-500/15"
         }`}
       />
 
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         {/* Left / Info Section */}
         <div className="flex-1 space-y-4 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lime-50 border border-lime-200 text-xs font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lime-50 dark:bg-lime-500/15 border border-lime-200 dark:border-lime-500/40 text-xs font-mono">
             <span
               className={`w-2 h-2 rounded-full ${
                 isExecuting
                   ? "bg-amber-500 animate-ping"
                   : isEnabled
-                  ? "bg-lime-600 animate-pulse"
+                  ? "bg-lime-600 dark:bg-lime-400 animate-pulse"
                   : "bg-slate-400"
               }`}
             />
-            <span className="text-lime-900 font-bold tracking-wide uppercase">
+            <span className="text-lime-900 dark:text-lime-300 font-bold tracking-wide uppercase">
               {isExecuting
                 ? "Writing Post Now"
                 : isEnabled
@@ -146,10 +146,10 @@ export function NextPostCountdown({
           </div>
 
           <div>
-            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800">
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
               Next Scheduled Post
             </h3>
-            <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-xl leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1.5 max-w-xl leading-relaxed">
               Researches current web sources, writes 1,000 to 1,200+ words in Bangla, and publishes or saves a draft on your daily schedule.
             </p>
           </div>
@@ -157,22 +157,22 @@ export function NextPostCountdown({
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3.5 rounded-xl card-pastel-support">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Target Time</div>
-              <div className="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Time</div>
+              <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mt-0.5">
                 {timezone === "Asia/Dhaka" || timezone === "BST"
                   ? `${scheduleTime} Dhaka (BST)`
                   : `${scheduleTime} ${timezone}`}
               </div>
             </div>
             <div className="p-3.5 rounded-xl card-pastel-support">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Next Run</div>
-              <div className="text-sm sm:text-base font-bold text-slate-800 mt-0.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Next Run</div>
+              <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mt-0.5">
                 {nextScheduledDateStr || "Calculating..."}
               </div>
             </div>
             <div className="col-span-2 sm:col-span-1 p-3.5 rounded-xl card-pastel-primary">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-lime-800">Target Length</div>
-              <div className="text-sm sm:text-base font-bold text-lime-900 mt-0.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-lime-800 dark:text-lime-400">Target Length</div>
+              <div className="text-sm sm:text-base font-bold text-lime-900 dark:text-lime-300 mt-0.5">
                 1,000 to 1,200+ Words
               </div>
             </div>
@@ -196,7 +196,7 @@ export function NextPostCountdown({
               <button
                 type="button"
                 onClick={onToggleSchedule}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm transition shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-sm transition shadow-xs"
               >
                 {isEnabled ? (
                   <>
@@ -244,6 +244,10 @@ export function NextPostCountdown({
             .base-timer__path-elapsed {
               stroke-width: 7px;
               stroke: #E2E8F0;
+            }
+
+            :global(html.dark) .base-timer__path-elapsed {
+              stroke: #334155;
             }
 
             .base-timer__path-remaining {
@@ -317,37 +321,37 @@ export function NextPostCountdown({
               {isExecuting ? (
                 <div className="flex flex-col items-center space-y-1 animate-pulse">
                   <RefreshCw className="w-8 h-8 text-amber-500 animate-spin mb-1" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-700">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                     WRITING
                   </span>
-                  <span className="text-sm font-semibold text-slate-800">
+                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     In Progress
                   </span>
                 </div>
               ) : !isEnabled ? (
                 <div className="flex flex-col items-center space-y-1">
                   <Pause className="w-8 h-8 text-slate-400 mb-1" />
-                  <span className="text-xl font-bold tracking-widest text-slate-700">
+                  <span className="text-xl font-bold tracking-widest text-slate-700 dark:text-slate-200">
                     PAUSED
                   </span>
-                  <span className="text-xs font-mono text-slate-500">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     Schedule inactive
                   </span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-0.5">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold mb-0.5">
                     REMAINING TIME
                   </span>
-                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-slate-800">
+                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-slate-800 dark:text-slate-100">
                     {formattedTime}
                   </span>
-                  <span className="text-xs font-medium text-slate-500 mt-1">
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
                     {hoursRemaining > 0
                       ? `approx ${hoursRemaining}h ${minutesRemaining}m`
                       : `${minutesRemaining} minutes remaining`}
                   </span>
-                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-600">
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         colorClass === "green"

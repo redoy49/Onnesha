@@ -15,12 +15,12 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
     <section id="heroSection" className="pt-6 sm:pt-8 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 text-left">
         <div className="max-w-3xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 border border-lime-300 text-lime-900 text-xs font-medium uppercase tracking-wider shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-lime-600 animate-pulse"></span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-500/15 border border-lime-300 dark:border-lime-500/40 text-lime-900 dark:text-lime-300 text-xs font-medium uppercase tracking-wider shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-lime-600 dark:bg-lime-400 animate-pulse"></span>
             FEATURED TECH DISPATCH
           </div>
           <Link href={`/blog/${featuredArticle.slug}`} className="block">
-            <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-[2.75rem] leading-[1.15] text-slate-800 tracking-tight cursor-pointer hover:text-lime-700 transition-colors">
+            <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-[2.75rem] leading-[1.15] text-slate-800 dark:text-slate-100 tracking-tight cursor-pointer hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
               {featuredArticle.title}
             </h1>
           </Link>
@@ -34,13 +34,13 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
             alt={featuredArticle.author}
           />
           <div className="text-xs space-y-0.5">
-            <p className="text-slate-500 font-mono">Editorial Dispatch</p>
-            <p className="font-medium text-slate-800">
+            <p className="text-slate-500 dark:text-slate-400 font-mono">Editorial Dispatch</p>
+            <p className="font-medium text-slate-800 dark:text-slate-200">
               By {featuredArticle.author} • {featuredArticle.date}
             </p>
             <Link
               href={`/blog/${featuredArticle.slug}`}
-              className="text-lime-700 hover:text-lime-800 font-medium text-xs hover:underline flex items-center gap-1 transition-colors"
+              className="text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 font-medium text-xs hover:underline flex items-center gap-1 transition-colors"
             >
               Read full story <FaArrowRight className="text-[10px]" />
             </Link>
@@ -51,9 +51,9 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
       {/* Wide Curved Hero Visual Banner */}
       <Link
         href={`/blog/${featuredArticle.slug}`}
-        className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 shadow-md block"
+        className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 dark:border-slate-800/80 shadow-md block"
       >
-        <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 relative overflow-hidden">
+        <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
           <img
             src={featuredArticle.coverImage}
             alt="Hero Architecture Visual"

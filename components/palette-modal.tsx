@@ -14,23 +14,23 @@ export function PaletteModal() {
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
       <div className="card-pastel-support rounded-2xl max-w-2xl w-full p-6 space-y-6 shadow-2xl text-left">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/80 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-lime-400 flex items-center justify-center text-slate-800 font-bold shadow-sm">
               #
             </div>
             <div>
-              <h2 className="font-semibold text-lg text-slate-800">
+              <h2 className="font-semibold text-lg text-slate-800 dark:text-slate-100">
                 Centralized Color System
               </h2>
-              <p className="text-xs font-mono text-lime-800 font-bold">
+              <p className="text-xs font-mono text-lime-800 dark:text-lime-400 font-bold">
                 Current Accent: {currentTheme.primary.DEFAULT}
               </p>
             </div>
           </div>
           <button
             onClick={closePaletteModal}
-            className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition"
+            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 flex items-center justify-center transition"
             type="button"
           >
             <FaXmark className="text-sm" />
@@ -40,7 +40,7 @@ export function PaletteModal() {
         {/* Swatches Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div
-            className="p-3 rounded-2xl text-slate-800 space-y-1 shadow-sm border border-slate-200"
+            className="p-3 rounded-2xl text-slate-800 space-y-1 shadow-sm border border-slate-200 dark:border-slate-700"
             style={{ backgroundColor: currentTheme.primary.DEFAULT }}
           >
             <span className="block text-[10px] font-mono font-bold uppercase opacity-80">
@@ -50,7 +50,7 @@ export function PaletteModal() {
           </div>
 
           <div
-            className="p-3 rounded-2xl text-slate-800 space-y-1 border border-slate-200 bg-slate-50"
+            className="p-3 rounded-2xl text-slate-800 dark:text-slate-100 space-y-1 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
           >
             <span className="block text-[10px] font-mono font-bold uppercase opacity-80">
               Canvas Surface
@@ -59,7 +59,7 @@ export function PaletteModal() {
           </div>
 
           <div
-            className="p-3 rounded-2xl text-slate-800 space-y-1 border border-slate-200 bg-white shadow-sm"
+            className="p-3 rounded-2xl text-slate-800 dark:text-slate-100 space-y-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
           >
             <span className="block text-[10px] font-mono font-bold uppercase opacity-80">
               Surface Card
@@ -68,7 +68,7 @@ export function PaletteModal() {
           </div>
 
           <div
-            className="p-3 rounded-2xl text-slate-800 space-y-1 border border-slate-200"
+            className="p-3 rounded-2xl text-slate-800 space-y-1 border border-slate-200 dark:border-slate-700"
             style={{
               background: `linear-gradient(135deg, ${currentTheme.primary.gradientStart} 0%, ${currentTheme.primary.gradientEnd} 100%)`,
             }}
@@ -81,8 +81,8 @@ export function PaletteModal() {
         </div>
 
         {/* Live Preset Switcher */}
-        <div className="space-y-2 pt-2 border-t border-slate-200">
-          <h4 className="text-xs font-mono text-slate-600 uppercase">
+        <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700/80">
+          <h4 className="text-xs font-mono text-slate-600 dark:text-slate-300 uppercase">
             Test Centralized Palette Presets (Updates Entire App):
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export function PaletteModal() {
                   className={`px-3 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1.5 transition ${
                     isSelected
                       ? "bg-lime-400 text-slate-800 border-lime-500 shadow-sm font-bold"
-                      : "bg-slate-100 text-slate-700 border-slate-200 hover:border-lime-400"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-lime-400"
                   }`}
                   type="button"
                 >
@@ -109,12 +109,12 @@ export function PaletteModal() {
               );
             })}
           </div>
-          <p className="text-[11px] text-slate-500 pt-1 flex items-center gap-1.5">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1 flex items-center gap-1.5">
             <FaLightbulb className="text-amber-500 text-xs shrink-0" />
             <span>
               <strong>Developer Note:</strong> Shared tokens are centralized in{" "}
-              <code className="text-lime-800 font-mono font-bold">lib/theme/config.ts</code> and{" "}
-              <code className="text-lime-800 font-mono font-bold">tailwind.config.ts</code>.
+              <code className="text-lime-800 dark:text-lime-400 font-mono font-bold">lib/theme/config.ts</code> and{" "}
+              <code className="text-lime-800 dark:text-lime-400 font-mono font-bold">tailwind.config.ts</code>.
             </span>
           </p>
         </div>

@@ -212,12 +212,26 @@ export function ArticleReader({
       .replace(/bg-lime-50(?:\/\d+)?\s+border-l-4\s+border-lime-500(?:\s+shadow-sm)?/g, "card-pastel-primary")
       .replace(/border-l-4\s+border-lime-500/g, "")
       .replace(/border-lime-400\/30/g, "")
-      .replace(/text-slate-200/g, "text-slate-800")
-      .replace(/text-lime-400/g, "text-lime-900");
+      .replace(/text-slate-200(?!\s*dark:)/g, "text-slate-800 dark:text-slate-200")
+      .replace(/text-slate-900(?!\s*dark:)/g, "text-slate-800 dark:text-slate-100")
+      .replace(/text-slate-800(?!\s*dark:)/g, "text-slate-800 dark:text-slate-200")
+      .replace(/text-slate-700(?!\s*dark:)/g, "text-slate-700 dark:text-slate-300")
+      .replace(/text-slate-600(?!\s*dark:)/g, "text-slate-600 dark:text-slate-400")
+      .replace(/text-lime-900(?!\s*dark:)/g, "text-lime-900 dark:text-lime-300")
+      .replace(/text-lime-800(?!\s*dark:)/g, "text-lime-800 dark:text-lime-300")
+      .replace(/text-lime-400(?!\s*dark:)/g, "text-lime-900 dark:text-lime-300")
+      .replace(/bg-lime-50(?:\/\d+)?(?!\s*dark:)/g, "bg-lime-50 dark:bg-lime-950/40")
+      .replace(/bg-slate-50(?:\/\d+)?(?!\s*dark:)/g, "bg-slate-50 dark:bg-slate-900");
+
+    // Strip any pre-existing overflow-x-auto table wrapper to prevent double-bordered boxes
+    body = body.replace(
+      /<div[^>]*class="[^"]*(?:overflow-x-auto|table-wrapper)[^"]*"[^>]*>\s*(<table[\s\S]*?<\/table>)\s*<\/div>/gi,
+      "$1"
+    );
 
     // Responsive table auto-containment (prevents mobile page-width blowout)
     body = body.replace(/(<table[\s\S]*?<\/table>)/gi, (match) => {
-      return `<div class="overflow-x-auto my-6 border border-slate-200 rounded-2xl shadow-sm">${match}</div>`;
+      return `<div class="overflow-x-auto my-6 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-sm bg-white dark:bg-slate-900">${match}</div>`;
     });
 
     return body;
@@ -346,14 +360,14 @@ export function ArticleReader({
 
   // Companion Sticky Bar (Floating action bar for reader: sticky on mobile for effortless back navigation, static on desktop)
   const stickyBar = (
-    <div className="sticky top-2.5 z-40 lg:static rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between shadow-sm border border-slate-200/90 bg-white/95 backdrop-blur-xl w-full">
+    <div className="sticky top-2.5 z-40 lg:static rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between shadow-sm border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl w-full">
       {/* Back Button */}
       <button
         onClick={handleBack}
-        className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-lime-700 transition-colors shrink-0"
+        className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-lime-700 dark:hover:text-lime-400 transition-colors shrink-0"
         type="button"
       >
-        <FaArrowLeft className="text-xs text-slate-600" />
+        <FaArrowLeft className="text-xs text-slate-600 dark:text-slate-400" />
         <span className="inline font-bold">Back to stories</span>
       </button>
 
@@ -362,18 +376,18 @@ export function ArticleReader({
         {/* Applause Clap Button */}
         <button
           onClick={handleClap}
-          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 hover:bg-lime-50 border border-slate-200 hover:border-lime-300 text-xs flex items-center gap-1.5 text-slate-800 transition shadow-sm"
+          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-600 text-xs flex items-center gap-1.5 text-slate-800 dark:text-slate-100 transition shadow-sm"
           title="Give Claps"
           type="button"
         >
-          <FaHandsClapping className="text-lime-700 text-xs" />
+          <FaHandsClapping className="text-lime-700 dark:text-lime-400 text-xs" />
           <span className="font-bold">{claps}</span>
         </button>
 
         {/* Heart Like Button */}
         <button
           onClick={handleLike}
-          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-xs flex items-center gap-1.5 text-slate-800 transition shadow-sm"
+          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800/70 text-xs flex items-center gap-1.5 text-slate-800 dark:text-slate-100 transition shadow-sm"
           title="Like Article"
           type="button"
         >
@@ -386,27 +400,27 @@ export function ArticleReader({
           onClick={handleBookmarkClick}
           className={`p-1.5 sm:p-2 rounded-full border transition shadow-sm ${
             isBookmarked
-              ? "bg-lime-100 border-lime-300 text-lime-800"
-              : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-600 hover:text-slate-800"
+              ? "bg-lime-100 dark:bg-lime-900/40 border-lime-300 dark:border-lime-700 text-lime-800 dark:text-lime-300"
+              : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
           }`}
           title={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
           type="button"
         >
           {isBookmarked ? (
-            <FaBookmark className="text-lime-700 text-xs" />
+            <FaBookmark className="text-lime-700 dark:text-lime-400 text-xs" />
           ) : (
-            <FaRegBookmark className="text-xs text-slate-600" />
+            <FaRegBookmark className="text-xs text-slate-600 dark:text-slate-300" />
           )}
         </button>
 
         {/* Share Link */}
         <button
           onClick={handleCopyLink}
-          className="p-1.5 sm:p-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-800 text-xs transition shadow-sm"
+          className="p-1.5 sm:p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 text-xs transition shadow-sm"
           title="Share Link"
           type="button"
         >
-          {copied ? <FaCheck className="text-lime-700 text-xs" /> : <FaShareNodes className="text-xs" />}
+          {copied ? <FaCheck className="text-lime-700 dark:text-lime-400 text-xs" /> : <FaShareNodes className="text-xs" />}
         </button>
 
         {/* Admin Inline Edit Controls (ClickUp-style live editor toggle) */}
@@ -414,7 +428,7 @@ export function ArticleReader({
           <div className="flex items-center gap-1.5 mr-1">
             {isEditingInline ? (
               <>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[11px] font-bold">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700 text-[11px] font-bold">
                   <span className="w-2 h-2 rounded-full bg-lime-600 animate-pulse" />
                   <span>Editing Inline</span>
                 </span>
@@ -439,7 +453,7 @@ export function ArticleReader({
                 <button
                   type="button"
                   onClick={handleCancelInlineEdits}
-                  className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold"
                 >
                   Cancel
                 </button>
@@ -448,7 +462,7 @@ export function ArticleReader({
               <button
                 type="button"
                 onClick={() => setIsEditingInline(true)}
-                className="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-300 text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
+                className="px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
                 title="Edit post, cover image, and blocks inline"
               >
                 <FaPenToSquare className="text-xs" />
@@ -482,7 +496,7 @@ export function ArticleReader({
           <select
             value={editCategory}
             onChange={(e) => setEditCategory(e.target.value)}
-            className="px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-400 text-xs font-mono font-bold uppercase tracking-wider focus:outline-none"
+            className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-400 dark:border-lime-700 text-xs font-mono font-bold uppercase tracking-wider focus:outline-none"
           >
             <option value="AI & Tech">AI &amp; Tech</option>
             <option value="Education">Education</option>
@@ -491,11 +505,11 @@ export function ArticleReader({
             <option value="Coding & Tech">Coding &amp; Tech</option>
           </select>
         ) : (
-          <span className="px-3 py-1 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
+          <span className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
             {liveArticle.category}
           </span>
         )}
-        <span className="text-xs font-mono text-slate-500">
+        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
           {liveArticle.readTime}
         </span>
       </div>
@@ -508,28 +522,28 @@ export function ArticleReader({
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             placeholder="Write a compelling 50–60 char headline..."
-            className="w-full bg-transparent font-semibold font-serif text-2xl sm:text-3xl lg:text-4xl leading-[1.15] text-slate-800 tracking-tight focus:outline-none resize-none"
+            className="w-full bg-transparent font-semibold font-serif text-2xl sm:text-3xl lg:text-4xl leading-[1.15] text-slate-800 dark:text-slate-100 tracking-tight focus:outline-none resize-none"
           />
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
             <TitleLengthBadge
               title={editTitle}
               topicContext={liveArticle.excerpt || liveArticle.title}
               onFitTitle={(fitted) => setEditTitle(fitted)}
               onToast={showToast}
             />
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
               Inline Headline Editor
             </span>
           </div>
         </div>
       ) : (
-        <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-5xl leading-[1.1] text-slate-800 tracking-tight break-words">
+        <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-5xl leading-[1.1] text-slate-800 dark:text-slate-100 tracking-tight break-words">
           {liveArticle.title}
         </h1>
       )}
 
       {/* Author Info Row & Share Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3">
           <img
             src={article.authorAvatar}
@@ -537,10 +551,10 @@ export function ArticleReader({
             alt={article.author}
           />
           <div className="flex flex-col justify-center text-left">
-            <div className="font-bold text-slate-800 text-sm leading-snug">
+            <div className="font-bold text-slate-800 dark:text-slate-100 text-sm leading-snug">
               {article.author}
             </div>
-            <div className="text-xs font-mono text-slate-500 leading-snug">
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400 leading-snug">
               Published {article.date}
             </div>
           </div>
@@ -548,12 +562,12 @@ export function ArticleReader({
 
         {/* Share Row */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="text-slate-500 text-[11px] font-mono font-bold tracking-wider mr-1">
+          <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono font-bold tracking-wider mr-1">
             SHARE:
           </span>
           <button
             onClick={shareOnTwitter}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-lime-400 border border-slate-200 hover:border-lime-400 flex items-center justify-center text-slate-700 hover:text-slate-800 transition shadow-sm"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 transition shadow-sm"
             title="Share on X"
             type="button"
           >
@@ -561,7 +575,7 @@ export function ArticleReader({
           </button>
           <button
             onClick={shareOnLinkedIn}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-lime-400 border border-slate-200 hover:border-lime-400 flex items-center justify-center text-slate-700 hover:text-slate-800 transition shadow-sm"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 transition shadow-sm"
             title="Share on LinkedIn"
             type="button"
           >
@@ -569,19 +583,19 @@ export function ArticleReader({
           </button>
           <button
             onClick={handleCopyLink}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-lime-400 border border-slate-200 hover:border-lime-400 flex items-center justify-center text-slate-700 hover:text-slate-800 transition shadow-sm"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 transition shadow-sm"
             title="Copy Link"
             type="button"
           >
-            {copied ? <FaCheck className="text-lime-700 text-xs" /> : <FaShareNodes className="text-xs sm:text-sm" />}
+            {copied ? <FaCheck className="text-lime-700 dark:text-lime-400 text-xs" /> : <FaShareNodes className="text-xs sm:text-sm" />}
           </button>
           <button
             onClick={handleCopySocialPost}
-            className="px-3 py-1.5 rounded-full bg-lime-100 hover:bg-lime-300 border border-lime-300 text-lime-950 text-xs font-bold font-mono flex items-center gap-1.5 transition shadow-sm ml-1"
+            className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-bold font-mono flex items-center gap-1.5 transition shadow-sm ml-1"
             title="Copy 1-Click LinkedIn Technical Briefing"
             type="button"
           >
-            <FaBolt className="text-xs text-lime-800" />
+            <FaBolt className="text-xs text-lime-800 dark:text-lime-300" />
             <span>1-Click Post</span>
           </button>
         </div>
@@ -589,8 +603,8 @@ export function ArticleReader({
 
       {/* Wide Curved Hero Visual Banner (Exact Match to Home Page HeroBanner) */}
       <div className="space-y-4">
-        <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 shadow-md block">
-          <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 relative overflow-hidden">
+        <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 dark:border-slate-800 shadow-md block">
+          <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
             <img
               src={isEditingInline ? editCoverImage : liveArticle.coverImage}
               alt={isEditingInline ? editTitle : liveArticle.title}
@@ -676,15 +690,15 @@ export function ArticleReader({
       ) : (
         <div
           ref={bodyRef}
-          className="prose max-w-none font-serif text-slate-800 text-base leading-[1.85] font-normal space-y-6 pt-2 break-words"
+          className="prose dark:prose-invert max-w-none font-serif text-slate-800 dark:text-slate-200 text-base leading-[1.85] font-normal space-y-6 pt-2 break-words"
           dangerouslySetInnerHTML={{ __html: cleanBody }}
         />
       )}
 
       {/* Smart Non-Intrusive Research Dossier & Citations Drawer */}
       {article.sources && article.sources.length > 0 && (
-        <section className="pt-6 border-t border-slate-200">
-          <div className="rounded-2xl card-pastel-support p-4 sm:p-5 transition hover:border-slate-300">
+        <section className="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div className="rounded-2xl card-pastel-support p-4 sm:p-5 transition hover:border-slate-300 dark:hover:border-slate-700">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-lime-400 text-slate-800 flex items-center justify-center shrink-0 shadow-sm">
@@ -692,14 +706,14 @@ export function ArticleReader({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-sm sm:text-base text-slate-800">
+                    <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                       গবেষণা ও যাচাইকৃত তথ্যসূত্র (Research Citations)
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[11px] font-mono font-bold">
                       {article.sources.length} Sources
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 font-mono mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                     যাচাইকৃত রেফারেন্স এবং তথ্যসূত্র তালিকা
                   </p>
                 </div>
@@ -710,7 +724,7 @@ export function ArticleReader({
                 onClick={() => setIsSourcesExpanded(!isSourcesExpanded)}
                 className={`px-4 py-2 rounded-full text-xs font-bold font-mono transition flex items-center gap-2 self-start sm:self-auto border ${
                   isSourcesExpanded
-                    ? "bg-slate-200 text-slate-800 border-slate-300"
+                    ? "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-600"
                     : "lime-cta-btn"
                 }`}
                 aria-expanded={isSourcesExpanded}
@@ -730,7 +744,7 @@ export function ArticleReader({
 
             {/* Collapsible Source List (Clean 2-Column Responsive Grid) */}
             {isSourcesExpanded && (
-              <div className="mt-5 pt-4 border-t border-slate-200 space-y-4 animate-in fade-in duration-200">
+              <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700/80 space-y-4 animate-in fade-in duration-200">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {article.sources.map((source, idx) => (
                     <a
@@ -738,16 +752,16 @@ export function ArticleReader({
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group p-3 rounded-xl bg-white border border-slate-200 hover:border-lime-400 hover:bg-lime-50/30 transition shadow-sm flex items-start gap-3"
+                      className="group p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50/30 dark:hover:bg-slate-800 transition shadow-sm flex items-start gap-3"
                     >
-                      <span className="shrink-0 w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-lime-200 text-slate-700 group-hover:text-slate-800 text-[11px] font-mono font-bold flex items-center justify-center transition">
+                      <span className="shrink-0 w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-lime-200 dark:group-hover:bg-lime-400 text-slate-700 dark:text-slate-300 group-hover:text-slate-800 dark:group-hover:text-slate-900 text-[11px] font-mono font-bold flex items-center justify-center transition">
                         {(idx + 1).toString().padStart(2, "0")}
                       </span>
                       <div className="flex-1 min-w-0 space-y-0.5">
-                        <div className="text-xs font-semibold text-slate-800 group-hover:text-lime-900 line-clamp-1">
+                        <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 group-hover:text-lime-900 dark:group-hover:text-lime-300 line-clamp-1">
                           {source.title}
                         </div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 group-hover:text-slate-600">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">
                           <span className="truncate">{getHostname(source.url)}</span>
                           <FaArrowUpRightFromSquare className="text-[9px] shrink-0 opacity-70 group-hover:opacity-100" />
                         </div>
@@ -763,15 +777,15 @@ export function ArticleReader({
       )}
 
       {/* Tags Section */}
-      <div className="pt-6 border-t border-slate-200 space-y-3">
-        <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold">
+      <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
           Article Index Tags:
         </span>
         <div className="flex flex-wrap gap-2">
           {article.tags.map((tag, i) => (
             <span
               key={i}
-              className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-lime-400 hover:bg-lime-50 text-xs text-slate-700 font-mono shadow-sm transition cursor-default"
+              className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50 dark:hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 font-mono shadow-sm transition cursor-default"
             >
               #{tag}
             </span>
@@ -782,10 +796,10 @@ export function ArticleReader({
       {/* Bottom Appreciation / Reaction Card */}
       <div className="p-6 sm:p-8 rounded-2xl card-pastel-primary flex flex-col sm:flex-row items-center justify-between gap-6 my-8">
         <div className="space-y-1.5 text-center sm:text-left">
-          <h4 className="font-semibold text-base sm:text-lg text-slate-800">
+          <h4 className="font-semibold text-base sm:text-lg text-slate-800 dark:text-slate-100">
             Enjoyed this technical dispatch?
           </h4>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Applaud, like, or bookmark this post to support independent engineering writing.
           </p>
         </div>
@@ -793,16 +807,16 @@ export function ArticleReader({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={handleClap}
-            className="px-4 py-2 rounded-full bg-white hover:bg-lime-400 border border-slate-200 hover:border-lime-400 text-slate-800 font-bold text-xs flex items-center gap-2 transition shadow-sm"
+            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 dark:hover:text-slate-900 font-bold text-xs flex items-center gap-2 transition shadow-sm"
             type="button"
           >
-            <FaHandsClapping className="text-lime-700 text-sm" />
+            <FaHandsClapping className="text-lime-700 dark:text-lime-400 text-sm" />
             <span>Applaud ({claps})</span>
           </button>
 
           <button
             onClick={handleLike}
-            className="px-4 py-2 rounded-full bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-slate-800 font-bold text-xs flex items-center gap-2 transition shadow-sm"
+            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800/70 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center gap-2 transition shadow-sm"
             type="button"
           >
             <FaHeart className="text-rose-500 text-sm" />
@@ -820,12 +834,12 @@ export function ArticleReader({
         />
         <div className="space-y-1.5 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-bold text-base text-slate-800">{article.author}</h4>
-            <span className="px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[10px] font-mono font-bold">
+            <h4 className="font-bold text-base text-slate-800 dark:text-slate-100">{article.author}</h4>
+            <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[10px] font-mono font-bold">
               Author & Researcher
             </span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Writing technical deep dives on modern web architecture, AI-assisted development pipelines, and high-contrast design systems.
           </p>
         </div>
@@ -833,14 +847,14 @@ export function ArticleReader({
 
       {/* Related Stories (shown on standalone page or when provided) */}
       {relatedArticles.length > 0 && (
-        <div className="pt-8 border-t border-slate-200 space-y-6">
+        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-xl text-slate-800 tracking-tight">
+            <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
               Recommended Next Stories
             </h3>
             <Link
               href="/"
-              className="text-xs font-bold text-lime-700 hover:text-lime-800 flex items-center gap-1.5 hover:underline"
+              className="text-xs font-bold text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1.5 hover:underline"
             >
               <span>View all dispatches</span>
               <FaArrowRight className="text-[10px]" />
@@ -855,7 +869,7 @@ export function ArticleReader({
                 className="group card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 relative">
+                  <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
                     <img
                       src={rel.coverImage}
                       alt={rel.title}
@@ -866,22 +880,22 @@ export function ArticleReader({
                     </span>
                   </div>
 
-                  <div className="text-[11px] font-mono text-slate-500">
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                     {rel.date} • {rel.readTime}
                   </div>
 
-                  <h4 className="font-semibold text-base text-slate-800 group-hover:text-lime-800 transition line-clamp-2">
+                  <h4 className="font-semibold text-base text-slate-800 dark:text-slate-100 group-hover:text-lime-800 dark:group-hover:text-lime-400 transition line-clamp-2">
                     {rel.title}
                   </h4>
 
-                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                     {rel.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-700">{rel.author}</span>
-                  <span className="text-lime-700 font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span className="font-bold text-slate-700 dark:text-slate-300">{rel.author}</span>
+                  <span className="text-lime-700 dark:text-lime-400 font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     Read Story →
                   </span>
                 </div>
@@ -899,7 +913,7 @@ export function ArticleReader({
         ref={containerRef}
         className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-center items-start overflow-y-auto p-4 sm:p-6"
       >
-        <div className="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative my-8 shadow-2xl border border-slate-200 space-y-8 text-left">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative my-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-8 text-left">
           {headerAndCover}
           {readingColumn}
         </div>
@@ -911,7 +925,7 @@ export function ArticleReader({
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8 text-left">
       {/* Top Reading Progress Indicator Bar */}
-      <div className="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-50">
+      <div className="fixed top-0 left-0 right-0 h-1 bg-slate-200 dark:bg-slate-800 z-50">
         <div
           className="h-full bg-lime-500 shadow-sm transition-all duration-100 ease-out"
           style={{ width: `${readingProgress}%` }}
@@ -919,16 +933,16 @@ export function ArticleReader({
       </div>
 
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 overflow-x-auto whitespace-nowrap pt-2">
-        <Link href="/" className="hover:text-lime-800 transition">
+      <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap pt-2">
+        <Link href="/" className="hover:text-lime-800 dark:hover:text-lime-400 transition">
           Home
         </Link>
         <span>/</span>
-        <Link href="/" className="hover:text-lime-800 transition">
+        <Link href="/" className="hover:text-lime-800 dark:hover:text-lime-400 transition">
           Stories
         </Link>
         <span>/</span>
-        <span className="text-slate-800 font-bold">{liveArticle.category}</span>
+        <span className="text-slate-800 dark:text-slate-200 font-bold">{liveArticle.category}</span>
       </nav>
 
       {/* Top Full-Width Article Header & 21:9 Hero Image (Same width & format as Home Hero) */}

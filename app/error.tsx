@@ -17,16 +17,16 @@ export default function ErrorBoundary({
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-6 text-center">
-      <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 space-y-6 shadow-md">
-        <div className="w-16 h-16 rounded-full bg-lime-100 text-lime-800 border border-lime-300 flex items-center justify-center mx-auto text-2xl shadow-sm">
+      <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 space-y-6 shadow-md">
+        <div className="w-16 h-16 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 flex items-center justify-center mx-auto text-2xl shadow-sm">
           <FaTriangleExclamation />
         </div>
 
         <div className="space-y-2">
-          <h2 className="font-semibold text-2xl text-slate-800">
+          <h2 className="font-semibold text-2xl text-slate-800 dark:text-slate-100">
             Something went wrong
           </h2>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-slate-300">
             An unexpected error occurred while rendering this page.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function ErrorBoundary({
           </button>
           <Link
             href="/"
-            className="px-6 py-2.5 rounded-full border border-slate-300 text-xs text-slate-700 hover:text-slate-800 hover:bg-slate-100 transition w-full sm:w-auto text-center"
+            className="px-6 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition w-full sm:w-auto text-center"
           >
             Return Home
           </Link>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runAutomatedPublishingPipeline } from "@/lib/ai/automation-agent";
-import { getAutomationConfig } from "@/lib/ai/automation-config";
+import { getAutomationConfig, updateAutomationConfig } from "@/lib/ai/automation-config";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300; // Allow up to 300 seconds for deep research + writing
@@ -74,7 +74,18 @@ export async function GET(req: NextRequest) {
   if (!config.enabled) {
     return NextResponse.json({
       success: true,
+      skipped: true,
       message: "Daily automation is currently paused in dashboard configuration.",
+      config,
+    });
+  }
+
+  const effectiveTopic = config.pendingTopic?.trim() || "";
+  if (!effectiveTopic) {
+    return NextResponse.json({
+      success: true,
+      skipped: true,
+      message: "No title provided. Automation stays off until you provide a title.",
       config,
     });
   }
@@ -91,7 +102,12 @@ export async function GET(req: NextRequest) {
 
   try {
     isPipelineRunning = true;
-    const result = await runAutomatedPublishingPipeline();
+    const result = await runAutomatedPublishingPipeline({
+      customTopic: effectiveTopic,
+    });
+    if (result.success) {
+      await updateAutomationConfig({ pendingTopic: "" });
+    }
     return NextResponse.json(result);
   } finally {
     isPipelineRunning = false;
@@ -135,6 +151,20 @@ export async function POST(req: NextRequest) {
   } catch {
     // Body is optional
   }
+
+  const config = await getAutomationConfig();
+  const effectiveTopic = (customTopic || config.pendingTopic || "").trim();
+  if (!effectiveTopic) {
+    return NextResponse.json(
+      {
+        success: false,
+        skipped: true,
+        error: "No title provided. Automation stays off until you provide a title.",
+      },
+      { status: 400 }
+    );
+  }
+  customTopic = effectiveTopic;
 
   const isStream =
     req.nextUrl.searchParams.get("stream") === "true" ||

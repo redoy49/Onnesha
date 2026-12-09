@@ -42,6 +42,7 @@ function countWords(htmlOrText: string): number {
 
 export interface PipelineExecutionResult {
   success: boolean;
+  skipped?: boolean;
   status: "published" | "draft" | "failed";
   article?: Article;
   topic: string;
@@ -111,72 +112,25 @@ export async function runAutomatedPublishingPipeline(
     const resolvedEngine = resolveAnyAvailableProvider(config.preferredEngine, customApiKey);
 
     // =========================================================================
-    // STEP 1: TOPIC SELECTION (Explicit Custom Topic vs Autonomous Ideation)
+    // STEP 1: TOPIC SELECTION (Require explicit user-provided title)
     // =========================================================================
-    if (customTopic && customTopic.trim()) {
-      chosenTopic = customTopic.trim();
-      suggestedSlug = slugify(chosenTopic);
-    } else {
-      const { provider } = resolvedEngine;
-
-      if (provider) {
-        const topicPrompt = isBangla
-          ? `You are the Lead Technical Architect for Onnesha (একটি আধুনিক হাই-কনট্রাস্ট টেকনোলজিক্যাল ব্লগ).
-আমাদের ব্লগের বিষয়বস্তু: "${config.niche}".
-টার্গেট কি-ওয়ার্ড: ${config.targetKeywords.join(", ")}.
-
-পূর্বে প্রকাশিত শিরোনামসমূহ (এগুলো পুনরাবৃত্তি করবেন না):
-${existingTitles.slice(0, 15).map((t) => `- ${t}`).join("\n")}
-
-২০২৬ সালের জন্য ৩টি অত্যন্ত সময়োপযোগী এবং উচ্চ-চাহিদাসম্পন্ন প্রযুক্তিগত বিষয় তৈরি করুন সম্পূর্ণ বাংলায়।
-ডেভেলপারদের জন্য সর্বাধিক উপযোগী ১টি বিষয় নির্বাচন করুন।
-গুরুত্বপূর্ণ: selectedTopic অবশ্যই ${TITLE_MIN_CHARS} থেকে ${TITLE_MAX_CHARS} অক্ষরের (characters) মধ্যে হতে হবে।
-Return STRICT JSON:
-{
-  "selectedTopic": "৫০-৬০ অক্ষরের মধ্যে বাংলায় আকর্ষণীয় শিরোনাম",
-  "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "AI & Tech | Education | Islam | Narsingdi",
-  "primaryKeyword": "মূল কি-ওয়ার্ড (বাংলা ও ইংরেজি)",
-  "reasoning": "কেন এই বিষয়টি বর্তমানে গুরুত্বপূর্ণ"
-}`
-          : `You are the Lead Technical Architect for Onnesha (a high-contrast web architecture and AI engineering blog).
-Our blog niche is: "${config.niche}".
-Target focus keywords: ${config.targetKeywords.join(", ")}.
-
-Here are previously published article headlines (DO NOT REPEAT ANY OF THESE):
-${existingTitles.slice(0, 15).map((t) => `- ${t}`).join("\n")}
-
-Generate 3 timely, high-impact technical blog topics for 2026 that have NOT been covered yet.
-Select the single best topic with the highest developer value and search intent.
-IMPORTANT: selectedTopic MUST be strictly between ${TITLE_MIN_CHARS} and ${TITLE_MAX_CHARS} characters.
-Return STRICT JSON:
-{
-  "selectedTopic": "The exact 50-60 char topic headline",
-  "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "AI & Tech | Education | Islam | Narsingdi",
-  "primaryKeyword": "main seo keyword",
-  "reasoning": "why this topic is timely"
-}`;
-
-        try {
-          const topicRaw = await provider.generateText(topicPrompt);
-          const parsed = extractJsonFromOutput(topicRaw);
-          if (parsed.selectedTopic && !existingTitles.includes(parsed.selectedTopic)) {
-            chosenTopic = await enforceTitleLengthWithAI(
-              parsed.selectedTopic,
-              config.niche,
-              provider,
-              isBangla ? "bn" : "en"
-            );
-            if (parsed.latinSlug) suggestedSlug = slugify(parsed.latinSlug);
-          }
-        } catch (err) {
-          console.warn("Error in AI topic selection, falling back to curated pool:", err);
-        }
-      }
+    if (!customTopic || !customTopic.trim()) {
+      return {
+        success: false,
+        skipped: true,
+        status: "failed",
+        topic: "",
+        wordCount: 0,
+        sourcesCount: 0,
+        durationMs: Date.now() - startTime,
+        error: "No title provided. Automation stays off until you provide a title.",
+      };
     }
 
-    // Fallback topic pool if provider is unavailable or returned existing topic
+    chosenTopic = customTopic.trim();
+    suggestedSlug = slugify(chosenTopic);
+
+    // Fallback check only if slugify somehow produced empty string
     if (!chosenTopic) {
       if (isBangla) {
         const BANGLA_CANDIDATE_TOPICS = [

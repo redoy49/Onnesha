@@ -28,8 +28,8 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
     <aside className="lg:col-span-3 space-y-8 text-left">
       {/* Quick Filters Widget */}
       <div className="card-pastel-support rounded-2xl p-6 space-y-5">
-        <h3 className="font-semibold text-sm uppercase tracking-wider text-slate-800 flex items-center gap-2">
-          <FaSliders className="text-xs text-lime-700" /> Quick Filters
+        <h3 className="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <FaSliders className="text-xs text-lime-700 dark:text-lime-400" /> Quick Filters
         </h3>
 
         <div className="space-y-3 text-xs" id="quickFilterList">
@@ -38,7 +38,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
             return (
               <label
                 key={tag}
-                className="flex items-center gap-3 text-slate-700 cursor-pointer hover:text-lime-700 transition-colors"
+                className="flex items-center gap-3 text-slate-700 dark:text-slate-300 cursor-pointer hover:text-lime-700 dark:hover:text-lime-400 transition-colors"
               >
                 <input
                   type="checkbox"
@@ -53,8 +53,8 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
         </div>
 
         {/* Follow Us Section */}
-        <div className="space-y-3 pt-3 border-t border-slate-200">
-          <h4 className="font-bold text-xs uppercase text-slate-500">
+        <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800/70">
+          <h4 className="font-bold text-xs uppercase text-slate-500 dark:text-slate-400">
             Follow us on
           </h4>
           <div className="flex items-center gap-2.5">
@@ -62,7 +62,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition-all shadow-sm"
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition-all shadow-sm"
               title="Dribbble"
             >
               <FaDribbble className="text-sm" />
@@ -71,7 +71,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition-all shadow-sm"
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition-all shadow-sm"
               title="X Social Network"
             >
               <FaXTwitter className="text-sm" />
@@ -80,7 +80,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition-all shadow-sm"
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition-all shadow-sm"
               title="LinkedIn"
             >
               <FaLinkedinIn className="text-sm" />
@@ -89,7 +89,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-lime-400 hover:text-slate-800 hover:border-lime-400 transition-all shadow-sm"
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition-all shadow-sm"
               title="Instagram"
             >
               <FaInstagram className="text-sm" />
@@ -103,10 +103,10 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
         <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase tracking-wider shadow-sm">
           DISPATCH DIGEST
         </span>
-        <h4 className="font-bold text-base text-slate-800">
+        <h4 className="font-bold text-base text-slate-800 dark:text-slate-100">
           Get Weekly Onnesha Insights
         </h4>
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           AI &amp; Tech, Education, Islam, and Narsingdi dispatches straight to your inbox.
         </p>
         <button
