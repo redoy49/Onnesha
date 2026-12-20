@@ -6,20 +6,23 @@ import { FaLock, FaUserShield, FaXmark, FaKey, FaArrowRight, FaArrowRightFromBra
 import Link from "next/link";
 
 export function AdminLoginModal() {
-  const { role, isAdmin, loginAsAdmin, logout, isAdminModalOpen, closeAdminModal } = useAuth();
+  const { role, isAdmin, lastAuthError, loginAsAdmin, logout, isAdminModalOpen, closeAdminModal } = useAuth();
   const [password, setPassword] = useState("");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isAdminModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMsg("");
-    const success = loginAsAdmin(password);
-    if (!success) {
-      setErrorMsg("Invalid admin secret key. Access denied.");
-    } else {
-      setPassword("");
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const success = await loginAsAdmin(password);
+      if (success) {
+        setPassword("");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -110,17 +113,18 @@ export function AdminLoginModal() {
                 />
               </div>
 
-              {errorMsg && (
-                <p className="text-xs text-rose-500 dark:text-rose-400 font-mono">{errorMsg}</p>
+              {lastAuthError && (
+                <p className="text-xs text-rose-500 dark:text-rose-400 font-mono">{lastAuthError}</p>
               )}
 
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                  disabled={isSubmitting}
+                  className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
                 >
                   <FaLock className="text-xs" />
-                  <span>Authenticate Admin</span>
+                  <span>{isSubmitting ? "Verifying..." : "Authenticate Admin"}</span>
                 </button>
               </div>
             </form>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { useToast } from "./toast";
 
 export type UserRole = "admin" | "reader";
@@ -8,9 +8,10 @@ export type UserRole = "admin" | "reader";
 interface AuthContextType {
   role: UserRole;
   isAdmin: boolean;
-  adminToken: string;
-  loginAsAdmin: (password?: string) => boolean;
-  logout: () => void;
+  isAuthLoading: boolean;
+  lastAuthError: string | null;
+  loginAsAdmin: (password?: string) => Promise<boolean>;
+  logout: () => Promise<void>;
   isAdminModalOpen: boolean;
   openAdminModal: () => void;
   closeAdminModal: () => void;
@@ -18,70 +19,115 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-const DEFAULT_ADMIN_SECRETS = ["onnesha@admin2026", "onnesha2026"];
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<UserRole>("reader");
-  const [adminToken, setAdminToken] = useState<string>("");
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [lastAuthError, setLastAuthError] = useState<string | null>(null);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const { showToast } = useToast();
 
   useEffect(() => {
-    // Check if previously logged in as admin
-    const savedRole = localStorage.getItem("onnesha-user-role");
-    const savedToken = localStorage.getItem("onnesha-admin-token") || "";
-    if (savedRole === "admin") {
-      setRole("admin");
-      setAdminToken(savedToken || process.env.NEXT_PUBLIC_ADMIN_SECRET || "onnesha@admin2026");
-    } else {
-      setRole("reader");
-      setAdminToken("");
-    }
+    let active = true;
+    // Remove any legacy client-side auth entries from older versions
+    try {
+      localStorage.removeItem("onnesha-admin-token");
+      localStorage.removeItem("onnesha-user-role");
+    } catch {}
+
+    fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        setRole(data?.authenticated ? "admin" : "reader");
+      })
+      .catch(() => {
+        if (!active) return;
+        setRole("reader");
+      })
+      .finally(() => {
+        if (active) setIsAuthLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const loginAsAdmin = (password?: string): boolean => {
-    if (!password || !password.trim()) {
-      showToast("Admin secret key is required.");
-      return false;
-    }
+  const loginAsAdmin = useCallback(
+    async (password?: string): Promise<boolean> => {
+      if (!password || !password.trim()) {
+        const msg = "Admin secret key is required.";
+        setLastAuthError(msg);
+        showToast(msg);
+        return false;
+      }
 
-    const inputClean = password.trim();
-    const envSecret = process.env.NEXT_PUBLIC_ADMIN_SECRET;
-    const allowed = envSecret ? [envSecret, ...DEFAULT_ADMIN_SECRETS] : DEFAULT_ADMIN_SECRETS;
+      setLastAuthError(null);
+      try {
+        const res = await fetch("/api/auth/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ password: password.trim() }),
+        });
+        const data = await res.json().catch(() => null);
 
-    if (allowed.includes(inputClean)) {
-      setRole("admin");
-      setAdminToken(inputClean);
-      localStorage.setItem("onnesha-user-role", "admin");
-      localStorage.setItem("onnesha-admin-token", inputClean);
-      setIsAdminModalOpen(false);
-      showToast("Signed in as Admin. Full AI Studio unlocked!");
-      return true;
-    }
+        if (res.ok && data?.authenticated) {
+          setRole("admin");
+          setLastAuthError(null);
+          setIsAdminModalOpen(false);
+          showToast("Signed in as Admin. Full AI Studio unlocked!");
+          return true;
+        }
 
-    showToast("Invalid admin secret. Access denied.");
-    return false;
-  };
+        const msg = data?.error || "Invalid admin secret. Access denied.";
+        setLastAuthError(msg);
+        showToast(msg);
+        return false;
+      } catch {
+        const msg = "Unable to verify admin credentials. Please try again.";
+        setLastAuthError(msg);
+        showToast(msg);
+        return false;
+      }
+    },
+    [showToast]
+  );
 
-  const logout = () => {
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/api/auth/session", {
+        method: "DELETE",
+        credentials: "same-origin",
+      });
+    } catch {}
+    try {
+      localStorage.removeItem("onnesha-admin-token");
+      localStorage.removeItem("onnesha-user-role");
+    } catch {}
     setRole("reader");
-    setAdminToken("");
-    localStorage.setItem("onnesha-user-role", "reader");
-    localStorage.removeItem("onnesha-admin-token");
+    setLastAuthError(null);
     showToast("Switched to Reader Mode. You have read-only access.");
-  };
+  }, [showToast]);
 
   return (
     <AuthContext.Provider
       value={{
         role,
         isAdmin: role === "admin",
-        adminToken,
+        isAuthLoading,
+        lastAuthError,
         loginAsAdmin,
         logout,
         isAdminModalOpen,
-        openAdminModal: () => setIsAdminModalOpen(true),
-        closeAdminModal: () => setIsAdminModalOpen(false),
+        openAdminModal: () => {
+          setLastAuthError(null);
+          setIsAdminModalOpen(true);
+        },
+        closeAdminModal: () => {
+          setLastAuthError(null);
+          setIsAdminModalOpen(false);
+        },
       }}
     >
       {children}

@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AiRequestSchema } from "@/lib/ai/types";
 import { processAiRequest } from "@/lib/ai/service";
+import { isAdminAuthorized } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized: Admin privileges required." },
+      { status: 401 }
+    );
+  }
+
   try {
     const json = await req.json();
     const parsed = AiRequestSchema.safeParse(json);

@@ -1,8 +1,15 @@
 import { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug } from "@/lib/db/articles-store";
 import { Header } from "@/components/header";
 import { ArticleReader } from "@/components/article-reader";
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/auth";
+
+async function isServerAdmin(): Promise<boolean> {
+  const cookieStore = await cookies();
+  return verifyAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -15,14 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
 
-  if (!article) {
+  if (!article || (article.status === "draft" && !(await isServerAdmin()))) {
     return {
       title: "Story Not Found",
       robots: { index: false, follow: false },
     };
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
   const canonicalUrl = `${baseUrl}/blog/${encodeURIComponent(article.slug)}`;
 
   return {
@@ -55,18 +64,20 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
 
-  if (!article) {
+  if (!article || (article.status === "draft" && !(await isServerAdmin()))) {
     notFound();
   }
 
-  // Find 2 recommended next stories (prioritize same category)
+  // Find 2 recommended next published stories (prioritize same category)
   const allArticles = await getAllArticles();
   const relatedArticles = allArticles
-    .filter((a) => a.slug !== slug)
+    .filter((a) => a.slug !== slug && a.status !== "draft")
     .sort((a, b) => (a.category === article.category ? -1 : 1))
     .slice(0, 2);
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
   const articleUrl = `${baseUrl}/blog/${encodeURIComponent(article.slug)}`;
 
   const jsonLd = {

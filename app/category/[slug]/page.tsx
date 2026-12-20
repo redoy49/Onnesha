@@ -62,7 +62,9 @@ export default async function CategoryPage({ params }: Props) {
     (a) => a.status !== "draft" && cat.matchCategories.includes(a.category)
   );
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

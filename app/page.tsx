@@ -13,8 +13,9 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 async function FeedLoader() {
-  const articles = await getCachedArticleSummaries();
-  return <HomeFeedClient initialArticles={articles} />;
+  const allArticles = await getCachedArticleSummaries();
+  const publicArticles = allArticles.filter((a) => a.status !== "draft");
+  return <HomeFeedClient initialArticles={publicArticles} />;
 }
 
 export default function HomePage() {

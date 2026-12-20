@@ -2,8 +2,13 @@ import { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/db/articles-store";
 import { CATEGORY_LIST } from "@/lib/categories";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
 
   const all = await getAllArticles();
   const publishedArticles = all.filter((a) => a.status !== "draft");

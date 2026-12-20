@@ -92,9 +92,9 @@ GEMINI_API_KEY=your_gemini_api_key
 # 2. TinyFish API (Required for multi-page web research)
 TINYFISH_API_KEY=your_tinyfish_api_key
 
-# 3. Admin & Cron Security Secret
-NEXT_PUBLIC_ADMIN_SECRET=onnesha@admin2026
-CRON_SECRET=onnesha@admin2026
+# 3. Admin & Cron Security Secret (server-only; never commit real values)
+ADMIN_SECRET=your_random_secure_admin_secret
+CRON_SECRET=your_random_secure_cron_secret
 
 # 4. Site URL
 NEXT_PUBLIC_SITE_URL=https://onneshax.vercel.app
@@ -137,6 +137,18 @@ Onnesha/
     ├── automation-logs.json    # Execution telemetry logs
     └── published-articles.json # Published articles store
 ```
+
+---
+
+## 🚀 Future Improvements
+
+### Long-Running AI Pipeline (> 5 Minutes on Vercel Hobby)
+Vercel's **Hobby** plan enforces a strict **`300s` (5-minute)** maximum duration per serverless function, while deep multi-page AI research runs can occasionally take **10–12 minutes**. Two free-tier options to eliminate timeout risk without changing the research depth:
+
+1. **Step-by-Step Pipeline (Recommended)**: Split the publishing flow into smaller, resumable stages (**Research → Write → Save**), keeping every individual request well under 5 minutes.
+2. **GitHub Actions Runner Execution**: Run heavy research and drafting directly inside a GitHub Actions job (which allows much longer execution times on the free tier), then send the finished article payload to Onnesha's authenticated save API.
+
+*(Alternatively, upgrading to Vercel Pro supports `maxDuration = 800`, with an extended `1800s` beta.)*
 
 ---
 

@@ -3,13 +3,16 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { getAllArticles, getCachedArticleSummaries, saveArticle, updateArticleByIdOrSlug } from "@/lib/db/articles-store";
 import { Article } from "@/types/article";
 import { sanitizeEditorialHtml } from "@/lib/sanitize";
+import { isAdminAuthorized } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
     const isSummary = new URL(req.url).searchParams.get("summary") === "1";
-    const articles = isSummary ? await getCachedArticleSummaries() : await getAllArticles();
+    const allArticles = isSummary ? await getCachedArticleSummaries() : await getAllArticles();
+    const isAdmin = isAdminAuthorized(req);
+    const articles = isAdmin ? allArticles : allArticles.filter((a) => a.status !== "draft");
     return NextResponse.json({
       success: true,
       count: articles.length,
@@ -25,6 +28,13 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized: Admin privileges required." },
+      { status: 401 }
+    );
+  }
+
   try {
     const json = (await req.json()) as any;
     
@@ -35,6 +45,7 @@ export async function POST(req: NextRequest) {
           await saveArticle({ ...a, body: sanitizeEditorialHtml(a.body) });
         }
       }
+      revalidateTag("articles", "max");
       revalidatePath("/", "layout");
       return NextResponse.json({
         success: true,
@@ -68,6 +79,13 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized: Admin privileges required." },
+      { status: 401 }
+    );
+  }
+
   try {
     const json = (await req.json()) as {
       idOrSlug?: string | number;
@@ -118,6 +136,13 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized: Admin privileges required." },
+      { status: 401 }
+    );
+  }
+
   try {
     const url = new URL(req.url);
     const id = url.searchParams.get("id");
@@ -126,17 +151,23 @@ export async function DELETE(req: NextRequest) {
     if (id) {
       const { deleteArticle } = await import("@/lib/db/articles-store");
       await deleteArticle(id);
+      revalidateTag("articles", "max");
+      revalidatePath("/", "layout");
       return NextResponse.json({ success: true, message: `Article ${id} deleted` });
     }
 
     if (status === "draft") {
       const { deleteDraftArticles } = await import("@/lib/db/articles-store");
       await deleteDraftArticles();
+      revalidateTag("articles", "max");
+      revalidatePath("/", "layout");
       return NextResponse.json({ success: true, message: "All drafts deleted successfully" });
     }
 
     const { clearAllArticles } = await import("@/lib/db/articles-store");
     await clearAllArticles();
+    revalidateTag("articles", "max");
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true, message: "All articles cleared successfully" });
   } catch (err) {
     console.error("DELETE /api/articles error:", err);

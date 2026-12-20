@@ -9,9 +9,9 @@ import Link from "next/link";
 
 export default function WritePageRedirect() {
   const router = useRouter();
-  const { isAdmin, loginAsAdmin } = useAuth();
+  const { isAdmin, lastAuthError, loginAsAdmin } = useAuth();
   const [password, setPassword] = React.useState("");
-  const [errorMsg, setErrorMsg] = React.useState("");
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   useEffect(() => {
     if (isAdmin) {
@@ -19,13 +19,18 @@ export default function WritePageRedirect() {
     }
   }, [isAdmin, router]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = loginAsAdmin(password);
-    if (!ok) {
-      setErrorMsg("Invalid admin secret key. Access denied.");
-    } else {
-      router.push("/dashboard");
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const ok = await loginAsAdmin(password);
+      if (ok) {
+        setPassword("");
+        router.push("/dashboard");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -62,17 +67,18 @@ export default function WritePageRedirect() {
               />
             </div>
 
-            {errorMsg && (
-              <p className="text-xs text-rose-500 font-mono">{errorMsg}</p>
+            {lastAuthError && (
+              <p className="text-xs text-rose-500 font-mono">{lastAuthError}</p>
             )}
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                disabled={isSubmitting}
+                className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <FaLock className="text-xs" />
-                <span>Authenticate Admin</span>
+                <span>{isSubmitting ? "Verifying..." : "Authenticate Admin"}</span>
               </button>
             </div>
           </form>

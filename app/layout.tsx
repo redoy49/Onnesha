@@ -36,7 +36,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
+  .trim()
+  .replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

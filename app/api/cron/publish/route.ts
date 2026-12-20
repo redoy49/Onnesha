@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runAutomatedPublishingPipeline } from "@/lib/ai/automation-agent";
 import { getAutomationConfig, updateAutomationConfig } from "@/lib/ai/automation-config";
+import { isCronOrAdminAuthorized } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300; // Allow up to 300 seconds for deep research + writing
@@ -8,59 +9,8 @@ export const maxDuration = 300; // Allow up to 300 seconds for deep research + w
 // Concurrency lock to prevent duplicate concurrent runs
 let isPipelineRunning = false;
 
-function isAuthorized(req: NextRequest): boolean {
-  // 1. Vercel Cron header (automatically sent by Vercel cloud cron runner)
-  const vercelCronHeader = req.headers.get("x-vercel-cron");
-  if (vercelCronHeader) {
-    return true;
-  }
-
-  const cronSecret = process.env.CRON_SECRET;
-  const adminSecrets = [
-    process.env.ADMIN_SECRET,
-    process.env.NEXT_PUBLIC_ADMIN_SECRET,
-    "onnesha@admin2026",
-    "onnesha2026",
-  ].filter(Boolean) as string[];
-
-  // 2. Check Bearer token header (used by GitHub Actions or cURL)
-  const authHeader = req.headers.get("authorization");
-  if (authHeader) {
-    const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-    if (cronSecret && token === cronSecret) return true;
-    if (adminSecrets.includes(token)) return true;
-  }
-
-  // 3. Check custom admin token header (sent by authenticated Admin Dashboard)
-  const adminHeader =
-    req.headers.get("x-admin-token") ||
-    req.headers.get("x-admin-secret") ||
-    req.headers.get("x-admin-key");
-  if (adminHeader) {
-    const token = adminHeader.trim();
-    if (cronSecret && token === cronSecret) return true;
-    if (adminSecrets.includes(token)) return true;
-  }
-
-  // 4. Check query param (?secret=...)
-  const url = new URL(req.url);
-  const secretParam = url.searchParams.get("secret");
-  if (secretParam) {
-    const cleanParam = secretParam.trim();
-    if (cronSecret && cleanParam === cronSecret) return true;
-    if (adminSecrets.includes(cleanParam)) return true;
-  }
-
-  // In non-production or demo environments without secrets configured, allow triggers
-  if (process.env.NODE_ENV !== "production" && !cronSecret) {
-    return true;
-  }
-
-  return false;
-}
-
 export async function GET(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isCronOrAdminAuthorized(req)) {
     return NextResponse.json(
       {
         success: false,
@@ -115,7 +65,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isCronOrAdminAuthorized(req)) {
     return NextResponse.json(
       {
         success: false,
@@ -153,7 +103,10 @@ export async function POST(req: NextRequest) {
   }
 
   const config = await getAutomationConfig();
-  const effectiveTopic = (customTopic || config.pendingTopic || "").trim();
+  const trimmedCustom = (customTopic || "").trim();
+  const trimmedPending = (config.pendingTopic || "").trim();
+  const usedPendingTopic = !trimmedCustom && Boolean(trimmedPending);
+  const effectiveTopic = trimmedCustom || trimmedPending;
   if (!effectiveTopic) {
     return NextResponse.json(
       {
@@ -211,6 +164,9 @@ export async function POST(req: NextRequest) {
               send({ type: "progress", step, message, sourcesCount });
             },
           });
+          if (result.success && usedPendingTopic) {
+            await updateAutomationConfig({ pendingTopic: "" });
+          }
           send({ type: "completed", result });
           if (isStreamActive) {
             try {
@@ -253,6 +209,9 @@ export async function POST(req: NextRequest) {
       apiKey: customApiKey,
       customConfig,
     });
+    if (result.success && usedPendingTopic) {
+      await updateAutomationConfig({ pendingTopic: "" });
+    }
     return NextResponse.json(result);
   } finally {
     isPipelineRunning = false;

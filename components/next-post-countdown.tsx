@@ -17,9 +17,9 @@ interface NextPostCountdownProps {
 const FULL_DASH_ARRAY = 283; // 2 * PI * 45 ≈ 282.74
 
 export function NextPostCountdown({
-  scheduleTime = "06:00",
+  scheduleTime = "14:30",
   timezone = "Asia/Dhaka",
-  isEnabled = true,
+  isEnabled = false,
   isExecuting = false,
   lastRunAt = null,
   onRunNow,
@@ -33,9 +33,9 @@ export function NextPostCountdown({
   useEffect(() => {
     const updateCountdown = () => {
       const now = new Date();
-      const [hoursStr, minutesStr] = (scheduleTime || "06:00").split(":");
-      const targetHours = parseInt(hoursStr || "6", 10);
-      const targetMinutes = parseInt(minutesStr || "0", 10);
+      const [hoursStr, minutesStr] = (scheduleTime || "14:30").split(":");
+      const targetHours = parseInt(hoursStr || "14", 10);
+      const targetMinutes = parseInt(minutesStr || "30", 10);
 
       // Determine target UTC hour:
       // If timezone is Dhaka/BST (UTC+6), 6:00 AM Dhaka is 00:00 UTC

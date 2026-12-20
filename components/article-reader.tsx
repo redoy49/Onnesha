@@ -61,7 +61,7 @@ export function ArticleReader({
 }: ArticleReaderProps) {
   const router = useRouter();
   const { showToast } = useToast();
-  const { isAdmin, adminToken } = useAuth();
+  const { isAdmin } = useAuth();
   const [liveArticle, setLiveArticle] = useState<Article>(article);
   const [readingProgress, setReadingProgress] = useState(0);
   const [likes, setLikes] = useState(article.likes);
@@ -125,8 +125,8 @@ export function ArticleReader({
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${adminToken || ""}`,
         },
+        credentials: "same-origin",
         body: JSON.stringify({
           idOrSlug: liveArticle.slug || liveArticle.id,
           patch,

@@ -170,16 +170,27 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
   };
 
   const handlePublishArticle = async (newPost: Article) => {
+    const previous = articles;
     const updated = [newPost, ...articles];
     saveArticles(updated);
     try {
-      await fetch("/api/articles", {
+      const res = await fetch("/api/articles", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify(newPost),
       });
+      if (!res.ok) {
+        saveArticles(previous);
+        const errData = await res.json().catch(() => null);
+        showToast(errData?.error || "Failed to publish article.");
+        return;
+      }
       router.refresh();
-    } catch {}
+    } catch {
+      saveArticles(previous);
+      showToast("Network error while publishing article.");
+    }
   };
 
   const handleReadArticle = (art: Article) => {

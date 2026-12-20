@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -48,7 +48,7 @@ type ActiveTab = "articles" | "automation";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const { isAdmin, role, loginAsAdmin, logout, adminToken } = useAuth();
+  const { isAdmin, lastAuthError, loginAsAdmin, logout } = useAuth();
   const { showToast } = useToast();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("articles");
@@ -64,6 +64,7 @@ export default function AdminDashboardPage() {
   const [automationProgressStep, setAutomationProgressStep] = useState<number>(0);
   const [automationElapsedSec, setAutomationElapsedSec] = useState<number>(0);
   const [isSavingConfig, setIsSavingConfig] = useState(false);
+  const isTogglingSchedulerRef = useRef(false);
   const [customTestTopic, setCustomTestTopic] = useState("২০২৬ সালে সেরা ৫টি প্রোগ্রামিং ল্যাঙ্গুয়েজ ও প্রডাকশন আর্কিটেকচার");
   const [testAsDraft, setTestAsDraft] = useState(true);
   const [selectedEngine, setSelectedEngine] = useState<AiProviderKey>("gemini");
@@ -76,11 +77,10 @@ export default function AdminDashboardPage() {
 
   // Admin login password field if not authenticated
   const [authPasswordInput, setAuthPasswordInput] = useState("");
-  const [authError, setAuthError] = useState("");
 
   const loadArticles = async () => {
     try {
-      const res = await fetch("/api/articles");
+      const res = await fetch("/api/articles", { credentials: "same-origin", cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.success && Array.isArray(data.articles)) {
@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
 
   const loadAutomationData = async () => {
     try {
-      const res = await fetch("/api/cron/config");
+      const res = await fetch("/api/cron/config", { credentials: "same-origin", cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.config) {
@@ -123,9 +123,10 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
+    if (!isAdmin) return;
     loadArticles();
     loadAutomationData();
-  }, []);
+  }, [isAdmin]);
 
   const saveArticles = async (updated: Article[]) => {
     setArticles(updated);
@@ -134,13 +135,19 @@ export default function AdminDashboardPage() {
     } catch {}
 
     try {
-      await fetch("/api/articles", {
+      const res = await fetch("/api/articles", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({ articles: updated }),
       });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => null);
+        showToast(errData?.error || `Failed to sync articles (HTTP ${res.status}).`);
+      }
     } catch (err) {
       console.warn("Failed to sync articles with server:", err);
+      showToast("Failed to sync articles with server.");
     }
   };
 
@@ -151,18 +158,25 @@ export default function AdminDashboardPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${adminToken || ""}`,
         },
+        credentials: "same-origin",
         body: JSON.stringify({ id }),
       });
 
       if (!res.ok) {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Failed to publish draft");
       }
 
-      const updated = articles.map((a) => (a.id === id ? { ...a, status: "published" as const } : a));
-      await saveArticles(updated);
+      setArticles((prev) => {
+        const updated = prev.map((a) =>
+          a.id === id ? { ...a, status: "published" as const } : a
+        );
+        try {
+          localStorage.setItem("onnesha-articles", JSON.stringify(updated));
+        } catch {}
+        return updated;
+      });
       showToast("Draft successfully published live to the Onnesha feed!");
     } catch (err: any) {
       showToast(`Error publishing draft: ${err.message || String(err)}`);
@@ -183,6 +197,7 @@ export default function AdminDashboardPage() {
   const handleDeleteArticle = async (id: number | string) => {
     if (!confirm("Are you sure you want to delete this dispatch?")) return;
     const strId = String(id);
+    const previous = articles;
     const updated = articles.filter((a) => String(a.id) !== strId && a.slug !== strId);
     setArticles(updated);
     try {
@@ -192,17 +207,23 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch(`/api/articles?id=${encodeURIComponent(strId)}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${adminToken || ""}`,
-        },
+        credentials: "same-origin",
       });
       if (res.ok) {
         showToast("Dispatch deleted permanently.");
       } else {
+        setArticles(previous);
+        try {
+          localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+        } catch {}
         const data = await res.json().catch(() => ({}));
         showToast(`Deletion issue: ${data.error || "Could not remove from database"}`);
       }
     } catch (err) {
+      setArticles(previous);
+      try {
+        localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+      } catch {}
       console.error("Failed to delete article from database:", err);
       showToast("Error deleting article from database.");
     }
@@ -210,6 +231,7 @@ export default function AdminDashboardPage() {
 
   const handleClearAllArticles = async () => {
     if (!confirm("Are you sure you want to delete ALL articles? This gives you a completely clean blog.")) return;
+    const previous = articles;
     setArticles([]);
     try {
       localStorage.setItem("onnesha-articles", JSON.stringify([]));
@@ -218,14 +240,23 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/articles", {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${adminToken || ""}`,
-        },
+        credentials: "same-origin",
       });
       if (res.ok) {
         showToast("All articles cleared permanently.");
+      } else {
+        setArticles(previous);
+        try {
+          localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+        } catch {}
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || `Failed to clear articles (HTTP ${res.status}).`);
       }
     } catch (err) {
+      setArticles(previous);
+      try {
+        localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+      } catch {}
       console.error("Failed to clear articles:", err);
       showToast("Error clearing articles from database.");
     }
@@ -233,6 +264,7 @@ export default function AdminDashboardPage() {
 
   const handleClearDrafts = async () => {
     if (!confirm("Are you sure you want to delete all drafts?")) return;
+    const previous = articles;
     const updated = articles.filter((a) => a.status !== "draft");
     setArticles(updated);
     try {
@@ -242,14 +274,23 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/articles?status=draft", {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${adminToken || ""}`,
-        },
+        credentials: "same-origin",
       });
       if (res.ok) {
         showToast("All drafts removed permanently.");
+      } else {
+        setArticles(previous);
+        try {
+          localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+        } catch {}
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || `Failed to delete drafts (HTTP ${res.status}).`);
       }
     } catch (err) {
+      setArticles(previous);
+      try {
+        localStorage.setItem("onnesha-articles", JSON.stringify(previous));
+      } catch {}
       console.error("Failed to delete drafts:", err);
       showToast("Error deleting drafts from database.");
     }
@@ -260,8 +301,8 @@ export default function AdminDashboardPage() {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${adminToken || ""}`,
       },
+      credentials: "same-origin",
       body: JSON.stringify({
         idOrSlug: updatedArticle.slug || updatedArticle.id,
         patch: updatedArticle,
@@ -309,8 +350,8 @@ export default function AdminDashboardPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${adminToken || ""}`,
         },
+        credentials: "same-origin",
         body: JSON.stringify({
           customTopic: topicToUse,
           forceDraft: options?.forceDraft !== undefined ? options.forceDraft : testAsDraft,
@@ -390,20 +431,46 @@ export default function AdminDashboardPage() {
   };
 
   const handleToggleScheduler = async () => {
-    if (!automationConfig) return;
-    const newEnabled = !automationConfig.enabled;
-    const updated = { ...automationConfig, enabled: newEnabled };
-    setAutomationConfig(updated);
+    if (!automationConfig || isTogglingSchedulerRef.current) return;
+    isTogglingSchedulerRef.current = true;
+    const previousEnabled = automationConfig.enabled;
+    const newEnabled = !previousEnabled;
+    setAutomationConfig((prev) => (prev ? { ...prev, enabled: newEnabled } : prev));
 
     try {
-      await fetch("/api/cron/config", {
+      const res = await fetch("/api/cron/config", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updated),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({ enabled: newEnabled }),
       });
-      showToast(newEnabled ? "Scheduler resumed." : "Scheduler paused.");
+      const raw = await res.json().catch(() => null);
+      const data =
+        raw && typeof raw === "object"
+          ? (raw as { error?: string; config?: AutomationConfig })
+          : {};
+      if (!res.ok) {
+        setAutomationConfig((prev) =>
+          prev ? { ...prev, enabled: previousEnabled } : prev
+        );
+        showToast(data?.error || `Could not update schedule state (HTTP ${res.status}).`);
+        return;
+      }
+      const confirmedEnabled =
+        typeof data?.config?.enabled === "boolean" ? data.config.enabled : newEnabled;
+      setAutomationConfig((prev) =>
+        prev ? { ...prev, enabled: confirmedEnabled } : (data?.config ?? prev)
+      );
+      showToast(confirmedEnabled ? "Scheduler resumed." : "Scheduler paused.");
     } catch {
+      setAutomationConfig((prev) =>
+        prev ? { ...prev, enabled: previousEnabled } : prev
+      );
       showToast("Could not update schedule state.");
+    } finally {
+      isTogglingSchedulerRef.current = false;
     }
   };
 
@@ -414,12 +481,25 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/cron/config", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "same-origin",
         body: JSON.stringify(automationConfig),
       });
-      if (res.ok) {
-        showToast("Automation configuration saved!");
+      const raw = await res.json().catch(() => null);
+      const data =
+        raw && typeof raw === "object"
+          ? (raw as { error?: string; config?: AutomationConfig })
+          : {};
+      if (!res.ok) {
+        showToast(data?.error || `Failed to save configuration (HTTP ${res.status}).`);
+        return;
       }
+      if (data?.config) {
+        setAutomationConfig(data.config);
+      }
+      showToast("Automation configuration saved!");
     } catch {
       showToast("Failed to save configuration.");
     } finally {
@@ -433,9 +513,7 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/cron/config", {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${adminToken || ""}`,
-        },
+        credentials: "same-origin",
       });
       if (res.ok) {
         showToast("Automation history logs cleared.");
@@ -461,13 +539,10 @@ export default function AdminDashboardPage() {
             </p>
           </div>
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              if (loginAsAdmin(authPasswordInput)) {
-                setAuthError("");
-                showToast("Welcome back, Administrator.");
-              } else {
-                setAuthError("Invalid secret passphrase.");
+              if (await loginAsAdmin(authPasswordInput)) {
+                setAuthPasswordInput("");
               }
             }}
             className="space-y-4"
@@ -479,7 +554,7 @@ export default function AdminDashboardPage() {
               onChange={(e) => setAuthPasswordInput(e.target.value)}
               className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:border-lime-500 font-mono"
             />
-            {authError && <div className="text-rose-600 dark:text-rose-400 text-xs font-semibold">{authError}</div>}
+            {lastAuthError && <div className="text-rose-600 dark:text-rose-400 text-xs font-semibold">{lastAuthError}</div>}
             <button
               type="submit"
               className="w-full py-3 rounded-2xl lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm"
@@ -530,8 +605,8 @@ export default function AdminDashboardPage() {
             </Link>
 
             <button
-              onClick={() => {
-                logout();
+              onClick={async () => {
+                await logout();
                 router.push("/");
               }}
               className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
@@ -847,9 +922,9 @@ export default function AdminDashboardPage() {
           <div className="space-y-8">
             {/* SVG Circular Countdown Clock Widget */}
             <NextPostCountdown
-              scheduleTime={automationConfig?.scheduleTime || "06:00"}
+              scheduleTime={automationConfig?.scheduleTime || "14:30"}
               timezone={automationConfig?.timezone || "Asia/Dhaka"}
-              isEnabled={automationConfig?.enabled ?? true}
+              isEnabled={automationConfig?.enabled ?? false}
               isExecuting={isRunningAutomation}
               lastRunAt={automationLogs[0]?.timestamp || null}
               onRunNow={() => handleRunAutomationNow()}
@@ -1046,7 +1121,7 @@ export default function AdminDashboardPage() {
                               scheduleTime: e.target.value,
                             })
                           }
-                          placeholder="06:00"
+                          placeholder="14:30"
                           className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500 font-bold"
                         />
                       </div>
