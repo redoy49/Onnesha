@@ -45,13 +45,13 @@ export default function AboutPage() {
               alt={defaultAuthor.name}
             />
             <div className="space-y-2 text-center sm:text-left">
-              <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-xs font-mono font-bold uppercase shadow-sm">
+              <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-xs font-mono font-medium uppercase shadow-sm">
                 AUTHOR & RESEARCHER
               </span>
-              <h1 className="font-bold text-3xl sm:text-4xl text-slate-800 dark:text-slate-100 tracking-tight">
+              <h1 className="font-semibold text-3xl sm:text-4xl text-slate-800 dark:text-slate-100 tracking-tight">
                 {defaultAuthor.name}
               </h1>
-              <p className="text-sm font-mono text-lime-800 dark:text-lime-400 font-bold">{defaultAuthor.role}</p>
+              <p className="text-sm font-mono text-lime-800 dark:text-lime-400 font-medium">{defaultAuthor.role}</p>
             </div>
           </div>
 
@@ -89,12 +89,12 @@ export default function AboutPage() {
 
         {/* Editorial Mission */}
         <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-bold uppercase tracking-wider shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-medium uppercase tracking-wider shadow-sm">
             <Zap className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
             THE ONNESHA MANIFESTO
           </div>
 
-          <h2 className="font-bold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 tracking-tight">
+          <h2 className="font-semibold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 tracking-tight">
             Bridging AI Augmentation, Modern 60-30-10 Design, and Systems Architecture
           </h2>
 
@@ -113,26 +113,26 @@ export default function AboutPage() {
 
         {/* Tech Stack Specs */}
         <section className="card-pastel-support rounded-2xl p-8 space-y-6">
-          <h3 className="font-bold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
+          <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
             Platform Architecture & Multi-Model AI Engine
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Framework</span>
-              <p className="text-slate-800 dark:text-slate-100 font-semibold">Next.js 16 (App Router) + React 19</p>
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Framework</span>
+              <p className="text-slate-800 dark:text-slate-100 font-medium">Next.js 16 (App Router) + React 19</p>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Styling & Design Tokens</span>
-              <p className="text-slate-800 dark:text-slate-100 font-semibold">Tailwind CSS + 60-30-10 Electric Lime</p>
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Styling & Design Tokens</span>
+              <p className="text-slate-800 dark:text-slate-100 font-medium">Tailwind CSS + 60-30-10 Electric Lime</p>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Typography</span>
-              <p className="text-slate-800 dark:text-slate-100 font-semibold">SolaimanLipi (Self-Hosted Local Font)</p>
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Typography</span>
+              <p className="text-slate-800 dark:text-slate-100 font-medium">SolaimanLipi (Self-Hosted Local Font)</p>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Role Access & Security</span>
-              <p className="text-slate-800 dark:text-slate-100 font-semibold">Admin-Gated AI Publishing / Read-Only Readers</p>
+              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Role Access & Security</span>
+              <p className="text-slate-800 dark:text-slate-100 font-medium">Admin-Gated AI Publishing / Read-Only Readers</p>
             </div>
           </div>
         </section>

@@ -112,7 +112,7 @@ export function ClickUpBlockEditor({
         link: {
           openOnClick: false,
           HTMLAttributes: {
-            class: "text-lime-700 dark:text-lime-400 underline font-semibold hover:text-lime-800 dark:hover:text-lime-300",
+            class: "text-lime-700 dark:text-lime-400 underline font-medium hover:text-lime-800 dark:hover:text-lime-300",
           },
         },
       }),
@@ -538,7 +538,7 @@ export function ClickUpBlockEditor({
               setSlashCoords({ top: 56, left: 16 });
               setSlashOpen((prev) => !prev);
             }}
-            className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-medium flex items-center gap-1.5 transition"
           >
             <FaPlus className="text-[10px]" />
             <span>Insert Block (/)</span>
@@ -548,7 +548,7 @@ export function ClickUpBlockEditor({
             type="button"
             disabled={isAiBusy || isHtmlMode}
             onClick={() => setShowAiWritePrompt((prev) => !prev)}
-            className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
           >
             <FaWandMagicSparkles className="text-[10px]" />
             <span>AI Write Section</span>
@@ -564,7 +564,7 @@ export function ClickUpBlockEditor({
                 to: editor.state.doc.content.size,
               });
             }}
-            className="px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
           >
             {isAiBusy ? (
               <FaSpinner className="animate-spin text-[10px]" />
@@ -578,7 +578,7 @@ export function ClickUpBlockEditor({
         <button
           type="button"
           onClick={handleToggleHtmlMode}
-          className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold border flex items-center gap-1.5 transition ${
+          className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium border flex items-center gap-1.5 transition ${
             isHtmlMode
               ? "bg-slate-900 text-lime-300 border-slate-900 dark:border-lime-500/50"
               : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
@@ -615,14 +615,14 @@ export function ClickUpBlockEditor({
                 );
                 setAiWriteInstruction("");
               }}
-              className="px-4 py-2 rounded-full lime-cta-btn text-xs font-bold disabled:opacity-50"
+              className="px-4 py-2 rounded-full lime-cta-btn text-xs font-normal disabled:opacity-50"
             >
               Generate
             </button>
             <button
               type="button"
               onClick={() => setShowAiWritePrompt(false)}
-              className="px-3 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold"
+              className="px-3 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium"
             >
               Cancel
             </button>
@@ -704,7 +704,7 @@ export function ClickUpBlockEditor({
           <button
             type="button"
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-            className={`px-2 py-1 rounded-full text-[11px] font-bold hover:bg-slate-800 ${
+            className={`px-2 py-1 rounded-full text-[11px] font-medium hover:bg-slate-800 ${
               editor.isActive("heading", { level: 2 }) ? "text-lime-400" : "text-slate-200"
             }`}
             title="Heading 2"
@@ -714,7 +714,7 @@ export function ClickUpBlockEditor({
 
           <div className="h-4 w-px bg-slate-700 mx-1" />
 
-          <div className="flex items-center gap-1 bg-lime-400 text-slate-800 rounded-full px-2 py-0.5 font-bold text-[11px]">
+          <div className="flex items-center gap-1 bg-lime-400 text-slate-800 rounded-full px-2 py-0.5 font-medium text-[11px]">
             <FaWandMagicSparkles className="text-[10px]" />
             <button
               type="button"
@@ -784,7 +784,7 @@ export function ClickUpBlockEditor({
                   >
                     <span className="mt-0.5 shrink-0">{item.icon}</span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold leading-tight">{item.label}</div>
+                      <div className="text-xs font-medium leading-tight">{item.label}</div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {item.description}
                       </div>
@@ -801,7 +801,7 @@ export function ClickUpBlockEditor({
       {aiSuggestion && editor && (
         <div className="p-4 rounded-2xl card-pastel-primary space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-900/50 text-lime-950 dark:text-lime-200 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-900/50 text-lime-950 dark:text-lime-200 text-[11px] font-medium">
               <FaWandMagicSparkles className="text-[10px]" />
               <span>AI Brain Suggestion</span>
             </span>
@@ -825,7 +825,7 @@ export function ClickUpBlockEditor({
                 setAiSuggestion(null);
                 onToast?.("Applied AI Brain edit!");
               }}
-              className="px-4 py-1.5 rounded-full lime-cta-btn text-xs font-bold flex items-center gap-1.5"
+              className="px-4 py-1.5 rounded-full lime-cta-btn text-xs font-normal flex items-center gap-1.5"
             >
               <FaCheck className="text-[10px]" />
               <span>Apply Edit</span>
@@ -833,7 +833,7 @@ export function ClickUpBlockEditor({
             <button
               type="button"
               onClick={() => setAiSuggestion(null)}
-              className="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1"
+              className="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1"
             >
               <FaXmark className="text-[10px]" />
               <span>Discard</span>

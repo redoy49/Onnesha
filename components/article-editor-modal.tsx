@@ -145,7 +145,7 @@ export function ArticleEditorModal({
             <div className="min-w-0">
               <h1
                 id="article-editor-modal-title"
-                className="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100 truncate"
+                className="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-100 truncate"
               >
                 ClickUp-Style Article &amp; Cover Studio
               </h1>
@@ -159,14 +159,14 @@ export function ArticleEditorModal({
             <button
               type="button"
               onClick={handleRequestClose}
-              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="px-5 py-2 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold shadow-sm flex items-center gap-1.5 transition"
+              className="px-5 py-2 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal shadow-sm flex items-center gap-1.5 transition"
             >
               {isSaving ? (
                 <>
@@ -210,13 +210,13 @@ export function ArticleEditorModal({
               <button
                 type="button"
                 onClick={() => setShowCoverPicker((prev) => !prev)}
-                className="absolute top-3 right-3 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white border border-lime-400/70 text-xs font-bold flex items-center gap-2 shadow-lg transition"
+                className="absolute top-3 right-3 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white border border-lime-400/70 text-xs font-medium flex items-center gap-2 shadow-lg transition"
               >
                 <ImageIcon className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} />
                 <span>{showCoverPicker ? "Hide Cover Picker" : "Change Cover Image (Upload / URL)"}</span>
               </button>
               <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase">
+                <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-medium uppercase">
                   {coverCustomized ? "Custom Cover Set ✓" : "Default Cover"}
                 </span>
               </div>
@@ -240,7 +240,7 @@ export function ArticleEditorModal({
           {/* Headline (50-60 Chars) + Metadata Row */}
           <div className="card-pastel-primary rounded-2xl p-5 space-y-4">
             <div className="space-y-2">
-              <label className="block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">
+              <label className="block text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 uppercase">
                 Headline (Target 50–60 Characters)
               </label>
               <input
@@ -248,7 +248,7 @@ export function ArticleEditorModal({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-lime-500 rounded-2xl px-4 py-3 font-serif font-semibold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-lime-500 rounded-2xl px-4 py-3 font-serif font-medium text-xl sm:text-2xl text-slate-800 dark:text-slate-100 focus:outline-none"
               />
               <TitleLengthBadge
                 title={title}
@@ -260,13 +260,13 @@ export function ArticleEditorModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">
+                <label className="block text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">
                   Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500"
                 >
                   <option value="AI & Tech">AI &amp; Tech</option>
                   <option value="Education">Education</option>
@@ -277,13 +277,13 @@ export function ArticleEditorModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">
+                <label className="block text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">
                   Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value === "draft" ? "draft" : "published")}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-lime-500"
                 >
                   <option value="draft">Draft (Staging)</option>
                   <option value="published">Published Live</option>
@@ -291,7 +291,7 @@ export function ArticleEditorModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">
+                <label className="block text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">
                   Tags (Comma separated)
                 </label>
                 <input
@@ -304,7 +304,7 @@ export function ArticleEditorModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">
+              <label className="block text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">
                 Excerpt / Card Teaser
               </label>
               <textarea

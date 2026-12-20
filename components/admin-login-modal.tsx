@@ -40,7 +40,7 @@ export function AdminLoginModal() {
                 Admin Portal Access
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                Current Role: <span className="font-bold text-lime-800 dark:text-lime-400 uppercase">{role}</span>
+                Current Role: <span className="font-medium text-lime-800 dark:text-lime-400 uppercase">{role}</span>
               </p>
             </div>
           </div>
@@ -57,7 +57,7 @@ export function AdminLoginModal() {
           /* Already Admin View */
           <div className="space-y-4">
             <div className="p-4 rounded-2xl bg-lime-50 dark:bg-lime-950/40 border border-lime-300 dark:border-lime-800/70 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-lime-800 dark:text-lime-300">
+              <div className="flex items-center gap-2 text-xs font-medium text-lime-800 dark:text-lime-300">
                 <span className="w-2 h-2 rounded-full bg-lime-500 animate-pulse"></span>
                 <span>AUTHENTICATED AS ADMIN</span>
               </div>
@@ -70,7 +70,7 @@ export function AdminLoginModal() {
               <Link
                 href="/dashboard"
                 onClick={closeAdminModal}
-                className="w-full py-3 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 text-xs font-semibold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                className="w-full py-3 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 text-xs font-medium uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <Sparkles className="w-4 h-4" strokeWidth={2} />
                 <span>Go to AI Admin Dashboard</span>
@@ -91,7 +91,7 @@ export function AdminLoginModal() {
           /* Reader Login View */
           <div className="space-y-5">
             <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80">
-              <p className="font-semibold text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-1.5">
+              <p className="font-medium text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                 <span>Protected Publishing Controls</span>
               </p>
@@ -121,7 +121,7 @@ export function AdminLoginModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                  className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal shadow-sm flex items-center justify-center gap-2 transition"
                 >
                   <Lock className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>{isSubmitting ? "Verifying..." : "Authenticate Admin"}</span>

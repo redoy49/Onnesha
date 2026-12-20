@@ -44,7 +44,7 @@ export default function WritePageRedirect() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-bold text-2xl text-slate-800 dark:text-slate-100">
+            <h1 className="font-semibold text-2xl text-slate-800 dark:text-slate-100">
               Admin Studio Protected
             </h1>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -75,7 +75,7 @@ export default function WritePageRedirect() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
+                className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal shadow-sm flex items-center justify-center gap-2 transition"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={2} />
                 <span>{isSubmitting ? "Verifying..." : "Authenticate Admin"}</span>

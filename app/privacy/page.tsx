@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
         </Link>
 
         <section className="p-8 sm:p-10 rounded-2xl card-pastel-primary space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-semibold uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-medium uppercase">
             <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Legal &amp; Privacy</span>
           </div>

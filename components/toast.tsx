@@ -29,7 +29,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       {/* Toast Notification Pill */}
       <div
-        className={`fixed bottom-6 right-6 z-50 transform transition-all duration-300 bg-primary text-black font-bold px-5 py-3 rounded-full shadow-primary-glow flex items-center gap-2.5 text-xs pointer-events-none ${
+        className={`fixed bottom-6 right-6 z-50 transform transition-all duration-300 bg-primary text-black font-medium px-5 py-3 rounded-full shadow-primary-glow flex items-center gap-2.5 text-xs pointer-events-none ${
           isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
         }`}
       >

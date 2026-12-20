@@ -23,7 +23,7 @@ export function CategoryArticlesGrid({
         </p>
         <Link
           href="/"
-          className="inline-block px-5 py-2 rounded-full lime-cta-btn text-xs font-semibold"
+          className="inline-block px-5 py-2 rounded-full lime-cta-btn text-xs font-normal"
         >
           সব লেখা দেখুন
         </Link>

@@ -73,7 +73,7 @@ export function Header({
             />
           </div>
           <div className="flex items-center">
-            <span className="font-semibold text-base sm:text-lg tracking-tight text-slate-800 dark:text-slate-100">
+            <span className="font-medium text-base sm:text-lg tracking-tight text-slate-800 dark:text-slate-100">
               ONNESHA
             </span>
           </div>
@@ -155,7 +155,7 @@ export function Header({
             <div className="hidden md:block shrink-0">
               <Link
                 href="/dashboard"
-                className="px-4 py-2 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm items-center gap-1.5"
+                className="px-4 py-2 rounded-full lime-cta-btn text-xs font-normal shadow-sm items-center gap-1.5"
                 title="Admin Dashboard"
               >
                 <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
@@ -264,7 +264,7 @@ export function Header({
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 rounded-full lime-cta-btn text-xs font-bold uppercase text-center flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-2.5 rounded-full lime-cta-btn text-xs font-normal text-center flex items-center justify-center gap-2 shadow-sm"
                 >
                   <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Open Admin Dashboard</span>

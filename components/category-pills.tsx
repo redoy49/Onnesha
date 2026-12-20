@@ -38,7 +38,7 @@ export function CategoryPills({
               onClick={() => onSelectCategory(cat.value)}
               className={`category-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 isActive
-                  ? "bg-lime-400 text-slate-800 font-bold shadow-sm border border-lime-500"
+                  ? "bg-lime-400 text-slate-800 font-medium shadow-sm border border-lime-500"
                   : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 dark:hover:border-lime-400 hover:bg-lime-50/60 dark:hover:bg-slate-800 font-normal shadow-sm"
               }`}
               type="button"

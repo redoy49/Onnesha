@@ -253,7 +253,7 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
                 </p>
                 <button
                   onClick={handleResetFilters}
-                  className="px-6 py-2.5 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 text-xs font-semibold uppercase tracking-wider shadow-sm transition"
+                  className="px-6 py-2.5 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 text-xs font-medium uppercase tracking-wider shadow-sm transition"
                   type="button"
                 >
                   Reset All Filters
@@ -282,7 +282,7 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
             <div className="pt-8 text-center">
               <button
                 onClick={() => showToast("Loaded latest dispatches!")}
-                className="px-8 py-3 rounded-full lime-cta-btn text-xs uppercase tracking-wider font-bold shadow-sm hover:scale-105 transition-all inline-flex items-center gap-2"
+                className="px-8 py-3 rounded-full lime-cta-btn text-xs font-normal shadow-sm hover:scale-105 transition-all inline-flex items-center gap-2"
                 type="button"
               >
                 <span>See more articles</span>

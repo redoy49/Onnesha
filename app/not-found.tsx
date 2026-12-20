@@ -11,7 +11,7 @@ export default function NotFound() {
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-mono font-bold text-lime-800 dark:text-lime-400 uppercase tracking-widest">
+          <span className="text-xs font-mono font-medium text-lime-800 dark:text-lime-400 uppercase tracking-widest">
             ERROR 404
           </span>
           <h1 className="hero-title font-semibold text-3xl sm:text-4xl text-slate-800 dark:text-slate-100">
@@ -25,7 +25,7 @@ export default function NotFound() {
         <div className="pt-4">
           <Link
             href="/"
-            className="px-8 py-3 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-sm hover:scale-105 transition-all"
+            className="px-8 py-3 rounded-full lime-cta-btn text-xs font-normal inline-flex items-center gap-2 shadow-sm hover:scale-105 transition-all"
           >
             <Home className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Return to Homepage</span>

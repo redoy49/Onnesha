@@ -37,7 +37,7 @@ export function ArticleCard({
               className="object-cover group-hover:scale-105 transition-transform duration-500"
               alt={article.title}
             />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-medium uppercase shadow-sm">
               {article.category}
             </span>
           </Link>
@@ -67,7 +67,7 @@ export function ArticleCard({
               className="w-7 h-7 rounded-full border border-lime-400 object-cover"
               alt={article.author}
             />
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <span className="text-xs font-medium text-slate-800 dark:text-slate-200">
               {article.author}
             </span>
           </div>
@@ -86,7 +86,7 @@ export function ArticleCard({
             </button>
             <Link
               href={`/blog/${article.slug}`}
-              className="text-xs font-bold text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1 hover:underline"
+              className="text-xs font-medium text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1 hover:underline"
             >
               Read <ArrowRight className="w-3 h-3" strokeWidth={2} />
             </Link>
@@ -111,7 +111,7 @@ export function ArticleCard({
           className="object-cover group-hover:scale-105 transition-transform duration-500"
           alt={article.title}
         />
-        <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase shadow-sm">
+        <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-medium uppercase shadow-sm">
           {article.category}
         </span>
       </Link>
@@ -154,13 +154,13 @@ export function ArticleCard({
               className="w-6 h-6 rounded-full border border-lime-400 object-cover"
               alt={article.author}
             />
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <span className="text-xs font-medium text-slate-800 dark:text-slate-200">
               {article.author}
             </span>
           </div>
           <button
             onClick={() => onReadArticle(article)}
-            className="text-xs font-semibold text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1.5 hover:underline"
+            className="text-xs font-medium text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1.5 hover:underline"
             type="button"
           >
             <span>Read article</span>

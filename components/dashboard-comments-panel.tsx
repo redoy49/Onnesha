@@ -70,7 +70,7 @@ export function DashboardCommentsPanel() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div className="flex items-center gap-2.5">
           <MessageSquare className="w-5 h-5 text-lime-700 dark:text-lime-400" strokeWidth={1.8} />
-          <h2 className="font-bold text-lg text-slate-800 dark:text-slate-100 tracking-tight">
+          <h2 className="font-semibold text-lg text-slate-800 dark:text-slate-100 tracking-tight">
             Reader Comments ({comments.length})
           </h2>
         </div>
@@ -79,7 +79,7 @@ export function DashboardCommentsPanel() {
           type="button"
           onClick={loadComments}
           disabled={isLoading}
-          className="self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-lime-400 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition"
+          className="self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-lime-400 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} strokeWidth={2} />
           <span>Refresh</span>
@@ -99,7 +99,7 @@ export function DashboardCommentsPanel() {
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  <span className="font-medium text-slate-800 dark:text-slate-100">
                     {comment.name}
                   </span>
                   <span className="text-slate-400 dark:text-slate-500 font-mono">

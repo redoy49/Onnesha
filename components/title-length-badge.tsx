@@ -52,7 +52,7 @@ export function TitleLengthBadge({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span
-        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
+        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
           inRange
             ? "bg-emerald-50 text-emerald-800 border-emerald-300"
             : len > TITLE_MAX_CHARS
@@ -70,7 +70,7 @@ export function TitleLengthBadge({
         type="button"
         disabled={isFitting || !title.trim()}
         onClick={handleAiFit}
-        className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-50 hover:bg-lime-100 border border-slate-200 hover:border-lime-400 text-slate-700 text-[11px] font-bold transition disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-50 hover:bg-lime-100 border border-slate-200 hover:border-lime-400 text-slate-700 text-[11px] font-medium transition disabled:opacity-50"
       >
         {isFitting ? (
           <FaSpinner className="animate-spin text-[10px]" />

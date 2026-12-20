@@ -91,7 +91,7 @@ export function AiAssistant({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-          <span className="text-xs font-mono font-bold text-lime-900 dark:text-lime-300 uppercase tracking-wider">
+          <span className="text-xs font-mono font-medium text-lime-900 dark:text-lime-300 uppercase tracking-wider">
             AI Quick Assist
           </span>
         </div>

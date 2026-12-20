@@ -34,7 +34,7 @@ export default function ContactPage() {
         </Link>
 
         <section className="p-8 sm:p-10 rounded-2xl card-pastel-primary space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-semibold uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-medium uppercase">
             <Megaphone className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Contact &amp; Sponsorships</span>
           </div>
@@ -48,7 +48,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-2xl card-pastel-support space-y-4">
-            <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-semibold text-base">
+            <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-medium text-base">
               <MapPin className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               <span>Narsingdi Local Sponsorship</span>
             </div>
@@ -73,7 +73,7 @@ export default function ContactPage() {
 
           <div className="p-6 rounded-2xl card-pastel-support space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-semibold text-base">
+              <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-medium text-base">
                 <Mail className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                 <span>Direct Editorial &amp; Ad Desk</span>
               </div>
@@ -81,14 +81,14 @@ export default function ContactPage() {
                 গেস্ট পোস্ট, বিজ্ঞাপন, বা যেকোনো পরামর্শের জন্য সরাসরি ইমেইল করুন অথবা আমাদের About পেজ ভিজিট করুন।
               </p>
               <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200">
-                Email: <span className="font-semibold">contact@onnesha.blog</span>
+                Email: <span className="font-medium">contact@onnesha.blog</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="mailto:contact@onnesha.blog?subject=Onnesha%20Sponsorship%20Inquiry"
-                className="px-5 py-2.5 rounded-full lime-cta-btn text-xs font-semibold"
+                className="px-5 py-2.5 rounded-full lime-cta-btn text-xs font-normal"
               >
                 Send Sponsorship Email
               </a>

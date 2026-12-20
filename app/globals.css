@@ -174,7 +174,7 @@ article h3 {
 .prose h1,
 article h1 {
   font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
   line-height: 1.25;
   margin-top: 2rem;
@@ -184,7 +184,7 @@ article h1 {
 .prose h2,
 article h2 {
   font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.5rem;
   color: #1E293B;
   line-height: 1.35;
@@ -196,7 +196,7 @@ article h2 {
 .prose h3,
 article h3 {
   font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.25rem;
   color: #1E293B;
   line-height: 1.45;
@@ -207,7 +207,7 @@ article h3 {
 .prose h4,
 article h4 {
   font-family: var(--font-roboto), var(--font-solaiman-lipi), "SolaimanLipi", sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.0625rem;
   color: #334155;
   line-height: 1.5;
@@ -259,7 +259,7 @@ article ol > li {
 .prose ol > li::marker,
 article ol > li::marker {
   color: #000000 !important;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Terminal & Code Block Mockups (Adaptive Light/Dark Editorial Theme) */
@@ -315,7 +315,7 @@ article :not(pre) > code {
   border-radius: 0.375rem !important;
   font-size: 0.85em !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 /* Responsive Table Styling (Rounded Box, Thin Border, Light Background, No Black Background) */
@@ -347,7 +347,7 @@ article thead {
 .prose th,
 article th {
   padding: 0.875rem 1.125rem !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   color: #1E293B !important;
   text-align: left !important;
   background-color: #F8FAFC !important;
@@ -398,7 +398,7 @@ article tbody tr:hover td {
   background-color: rgb(209, 254, 23) !important;
   border: 1px solid rgb(209, 254, 23) !important;
   text-decoration: none !important;
-  font-weight: 700;
+  font-weight: 400;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
@@ -418,7 +418,7 @@ article tbody tr:hover td {
 .lime-gradient-btn {
   background: linear-gradient(135deg, #A3E635 0%, #84CC16 100%);
   color: #1A2E05;
-  font-weight: 800;
+  font-weight: 400;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .lime-gradient-btn:hover {
@@ -535,7 +535,7 @@ dialog::backdrop {
 }
 .ProseMirror th {
   background-color: #F8FAFC;
-  font-weight: 700;
+  font-weight: 600;
   color: #334155;
 }
 .ProseMirror ul[data-type="taskList"] {

@@ -101,14 +101,14 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
 
         {/* Pro Banner: Link to full Dashboard */}
         <div className="p-3.5 rounded-2xl bg-lime-50 dark:bg-lime-950/40 border border-lime-300 dark:border-lime-800/70 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold">
+          <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-medium">
             <Sparkles className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
             <span>Generate complete posts with ChatGPT, Claude, Gemini, Grok, Kimi, & DeepSeek</span>
           </div>
           <Link
             href="/dashboard"
             onClick={closeWriteModal}
-            className="text-lime-800 dark:text-lime-400 hover:text-lime-950 dark:hover:text-lime-300 font-bold font-mono text-[11px] shrink-0 hover:underline"
+            className="text-lime-800 dark:text-lime-400 hover:text-lime-950 dark:hover:text-lime-300 font-medium font-mono text-[11px] shrink-0 hover:underline"
           >
             Open Dashboard →
           </Link>
@@ -131,7 +131,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
         {/* Story Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-bold">ARTICLE TITLE *</label>
+            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-medium">ARTICLE TITLE *</label>
             <input
               type="text"
               required
@@ -152,7 +152,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-bold">CATEGORY *</label>
+              <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-medium">CATEGORY *</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -165,7 +165,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-bold">
+              <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-medium">
                 ESTIMATED READ TIME *
               </label>
               <input
@@ -185,7 +185,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
               <button
                 type="button"
                 onClick={() => setShowCoverPicker((prev) => !prev)}
-                className="text-[11px] font-bold text-lime-800 dark:text-lime-400 hover:underline"
+                className="text-[11px] font-medium text-lime-800 dark:text-lime-400 hover:underline"
               >
                 {showCoverPicker ? "Hide Uploader" : "Upload Local Image"}
               </button>
@@ -212,7 +212,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-bold">EXCERPT *</label>
+            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-medium">EXCERPT *</label>
             <input
               type="text"
               required
@@ -224,7 +224,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-bold">STORY CONTENT *</label>
+            <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 font-medium">STORY CONTENT *</label>
             <textarea
               rows={5}
               required
@@ -261,7 +261,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
             </button>
             <button
               type="submit"
-              className="lime-cta-btn px-6 py-2 rounded-full text-xs font-bold shadow-sm"
+              className="lime-cta-btn px-6 py-2 rounded-full text-xs font-normal shadow-sm"
             >
               Publish Live
             </button>

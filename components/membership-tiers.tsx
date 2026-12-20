@@ -42,7 +42,7 @@ export function MembershipTiers() {
         <div className="card-pastel-support rounded-2xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-lime-100/60 dark:bg-lime-500/10 rounded-full blur-2xl pointer-events-none group-hover:bg-lime-200/60 dark:group-hover:bg-lime-500/20 transition-all" />
 
-          <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[11px] font-mono font-bold uppercase shadow-sm">
+          <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[11px] font-mono font-medium uppercase shadow-sm">
             READER TIER (FREE)
           </span>
 
@@ -67,7 +67,7 @@ export function MembershipTiers() {
 
           <button
             onClick={handleJoinReader}
-            className="px-6 py-2.5 rounded-full lime-cta-btn text-xs uppercase tracking-wider font-bold shadow-sm w-full sm:w-auto transition"
+            className="px-6 py-2.5 rounded-full lime-cta-btn text-xs font-normal shadow-sm w-full sm:w-auto transition"
             type="button"
           >
             Explore as Reader
@@ -88,7 +88,7 @@ export function MembershipTiers() {
         <div className="card-pastel-primary rounded-2xl p-8 space-y-6 relative overflow-hidden group hover:border-lime-400 hover:shadow-md transition-all">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-lime-100/60 dark:bg-lime-500/10 rounded-full blur-2xl pointer-events-none group-hover:bg-lime-200/60 dark:group-hover:bg-lime-500/20 transition-all" />
 
-          <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[11px] font-mono font-bold uppercase shadow-sm">
+          <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[11px] font-mono font-medium uppercase shadow-sm">
             ADMIN CREATOR TIER
           </span>
 
@@ -113,7 +113,7 @@ export function MembershipTiers() {
 
           <button
             onClick={handleCreatorClick}
-            className="px-6 py-2.5 rounded-full lime-cta-btn font-bold text-xs uppercase tracking-wider shadow-sm w-full sm:w-auto transition"
+            className="px-6 py-2.5 rounded-full lime-cta-btn font-normal text-xs shadow-sm w-full sm:w-auto transition"
             type="button"
           >
             {isAdmin ? "Open AI Studio Dashboard" : "Admin Portal Sign In"}

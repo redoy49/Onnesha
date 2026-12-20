@@ -98,7 +98,7 @@ export default async function CategoryPage({ params }: Props) {
                 href={`/category/${other.slug}`}
                 className={`px-3 py-1 rounded-full text-xs transition ${
                   other.slug === cat.slug
-                    ? "bg-lime-400 text-slate-800 font-semibold"
+                    ? "bg-lime-400 text-slate-800 font-medium"
                     : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-lime-400"
                 }`}
               >
@@ -109,7 +109,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
 
         <section className="p-6 sm:p-8 rounded-2xl card-pastel-primary space-y-2 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-semibold uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-medium uppercase">
             <Layers className="w-3.5 h-3.5" strokeWidth={2} />
             <span>{cat.title}</span>
           </div>

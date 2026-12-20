@@ -55,7 +55,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
 
         {/* Follow Us Section */}
         <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800/70">
-          <h4 className="font-bold text-xs uppercase text-slate-500 dark:text-slate-400">
+          <h4 className="font-semibold text-xs uppercase text-slate-500 dark:text-slate-400">
             Follow us on
           </h4>
           <div className="flex items-center gap-2.5">
@@ -101,10 +101,10 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
 
       {/* Gradient Spotlight Card */}
       <div className="rounded-2xl p-6 card-pastel-primary space-y-3">
-        <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+        <span className="px-3 py-1 rounded-full bg-lime-400 text-slate-800 text-[10px] font-medium uppercase tracking-wider shadow-sm">
           DISPATCH DIGEST
         </span>
-        <h4 className="font-bold text-base text-slate-800 dark:text-slate-100">
+        <h4 className="font-semibold text-base text-slate-800 dark:text-slate-100">
           Get Weekly Onnesha Insights
         </h4>
         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -112,7 +112,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
         </p>
         <button
           onClick={handleSubscribe}
-          className="w-full py-2.5 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 font-semibold text-xs transition-all shadow-sm"
+          className="w-full py-2.5 rounded-full bg-lime-400 hover:bg-lime-500 text-slate-800 font-medium text-xs transition-all shadow-sm"
           type="button"
         >
           Subscribe Free

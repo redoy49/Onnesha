@@ -26,7 +26,7 @@ export function Footer() {
               />
             </div>
             <div>
-              <span className="font-semibold text-lg sm:text-xl tracking-tight text-slate-800 dark:text-slate-100">
+              <span className="font-medium text-lg sm:text-xl tracking-tight text-slate-800 dark:text-slate-100">
                 ONNESHA
               </span>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -92,7 +92,7 @@ export function Footer() {
               Privacy Policy
             </Link>
             {isAdmin && (
-              <Link href="/dashboard" className="text-lime-700 dark:text-lime-400 font-bold hover:underline transition flex items-center gap-1">
+              <Link href="/dashboard" className="text-lime-700 dark:text-lime-400 font-medium hover:underline transition flex items-center gap-1">
                 <Zap className="w-3 h-3" strokeWidth={2} />
                 <span>Admin Dashboard</span>
               </Link>
