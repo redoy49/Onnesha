@@ -7,7 +7,7 @@ import { FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram, FaBolt } from "react
 import { useAuth } from "./auth-context";
 
 export function Footer() {
-  const { isAdmin, openAdminModal } = useAuth();
+  const { isAdmin } = useAuth();
 
   return (
     <footer className="mt-auto border-t border-slate-200 dark:border-slate-800/70 py-10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
@@ -90,19 +90,11 @@ export function Footer() {
             <Link href="/privacy" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
               Privacy Policy
             </Link>
-            {isAdmin ? (
+            {isAdmin && (
               <Link href="/dashboard" className="text-lime-700 dark:text-lime-400 font-bold hover:underline transition flex items-center gap-1">
                 <FaBolt className="text-xs" />
                 <span>Admin Dashboard</span>
               </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={openAdminModal}
-                className="hover:text-lime-700 dark:hover:text-lime-400 transition"
-              >
-                Admin Sign In
-              </button>
             )}
           </div>
         </div>

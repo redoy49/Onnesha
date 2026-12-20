@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   FaMagnifyingGlass,
-  FaLock,
   FaWandMagicSparkles,
   FaBars,
   FaXmark,
@@ -33,7 +32,7 @@ export function Header({
   stickyMobile = true,
 }: HeaderProps) {
   const router = useRouter();
-  const { isAdmin, openAdminModal } = useAuth();
+  const { isAdmin } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -160,9 +159,8 @@ export function Header({
             )}
           </button>
 
-          {/* Role-Based CTA: Only Admin can post/write */}
-          {isAdmin ? (
-            /* Admin view: Direct Dashboard Link */
+          {/* Show Dashboard shortcut only when authenticated as Admin */}
+          {isAdmin && (
             <Link
               href="/dashboard"
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 shrink-0"
@@ -172,17 +170,6 @@ export function Header({
               <span className="hidden sm:inline">Dashboard</span>
               <span className="sm:hidden">Admin</span>
             </Link>
-          ) : (
-            /* Reader view: Clean, discreet Admin Login lock icon button */
-            <button
-              onClick={openAdminModal}
-              className="px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-500/60 text-slate-700 dark:text-slate-200 hover:text-lime-800 dark:hover:text-lime-400 text-xs font-semibold flex items-center gap-1.5 transition-all shrink-0"
-              title="Admin Access (Publishing Controls)"
-              type="button"
-            >
-              <FaLock className="text-[10px] text-lime-700 dark:text-lime-400" />
-              <span className="hidden sm:inline font-mono text-[11px]">Admin</span>
-            </button>
           )}
 
           {/* Mobile Menu Hamburger Toggle */}
@@ -280,7 +267,7 @@ export function Header({
                 <span>{isDark ? "Light" : "Dark"}</span>
               </button>
 
-              {isAdmin ? (
+              {isAdmin && (
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
@@ -289,18 +276,6 @@ export function Header({
                   <FaWandMagicSparkles />
                   <span>Open Admin Dashboard</span>
                 </Link>
-              ) : (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openAdminModal();
-                  }}
-                  className="flex-1 py-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-500/60 text-slate-700 dark:text-slate-200 hover:text-lime-800 dark:hover:text-lime-400 text-xs font-bold flex items-center justify-center gap-2 transition"
-                  type="button"
-                >
-                  <FaLock className="text-lime-700 dark:text-lime-400 text-xs" />
-                  <span>Admin Login (Post with AI)</span>
-                </button>
               )}
             </div>
           </div>

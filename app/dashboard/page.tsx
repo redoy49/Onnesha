@@ -961,7 +961,7 @@ export default function AdminDashboardPage() {
                           : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                       }`}
                     >
-                      {key === "gemini" ? "Gemini / Antigravity" : meta.name}
+                      {meta.name}
                     </button>
                   );
                 })}

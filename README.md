@@ -2,11 +2,11 @@
 
 [![Production Status](https://img.shields.io/badge/Production-Live%20on%20Vercel-brightgreen?style=flat-square)](https://onneshax.vercel.app)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-redoy49%2FOnnesha-blue?style=flat-square&logo=github)](https://github.com/redoy49/Onnesha)
-[![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38bdf8?style=flat-square&logo=tailwind-css)](https://tailwindcss.com)
 
-**Onnesha** is a cutting-edge personal technology blog and autonomous AI publishing platform. It leverages **TinyFish Multi-Page Deep Web Research**, **Google Gemini 2.5**, an in-memory **Deterministic Bengali Humanizer**, and an **Adversarial Critic Agent** to produce deep, production-grade technical engineering articles in fluent Bengali (বাংলা).
+**Onnesha** is a modern Bangla & English editorial blog and AI-assisted publishing platform covering **AI & Tech**, **Education**, **Islam**, and **Narsingdi**. It combines **TinyFish Multi-Page Web Research**, **Google Gemini**, a deterministic **Bengali Humanizer**, and an **Adversarial Critic Agent** with full **Light/Dark Mode**, **Dynamic SEO**, **Neon Postgres** persistence, and server-side **Admin Session Auth**.
 
 🌐 **Live Deployment**: [https://onneshax.vercel.app](https://onneshax.vercel.app)  
 📦 **Repository**: [https://github.com/redoy49/Onnesha](https://github.com/redoy49/Onnesha)
@@ -41,8 +41,16 @@
   - **5-Tweet X (Twitter) Thread**: Hook -> Problem space -> Code blueprint -> Benchmarks -> CTA.
 - 1-click copy action in both reader view and the dashboard.
 
-### 6. ⏰ GitHub Actions Automated Daily Scheduler
-- Daily automated publishing runs via [`.github/workflows/daily-blog.yml`](./.github/workflows/daily-blog.yml) triggering `/api/cron/publish` securely with bearer authorization.
+### 6. ⏰ Title-Gated Publishing Workflow
+- Automated daily runs are disabled in [`.github/workflows/daily-blog.yml`](./.github/workflows/daily-blog.yml) so publishing never starts without an explicit topic/title.
+- Trigger posts manually via **GitHub Actions → Daily AI Blog Publisher → Run workflow** (with optional `title` input) or directly from **`/dashboard`**.
+- `vercel.json` cron safely returns `200 OK (skipped: true)` whenever automation is paused or no `pendingTopic` is queued.
+
+### 7. 🔒 Server-Side Security & Reader-First UI
+- **Hidden Admin Entry**: Unauthenticated visitors never see `Admin` or `Admin Sign In` buttons in the public header or footer. Admins access **`/dashboard`** or **`/write`** directly via URL.
+- **HttpOnly Session Auth**: Admin login goes through `POST /api/auth/session` with `HttpOnly`, `SameSite=Lax`, `Secure` (production) signed cookies verified server-side against `ADMIN_SECRET` (`CRON_SECRET` is strictly scoped to cron routes).
+- **Dynamic SEO & Engagement**: Dynamic `/sitemap.xml` (`force-dynamic`), dedicated `/category/[slug]` SEO pages, Bengali/English phonetic search, auto **Table of Contents**, **WhatsApp / Facebook / X / LinkedIn** sharing, reader **Comments**, `/privacy`, and `/contact` pages.
+- **Light & Dark Mode + Typography**: FOUC-free system-aware Light/Dark mode toggle with adaptive pastel cards, paired with **Roboto** (English) + **SolaimanLipi** (Bengali).
 
 ---
 
@@ -96,9 +104,14 @@ TINYFISH_API_KEY=your_tinyfish_api_key
 ADMIN_SECRET=your_random_secure_admin_secret
 CRON_SECRET=your_random_secure_cron_secret
 
-# 4. Site URL
+# 4. Neon Postgres Database (articles, automation_config, automation_logs, comments)
+DATABASE_URL=postgresql://user:password@host/db?sslmode=require
+
+# 5. Canonical Site URL (no trailing slash)
 NEXT_PUBLIC_SITE_URL=https://onneshax.vercel.app
 ```
+
+> **Note**: Keep `ADMIN_SECRET`, `CRON_SECRET`, `GEMINI_API_KEY`, `TINYFISH_API_KEY`, and `DATABASE_URL` strictly server-side (never prefix them with `NEXT_PUBLIC_`). On Vercel, keep `CRON_SECRET` identical to your GitHub **Repository secret** `CRON_SECRET`.
 
 ---
 
@@ -107,35 +120,33 @@ NEXT_PUBLIC_SITE_URL=https://onneshax.vercel.app
 ```
 Onnesha/
 ├── .github/workflows/
-│   └── daily-blog.yml          # GitHub Actions daily automated cron publisher
+│   └── daily-blog.yml          # Manual workflow_dispatch trigger (title-gated, 300s timeout)
 ├── app/
-│   ├── layout.tsx              # Root layout with single global Footer & Header
-│   ├── page.tsx                # Homepage (Hero, Category Filters, Feed)
-│   ├── blog/[slug]/
-│   │   └── page.tsx            # Single article reader page (SEO optimized)
-│   ├── dashboard/
-│   │   └── page.tsx            # 2-Tab Admin Dashboard (Manage Drafts & AI Publisher)
-│   ├── api/
-│   │   ├── articles/route.ts   # Articles store API endpoint
-│   │   └── cron/publish/       # Automated publishing pipeline API endpoint
+│   ├── layout.tsx              # Root layout, Roboto + SolaimanLipi fonts, FOUC guard, SEO JSON-LD
+│   ├── page.tsx                # Homepage (Hero, Category Filters, Streaming Feed)
+│   ├── sitemap.ts              # Dynamic sitemap.xml (Neon DB backed)
+│   ├── robots.ts               # Robots rules & sitemap pointer
+│   ├── category/[slug]/        # Dedicated SEO pages (ai-tech, education, islam, narsingdi)
+│   ├── blog/[slug]/            # Article reader page (TOC, share, comments, JSON-LD)
+│   ├── privacy/ & contact/     # AdSense-ready Privacy Policy & Sponsorship Contact pages
+│   ├── dashboard/ & write/     # Direct-URL Admin Dashboard & Writer (noindex, auth-gated)
+│   └── api/
+│       ├── auth/session/       # HttpOnly signed admin session login/logout endpoint
+│       ├── articles/           # Authenticated CRUD & publish endpoints
+│       ├── comments/           # Reader comments API (Neon Postgres + JSON fallback)
+│       ├── admin/config/       # Authenticated admin API key status endpoint
+│       └── cron/               # Title-gated publish & validated schedule config APIs
 ├── components/
-│   ├── article-reader.tsx      # Reader with Smart Collapsible Citations & Social Copy
-│   ├── header.tsx              # Navigation header capsule
-│   ├── footer.tsx              # Editorial footer with brand links
+│   ├── article-reader.tsx      # Reader with TOC, citations drawer, share & comments
+│   ├── header.tsx              # Clean reader navbar (Search, Theme Toggle; Admin hidden)
+│   ├── footer.tsx              # Editorial footer (Home, About, Contact, Privacy)
 │   └── toast.tsx               # Reactive toast notifications
 ├── lib/
-│   ├── ai/
-│   │   ├── researcher.ts       # TinyFish parallel multi-page search engine
-│   │   ├── automation-agent.ts # Main autonomous publishing pipeline & quality gate
-│   │   ├── critic-agent.ts     # Adversarial Critic & Fact-Verification Agent
-│   │   ├── humanizer.ts        # Fast in-memory deterministic Bengali humanizer
-│   │   └── social-curator.ts   # 1-Click LinkedIn & X thread synthesizer
-│   └── db/
-│       └── articles-store.ts   # Neon Cloud Postgres & JSON persistent store
-└── data/
-    ├── automation-config.json  # Autonomous scheduler configuration
-    ├── automation-logs.json    # Execution telemetry logs
-    └── published-articles.json # Published articles store
+│   ├── auth.ts                 # Server-side session signing & secret verification
+│   ├── categories.ts           # Category metadata & SEO mapping
+│   ├── ai/                     # Researcher, automation agent, critic, humanizer & config store
+│   └── db/articles-store.ts    # Neon Cloud Postgres & JSON fallback store
+└── data/                       # Local development JSON fallback files
 ```
 
 ---
