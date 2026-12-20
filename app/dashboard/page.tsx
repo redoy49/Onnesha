@@ -639,81 +639,89 @@ export default function AdminDashboardPage() {
         {/* ============================================================== */}
         {activeTab === "articles" && (
           <>
-          <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
-              <div>
-                <h2 className="font-semibold text-xl text-slate-800 dark:text-slate-100">
-                  Technical Dispatches & Drafts ({articles.length})
+          <div className="card-pastel-support rounded-2xl p-4 sm:p-6 lg:p-8 space-y-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4 sm:pb-5">
+              <div className="space-y-1">
+                <h2 className="font-semibold text-lg sm:text-xl text-slate-800 dark:text-slate-100">
+                  Technical Dispatches &amp; Drafts ({articles.length})
                 </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                  Review automated Bangla AI drafts, publish live to reader feed, or pin featured articles.
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  Review drafts, publish live to the reader feed, or pin featured articles.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setArticleFilter("all")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${
-                    articleFilter === "all"
-                      ? "bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-100 font-medium"
-                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
-                  }`}
-                >
-                  All ({articles.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setArticleFilter("published")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${
-                    articleFilter === "published"
-                      ? "bg-emerald-600 text-white border-emerald-600 font-medium"
-                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
-                  }`}
-                >
-                  Live ({publishedCount})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setArticleFilter("draft")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${
-                    articleFilter === "draft"
-                      ? "bg-amber-500 text-white border-amber-500 font-medium"
-                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
-                  }`}
-                >
-                  Drafts ({draftsCount})
-                </button>
-
-                <button
-                  onClick={() => setActiveTab("automation")}
-                  className="px-5 py-2 rounded-full lime-cta-btn text-xs font-normal shadow-sm flex items-center gap-2 transition ml-auto"
-                >
-                  <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
-                  <span>Generate Bangla Post</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleClearAllArticles}
-                  className="px-3.5 py-2 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center gap-1.5 transition"
-                  title="Delete all articles and start with a clean slate"
-                >
-                  <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
-                  <span>Clear All</span>
-                </button>
-
-                {articleFilter === "draft" && draftsCount > 0 && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
+                {/* Filter Strip */}
+                <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   <button
                     type="button"
-                    onClick={handleClearDrafts}
-                    className="px-3.5 py-2 rounded-full border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-medium flex items-center gap-1.5 transition"
-                    title="Delete all drafts and keep only published posts"
+                    onClick={() => setArticleFilter("all")}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition border whitespace-nowrap shrink-0 ${
+                      articleFilter === "all"
+                        ? "bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-100"
+                        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
+                    }`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
-                    <span>Clear Drafts</span>
+                    All ({articles.length})
                   </button>
-                )}
+                  <button
+                    type="button"
+                    onClick={() => setArticleFilter("published")}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition border whitespace-nowrap shrink-0 ${
+                      articleFilter === "published"
+                        ? "bg-emerald-600 text-white border-emerald-600"
+                        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
+                    }`}
+                  >
+                    Live ({publishedCount})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setArticleFilter("draft")}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition border whitespace-nowrap shrink-0 ${
+                      articleFilter === "draft"
+                        ? "bg-amber-500 text-white border-amber-500"
+                        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
+                    }`}
+                  >
+                    Drafts ({draftsCount})
+                  </button>
+                </div>
+
+                {/* Primary & Destructive Actions */}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("automation")}
+                    className="flex-1 sm:flex-none justify-center px-4 py-2 rounded-full lime-cta-btn text-xs font-normal shadow-sm flex items-center gap-1.5 transition whitespace-nowrap"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                    <span>Generate Post</span>
+                  </button>
+
+                  {articleFilter === "draft" && draftsCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleClearDrafts}
+                      className="px-3 py-2 rounded-full border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap shrink-0"
+                      title="Delete all drafts and keep only published posts"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                      <span className="hidden sm:inline">Clear Drafts</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleClearAllArticles}
+                    className="p-2 sm:px-3.5 sm:py-2 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap shrink-0"
+                    title="Delete all articles and start with a clean slate"
+                    aria-label="Clear All Articles"
+                  >
+                    <Trash2 className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                    <span className="hidden sm:inline">Clear All</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -722,7 +730,7 @@ export default function AdminDashboardPage() {
               if (articleFilter === "draft") return a.status === "draft";
               return true;
             }).length === 0 ? (
-              <div className="p-12 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-2xl space-y-3">
+              <div className="p-10 sm:p-12 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-2xl space-y-3">
                 <ListChecks className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" strokeWidth={1.5} />
                 <div className="font-medium text-sm text-slate-700 dark:text-slate-200">
                   No {articleFilter === "draft" ? "drafts" : "articles"} found
@@ -734,7 +742,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="space-y-3">
                 {articles
                   .filter((a) => {
                     if (articleFilter === "published") return a.status !== "draft";
@@ -746,29 +754,34 @@ export default function AdminDashboardPage() {
                     return (
                       <div
                         key={article.id}
-                        className={`overflow-hidden py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-3.5 rounded-2xl transition ${
-                          isDraft ? "card-pastel-primary my-1.5" : "card-pastel-support my-1"
+                        className={`overflow-hidden flex flex-col gap-3.5 p-3.5 sm:p-4 rounded-2xl transition ${
+                          isDraft ? "card-pastel-primary" : "card-pastel-support"
                         }`}
                       >
-                        <div className="flex items-start sm:items-center gap-3.5 min-w-0 w-full flex-1">
-                          <Image
-                            src={article.coverImage}
-                            alt={article.title}
-                            width={320}
-                            height={180}
-                            unoptimized={article.coverImage?.startsWith("data:")}
-                            className="w-28 sm:w-36 aspect-video object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
-                          />
-                          <div className="space-y-1.5 min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
+                        {/* Top Content: Stacked on mobile (full 16:9 cover, zero void), horizontal on sm+ */}
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0">
+                          <Link href={`/blog/${article.slug}`} className="w-full sm:w-44 aspect-video rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 block bg-slate-100 dark:bg-slate-800">
+                            <Image
+                              src={article.coverImage}
+                              alt={article.title}
+                              width={320}
+                              height={180}
+                              unoptimized={article.coverImage?.startsWith("data:")}
+                              className="w-full h-full object-cover"
+                            />
+                          </Link>
+
+                          <div className="space-y-2 min-w-0 flex-1">
+                            {/* Status & Compact Signals */}
+                            <div className="flex flex-wrap items-center gap-1.5">
                               {isDraft ? (
-                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-medium uppercase tracking-wider flex items-center gap-1.5">
+                                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-medium uppercase tracking-wider flex items-center gap-1">
                                   <FilePenLine className="w-3 h-3" strokeWidth={2} />
-                                  <span>DRAFT • HUMANIZED</span>
+                                  <span>Draft</span>
                                 </span>
                               ) : (
                                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 text-[10px] font-medium uppercase tracking-wider">
-                                  LIVE
+                                  Live
                                 </span>
                               )}
                               <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-[10px] font-medium uppercase">
@@ -776,12 +789,9 @@ export default function AdminDashboardPage() {
                               </span>
                               {article.featured && (
                                 <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-medium flex items-center gap-1">
-                                  <Star className="w-3 h-3 fill-amber-500 text-amber-500" strokeWidth={2} /> HERO PINNED
+                                  <Star className="w-3 h-3 fill-amber-500 text-amber-500" strokeWidth={2} /> Hero
                                 </span>
                               )}
-                              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                {article.date} • {article.readTime}
-                              </span>
                               <span
                                 className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-medium border ${
                                   isTitleInRange(article.title)
@@ -791,113 +801,143 @@ export default function AdminDashboardPage() {
                               >
                                 {countTitleChars(article.title)} chars {isTitleInRange(article.title) ? "✓" : ""}
                               </span>
-                              {article.sources && article.sources.length > 0 && (
-                                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md flex items-center gap-1">
-                                  <BookOpen className="w-3 h-3" strokeWidth={2} />
-                                  <span>{article.sources.length} Sources</span>
-                                </span>
-                              )}
                               {article.rigorScore && (
-                                <span className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/60 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium">
+                                <span className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/60 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
                                   <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" strokeWidth={2} />
-                                  <span>{article.rigorScore}% Rigor</span>
+                                  <span>{article.rigorScore}%</span>
                                 </span>
                               )}
                             </div>
-                            <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100 line-clamp-2 break-words hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
-                              {article.title}
-                            </h3>
+
+                            {/* Readable Headline */}
+                            <Link href={`/blog/${article.slug}`} className="block">
+                              <h3 className="font-semibold text-[15px] sm:text-sm text-slate-800 dark:text-slate-100 leading-snug line-clamp-2 break-words hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
+                                {article.title}
+                              </h3>
+                            </Link>
+
+                            {/* Quiet Single Meta Line */}
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                              <span>{article.date}</span>
+                              <span>•</span>
+                              <span>{article.readTime}</span>
+                              {article.sources && article.sources.length > 0 && (
+                                <>
+                                  <span>•</span>
+                                  <span className="inline-flex items-center gap-1">
+                                    <BookOpen className="w-3 h-3" strokeWidth={2} />
+                                    {article.sources.length} Sources
+                                  </span>
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-auto pt-2 lg:pt-0">
-                          {isDraft && (
+                        {/* Calm Single-Row Action Footer */}
+                        <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            {isDraft && (
+                              <button
+                                type="button"
+                                disabled={isPublishingDraftId === article.id}
+                                onClick={() => handlePublishDraft(article.id)}
+                                className="h-8 px-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal shadow-sm flex items-center gap-1.5 transition whitespace-nowrap shrink-0"
+                                title="Publish this draft live to reader feed"
+                              >
+                                {isPublishingDraftId === article.id ? (
+                                  <>
+                                    <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
+                                    <span className="hidden sm:inline">Publishing...</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Send className="w-3.5 h-3.5" strokeWidth={2} />
+                                    <span>Publish</span>
+                                  </>
+                                )}
+                              </button>
+                            )}
+
                             <button
                               type="button"
-                              disabled={isPublishingDraftId === article.id}
-                              onClick={() => handlePublishDraft(article.id)}
-                              className="px-4 py-2 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal shadow-sm flex items-center gap-1.5 transition"
-                              title="Publish this draft live to reader feed"
+                              onClick={() => setEditingArticle(article)}
+                              className="h-8 px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 text-xs font-medium flex items-center gap-1.5 transition shadow-sm whitespace-nowrap shrink-0"
+                              title="Edit post, change custom cover image, or format with AI"
                             >
-                              {isPublishingDraftId === article.id ? (
-                                <>
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
-                                  <span>Publishing...</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Send className="w-3.5 h-3.5" strokeWidth={2} />
-                                  <span>Publish Live</span>
-                                </>
-                              )}
+                              <SquarePen className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
+                              <span className="sm:hidden">Edit</span>
+                              <span className="hidden sm:inline">Edit / Cover</span>
                             </button>
-                          )}
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const text =
-                                article.socialSnippets?.linkedin ||
-                                `New Technical Deep Dive: ${article.title}\n\n${article.excerpt}\n\nRead complete breakdown:\nhttps://onneshax.vercel.app/blog/${article.slug}\n\n#SoftwareEngineering #TechBlog #Onnesha`;
-                              navigator.clipboard.writeText(text);
-                              showToast("১-ক্লিক লিঙ্কডইন পোস্ট টেক্সট কপি হয়েছে!");
-                            }}
-                            className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-300 dark:hover:bg-lime-400 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 text-xs font-medium flex items-center gap-1 transition shadow-sm"
-                            title="Copy 1-Click LinkedIn & X Social Post Package"
-                          >
-                            <Zap className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-                            <span className="text-[11px]">Social Post</span>
-                          </button>
+                            <Link
+                              href={`/blog/${article.slug}?edit=1`}
+                              className="h-8 px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-lime-400 hover:text-lime-300 dark:hover:text-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1 transition shadow-sm whitespace-nowrap shrink-0"
+                              title="Open ClickUp-style inline editor directly on post page"
+                            >
+                              <span>Inline</span>
+                              <ExternalLink className="w-3 h-3 shrink-0" strokeWidth={2} />
+                            </Link>
+                          </div>
 
-                          <button
-                            onClick={() => handleToggleFeatured(article.id)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 border transition ${
-                              article.featured
-                                ? "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700/60 font-medium"
-                                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-600"
-                            }`}
-                            title="Set as Hero featured article"
-                          >
-                            {article.featured ? <Star className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-500" strokeWidth={2} /> : <Star className="w-3.5 h-3.5" strokeWidth={1.8} />}
-                            <span className="text-[11px]">
-                              {article.featured ? "Featured" : "Set Hero"}
-                            </span>
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const text =
+                                  article.socialSnippets?.linkedin ||
+                                  `New Technical Deep Dive: ${article.title}\n\n${article.excerpt}\n\nRead complete breakdown:\nhttps://onneshax.vercel.app/blog/${article.slug}\n\n#SoftwareEngineering #TechBlog #Onnesha`;
+                                navigator.clipboard.writeText(text);
+                                showToast("১-ক্লিক লিঙ্কডইন পোস্ট টেক্সট কপি হয়েছে!");
+                              }}
+                              className="h-8 w-8 lg:w-auto lg:px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-300 dark:hover:bg-lime-400 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 text-xs font-medium flex items-center justify-center gap-1 transition shadow-sm whitespace-nowrap"
+                              title="Copy 1-Click LinkedIn & X Social Post Package"
+                              aria-label="Copy Social Post"
+                            >
+                              <Zap className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
+                              <span className="hidden lg:inline text-[11px]">Social Post</span>
+                            </button>
 
-                          <button
-                            type="button"
-                            onClick={() => setEditingArticle(article)}
-                            className="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
-                            title="Edit post, change custom cover image, or format with AI"
-                          >
-                            <SquarePen className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-                            <span>Edit / Cover</span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleFeatured(article.id)}
+                              className={`h-8 w-8 lg:w-auto lg:px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 border transition whitespace-nowrap ${
+                                article.featured
+                                  ? "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700/60"
+                                  : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-600"
+                              }`}
+                              title={article.featured ? "Remove from Hero featured" : "Set as Hero featured article"}
+                              aria-label={article.featured ? "Featured" : "Set Hero"}
+                            >
+                              {article.featured ? (
+                                <Star className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-500 shrink-0" strokeWidth={2} />
+                              ) : (
+                                <Star className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
+                              )}
+                              <span className="hidden lg:inline text-[11px]">
+                                {article.featured ? "Featured" : "Set Hero"}
+                              </span>
+                            </button>
 
-                          <Link
-                            href={`/blog/${article.slug}?edit=1`}
-                            className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-lime-400 hover:text-lime-300 dark:hover:text-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1 transition shadow-sm"
-                            title="Open ClickUp-style inline editor directly on post page"
-                          >
-                            <span className="text-[11px]">Edit Inline</span>
-                            <ExternalLink className="w-3 h-3" strokeWidth={2} />
-                          </Link>
+                            <Link
+                              href={`/blog/${article.slug}`}
+                              className="h-8 w-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50 dark:hover:bg-slate-700 flex items-center justify-center transition"
+                              title="Preview / View Article"
+                              aria-label="Preview Article"
+                            >
+                              <Eye className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                            </Link>
 
-                          <Link
-                            href={`/blog/${article.slug}`}
-                            className="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50 dark:hover:bg-slate-800 transition"
-                            title="Preview / View Article"
-                          >
-                            <Eye className="w-3.5 h-3.5" strokeWidth={2} />
-                          </Link>
-
-                          <button
-                            onClick={() => handleDeleteArticle(article.id)}
-                            className="p-2 rounded-full border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:border-rose-300 dark:hover:border-rose-700 transition"
-                            title="Delete Article"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteArticle(article.id)}
+                              className="h-8 w-8 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50/70 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/70 hover:border-rose-300 dark:hover:border-rose-700 flex items-center justify-center transition"
+                              title="Delete Article"
+                              aria-label="Delete Article"
+                            >
+                              <Trash2 className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     );
