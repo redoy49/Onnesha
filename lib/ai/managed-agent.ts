@@ -72,7 +72,7 @@ Return ONLY a strict JSON object (NO markdown fences, NO preamble) matching this
 {
   "title": "৫০ থেকে ৬০ অক্ষরের মধ্যে বাংলায় আকর্ষণীয় শিরোনাম",
   "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "Coding & Tech",
+  "category": "AI & Tech",
   "readTime": "৮ মিনিট পড়ার সময়",
   "excerpt": "বাংলায় সংক্ষেপিত কার্ড বিবরণ (150-160 characters)",
   "metaDescription": "এসইও মেটা ডেসক্রিপশন বাংলায় (140-155 characters)",
@@ -95,7 +95,7 @@ Return ONLY a strict JSON object matching this schema:
 {
   "title": "Compelling Technical Headline",
   "latinSlug": "clean-latin-slug-for-seo-url",
-  "category": "Coding & Tech",
+  "category": "AI & Tech",
   "readTime": "8 MIN READ",
   "excerpt": "Card teaser under 160 characters",
   "metaDescription": "SEO meta description under 155 characters",
@@ -201,7 +201,7 @@ Return ONLY a strict JSON object matching this schema:
     latinSlug: parsed.latinSlug ? slugify(parsed.latinSlug) : slugify(topic),
     excerpt: parsed.excerpt || parsed.summary?.slice(0, 160) || "Comprehensive technical analysis and benchmarks.",
     metaDescription: parsed.metaDescription || parsed.excerpt?.slice(0, 155) || "In-depth technical guide.",
-    category: parsed.category || "Coding & Tech",
+    category: parsed.category || "AI & Tech",
     readTime: parsed.readTime || calculateReadingTime(body),
     body,
     tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : ["Coding AI", "2026", "Tech"],

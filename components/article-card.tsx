@@ -27,7 +27,7 @@ export function ArticleCard({
         <div className="space-y-4">
           <Link
             href={`/blog/${article.slug}`}
-            className="aspect-[16/9] rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
+            className="aspect-video rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
           >
             <Image
               src={article.coverImage}
@@ -101,12 +101,12 @@ export function ArticleCard({
     <div className="card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col sm:flex-row items-center gap-6 group text-left">
       <Link
         href={`/blog/${article.slug}`}
-        className="w-full sm:w-48 h-36 shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
+        className="w-full sm:w-56 aspect-video shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-slate-100 dark:bg-slate-800 block"
       >
         <Image
           src={article.coverImage}
           fill
-          sizes="(max-width: 640px) 100vw, 192px"
+          sizes="(max-width: 640px) 100vw, 224px"
           unoptimized={article.coverImage?.startsWith("data:")}
           className="object-cover group-hover:scale-105 transition-transform duration-500"
           alt={article.title}

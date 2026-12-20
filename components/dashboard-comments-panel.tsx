@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, MessageSquare, RefreshCw, Trash2 } from "lucide-react";
+import { ExternalLink, RefreshCw, Trash2 } from "lucide-react";
+import { Comment03Icon } from "./icons/comment-icon";
 import { useToast } from "./toast";
 
 interface AdminCommentItem {
@@ -69,7 +70,7 @@ export function DashboardCommentsPanel() {
     <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-5 mt-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div className="flex items-center gap-2.5">
-          <MessageSquare className="w-5 h-5 text-lime-700 dark:text-lime-400" strokeWidth={1.8} />
+          <Comment03Icon size={20} className="text-lime-700 dark:text-lime-400 shrink-0" />
           <h2 className="font-semibold text-lg text-slate-800 dark:text-slate-100 tracking-tight">
             Reader Comments ({comments.length})
           </h2>

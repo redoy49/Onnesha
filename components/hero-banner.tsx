@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Article } from "@/types/article";
 
 interface HeroBannerProps {
@@ -38,7 +38,7 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
             alt={featuredArticle.author}
           />
           <div className="text-xs space-y-0.5">
-            <p className="text-slate-500 dark:text-slate-400 font-mono">Editorial Dispatch</p>
+            <p className="text-slate-500 dark:text-slate-400 font-mono">Editorial Dispatch • {featuredArticle.readTime}</p>
             <p className="font-medium text-slate-800 dark:text-slate-200">
               By {featuredArticle.author} • {featuredArticle.date}
             </p>
@@ -53,45 +53,38 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
       </div>
 
       {/* Wide Curved Hero Visual Banner */}
-      <Link
-        href={`/blog/${featuredArticle.slug}`}
-        className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 dark:border-slate-800/80 shadow-md block"
-      >
-        <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
-          <Image
-            src={featuredArticle.coverImage}
-            alt={featuredArticle.title || "Hero Architecture Visual"}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
-            unoptimized={featuredArticle.coverImage?.startsWith("data:")}
-            className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-          />
-          {/* Subtle Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
-
-          {/* Floating Glass Overlay Bar on Image */}
-          <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-800 text-xs font-medium uppercase tracking-wider shadow-sm">
-                {featuredArticle.category}
-              </span>
-              {featuredArticle.tags.slice(0, 2).map((tag, i) => (
-                <span
-                  key={i}
-                  className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium border border-white/30"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
-              <Clock className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} /> {featuredArticle.readTime}
-            </div>
+      <div className="space-y-4">
+        <Link
+          href={`/blog/${featuredArticle.slug}`}
+          className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 dark:border-slate-800/80 shadow-md block"
+        >
+          <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
+            <Image
+              src={featuredArticle.coverImage}
+              alt={featuredArticle.title || "Hero Architecture Visual"}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
+              unoptimized={featuredArticle.coverImage?.startsWith("data:")}
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
           </div>
-        </div>
-      </Link>
+        </Link>
+
+        {/* Single-line Tags Below Cover Image */}
+        {featuredArticle.tags?.length > 0 && (
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {featuredArticle.tags.slice(0, 3).map((tag, i) => (
+              <span
+                key={i}
+                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-normal font-mono whitespace-nowrap shrink-0"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -124,8 +124,8 @@ export async function getAllArticles(): Promise<Article[]> {
         title: r.title,
         category: r.category,
         readTime: r.read_time || "6 MIN READ",
-        author: r.author || "Elena Rostova",
-        authorAvatar: r.author_avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
+        author: r.author || "Sumaiya Farin",
+        authorAvatar: r.author_avatar || "/authors/sumaiya-farin.jpg",
         date: r.date,
         coverImage: r.cover_image,
         excerpt: r.excerpt,
@@ -198,10 +198,10 @@ export async function getArticleSummaries(): Promise<Article[]> {
         title: r.title,
         category: r.category,
         readTime: r.read_time || "6 MIN READ",
-        author: r.author || "Elena Rostova",
+        author: r.author || "Sumaiya Farin",
         authorAvatar:
           r.author_avatar ||
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
+          "/authors/sumaiya-farin.jpg",
         date: r.date,
         coverImage: r.cover_image,
         excerpt: r.excerpt,

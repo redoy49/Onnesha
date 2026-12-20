@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { MessageSquare, Send, User } from "lucide-react";
+import { Send, User } from "lucide-react";
+import { Comment03Icon } from "./icons/comment-icon";
 import { useToast } from "./toast";
 
 interface CommentItem {
@@ -71,7 +72,7 @@ export function ArticleComments({ slug }: { slug: string }) {
     <section className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <MessageSquare className="w-5 h-5 text-lime-700 dark:text-lime-400" strokeWidth={1.8} />
+          <Comment03Icon size={20} className="text-lime-700 dark:text-lime-400 shrink-0" />
           <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
             পাঠকের মতামত ও আলোচনা ({comments.length})
           </h3>

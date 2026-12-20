@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { DashboardHorizontalLineIcon } from "./icons/dashboard-icon";
 import { SearchIcon } from "./icons/search-icon";
 import { SunIcon } from "./icons/sun-icon";
 import { MoonIcon } from "./icons/moon-icon";
@@ -49,7 +50,7 @@ export function Header({
       suppressHydrationWarning
       className={`${
         stickyMobile ? "sticky" : "static sm:sticky"
-      } top-3 sm:top-4 z-40 max-w-7xl mx-auto px-3 sm:px-4 w-full pointer-events-none`}
+      } top-3 sm:top-4 z-40 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-none`}
     >
       {/* Main Pill Navbar */}
       <header className="glass-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-sm border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl pointer-events-auto transition-all">
@@ -158,7 +159,7 @@ export function Header({
                 className="px-4 py-2 rounded-full lime-cta-btn text-xs font-normal shadow-sm items-center gap-1.5"
                 title="Admin Dashboard"
               >
-                <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
+                <DashboardHorizontalLineIcon size={14} className="shrink-0" />
                 <span>Dashboard</span>
               </Link>
             </div>
@@ -266,7 +267,7 @@ export function Header({
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 rounded-full lime-cta-btn text-xs font-normal text-center flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
+                  <DashboardHorizontalLineIcon size={14} className="shrink-0" />
                   <span>Open Admin Dashboard</span>
                 </Link>
               </div>

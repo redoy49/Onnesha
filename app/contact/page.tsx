@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { ArrowLeft, Check, Mail, MapPin, Megaphone } from "lucide-react";
+import { ContactInquiryForm } from "@/components/contact-inquiry-form";
 
 export const metadata: Metadata = {
   title: "Contact & Sponsorship",
@@ -24,7 +25,7 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col bg-surface-canvas dark:bg-slate-950 text-slate-800 dark:text-slate-100">
       <Header />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16 w-full space-y-8 text-left">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-8 text-left">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition"
@@ -101,6 +102,8 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+
+        <ContactInquiryForm />
       </main>
     </div>
   );

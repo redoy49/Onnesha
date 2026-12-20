@@ -31,7 +31,7 @@ export function clampTitleSafely(
   min: number = TITLE_MIN_CHARS,
   max: number = TITLE_MAX_CHARS
 ): string {
-  let clean = rawTitle.trim().replace(/\s+/g, " ").replace(/^["'“”]+|["'“”]+$/g, "");
+  const clean = rawTitle.trim().replace(/\s+/g, " ").replace(/^["'“”]+|["'“”]+$/g, "");
   if (clean.length <= max && clean.length >= min) {
     return clean;
   }

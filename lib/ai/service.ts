@@ -41,7 +41,7 @@ export async function processAiRequest(req: AiRequest): Promise<AiResponse> {
   const { provider, model } = resolved;
   const isExternal = Boolean(provider);
 
-  const { action, topic, title, category = "Coding & Tech", draft, instruction, tone = "technical" } = req;
+  const { action, topic, title, category = "AI & Tech", draft, instruction, tone = "technical" } = req;
   const subject = (topic || title || "Next-Generation Web Systems & AI Architecture").trim();
 
   // Inline ClickUp-style block AI operations & 50-60 char title fitting

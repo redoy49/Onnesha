@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback } from "react";
-import { FaCircleCheck } from "react-icons/fa6";
+import { CheckCircle2 } from "lucide-react";
 
 interface ToastContextType {
   showToast: (message: string) => void;
@@ -33,7 +33,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
         }`}
       >
-        <FaCircleCheck className="text-sm shrink-0" />
+        <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={2} />
         <span>{toastMessage}</span>
       </div>
     </ToastContext.Provider>

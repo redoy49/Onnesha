@@ -12,7 +12,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Clock,
   Heart,
   Image as ImageIcon,
   ListOrdered,
@@ -657,7 +656,7 @@ export function ArticleReader({
       {/* Wide Curved Hero Visual Banner (Exact Match to Home Page HeroBanner) */}
       <div className="space-y-4">
         <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 dark:border-slate-800 shadow-md block">
-          <div className="aspect-[21/9] min-h-[280px] sm:min-h-[380px] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
+          <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
             <Image
               src={isEditingInline ? editCoverImage : liveArticle.coverImage}
               alt={isEditingInline ? editTitle : liveArticle.title}
@@ -667,9 +666,6 @@ export function ArticleReader({
               unoptimized={(isEditingInline ? editCoverImage : liveArticle.coverImage)?.startsWith("data:")}
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
-            {/* Subtle Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
-
             {/* Admin Inline Cover Change Trigger */}
             {isAdmin && !isModal && (
               <button
@@ -688,29 +684,22 @@ export function ArticleReader({
                 </span>
               </button>
             )}
-
-            {/* Floating Glass Overlay Bar on Image */}
-            <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-4 py-1.5 rounded-full bg-lime-400 text-slate-800 text-xs font-medium uppercase tracking-wider shadow-sm">
-                  {isEditingInline ? editCategory : liveArticle.category}
-                </span>
-                {liveArticle.tags.slice(0, 3).map((tag, i) => (
-                  <span
-                    key={i}
-                    className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium border border-white/30"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
-                <Clock className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} /> {liveArticle.readTime}
-              </div>
-            </div>
           </div>
         </div>
+
+        {/* Single-line Tags Below Cover Image */}
+        {liveArticle.tags?.length > 0 && (
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {liveArticle.tags.slice(0, 3).map((tag, i) => (
+              <span
+                key={i}
+                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-normal font-mono whitespace-nowrap shrink-0"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Inline Cover Image Upload / URL Picker Drawer */}
         {isAdmin && showInlineCoverPicker && (

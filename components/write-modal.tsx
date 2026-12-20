@@ -51,9 +51,8 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
       title: title.trim(),
       category: category as any,
       readTime: readTime.trim() || calculateReadingTime(body),
-      author: "Onnesha Editorial",
-      authorAvatar:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
+      author: "Sumaiya Farin",
+      authorAvatar: "/authors/sumaiya-farin.jpg",
       date: getFormattedToday(),
       coverImage: finalImage,
       excerpt: excerpt.trim(),

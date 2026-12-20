@@ -11,7 +11,7 @@ import { ArticleCard } from "@/components/article-card";
 import { WriteModal } from "@/components/write-modal";
 import { useToast } from "@/components/toast";
 import { useAuth } from "@/components/auth-context";
-import { FaFolderOpen, FaArrowDown } from "react-icons/fa6";
+import { ArrowDown, FolderOpen } from "lucide-react";
 
 interface HomeFeedClientProps {
   initialArticles: Article[];
@@ -243,7 +243,7 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
             {filteredArticles.length === 0 ? (
               <div className="py-16 text-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-lime-100 dark:bg-lime-500/15 text-lime-800 dark:text-lime-400 border border-lime-300 dark:border-lime-500/40 flex items-center justify-center mx-auto text-2xl shadow-sm">
-                  <FaFolderOpen />
+                  <FolderOpen className="w-7 h-7" strokeWidth={1.8} />
                 </div>
                 <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100">
                   No matching articles found
@@ -286,7 +286,7 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
                 type="button"
               >
                 <span>See more articles</span>
-                <FaArrowDown className="text-xs" />
+                <ArrowDown className="w-3.5 h-3.5" strokeWidth={2} />
               </button>
             </div>
           </div>

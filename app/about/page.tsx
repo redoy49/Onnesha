@@ -32,7 +32,7 @@ export default function AboutPage() {
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
       <Header />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16 w-full space-y-10 text-left">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-10 text-left">
         {/* Author Bio Header Card */}
         <div className="card-pastel-primary rounded-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center gap-6">

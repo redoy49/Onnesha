@@ -4,36 +4,27 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
 import {
-  FaBolt,
-  FaArrowLeft,
-  FaPaperPlane,
-  FaLock,
-  FaSpinner,
-  FaStar,
-  FaRegStar,
-  FaEye,
-  FaArrowRotateRight,
-  FaListCheck,
-  FaAlignLeft,
-  FaKey,
-  FaCheck,
-  FaShieldHalved,
-  FaRightFromBracket,
-  FaClock,
-  FaGlobe,
-  FaGear,
-  FaPlay,
-  FaPause,
-  FaCircleCheck,
-  FaCircleExclamation,
-  FaArrowUpRightFromSquare,
-  FaWandMagicSparkles,
-  FaFilePen,
-  FaBookOpen,
-  FaPenToSquare,
-} from "react-icons/fa6";
+  ArrowLeft,
+  BookOpen,
+  Check,
+  ExternalLink,
+  Eye,
+  FilePenLine,
+  Globe,
+  ListChecks,
+  Loader2,
+  LogOut,
+  RefreshCw,
+  Send,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  SquarePen,
+  Star,
+  Trash2,
+  Zap,
+} from "lucide-react";
 import { useAuth } from "@/components/auth-context";
 import { useToast } from "@/components/toast";
 import { Header } from "@/components/header";
@@ -45,6 +36,7 @@ import { initialArticles } from "@/lib/data/articles";
 import { NextPostCountdown } from "@/components/next-post-countdown";
 import { ArticleEditorModal } from "@/components/article-editor-modal";
 import { DashboardCommentsPanel } from "@/components/dashboard-comments-panel";
+import { DashboardInquiriesPanel } from "@/components/dashboard-inquiries-panel";
 
 type ActiveTab = "articles" | "automation";
 
@@ -532,7 +524,7 @@ export default function AdminDashboardPage() {
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center items-center px-4">
         <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-xl text-center">
           <div className="w-14 h-14 rounded-2xl bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 flex items-center justify-center mx-auto text-lime-900 dark:text-lime-300 text-2xl shadow-sm">
-            <FaShieldHalved />
+            <ShieldCheck className="w-7 h-7" strokeWidth={1.8} />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Admin Authentication Required</h1>
@@ -567,7 +559,7 @@ export default function AdminDashboardPage() {
               href="/"
               className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium"
             >
-              <FaArrowLeft className="text-[10px]" /> Return to Public Feed
+              <ArrowLeft className="w-3 h-3" strokeWidth={2} /> Return to Public Feed
             </Link>
           </form>
         </div>
@@ -606,7 +598,7 @@ export default function AdminDashboardPage() {
               className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
               type="button"
             >
-              <FaRightFromBracket className="text-xs" />
+              <LogOut className="w-3.5 h-3.5" strokeWidth={2} />
               <span>Logout</span>
             </button>
           </div>
@@ -622,7 +614,7 @@ export default function AdminDashboardPage() {
                 : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-normal shadow-sm"
             }`}
           >
-            <FaListCheck className="text-xs shrink-0" />
+            <ListChecks className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
             <span className="sm:hidden">Posts ({articles.length})</span>
             <span className="hidden sm:inline">Manage Posts &amp; Drafts ({articles.length})</span>
           </button>
@@ -635,7 +627,7 @@ export default function AdminDashboardPage() {
                 : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-normal shadow-sm"
             }`}
           >
-            <FaBolt className="text-xs shrink-0" />
+            <Zap className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
             <span className="sm:hidden">AI Publisher</span>
             <span className="hidden sm:inline">AI Publisher &amp; Automation</span>
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
@@ -697,7 +689,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setActiveTab("automation")}
                   className="px-5 py-2 rounded-full lime-cta-btn text-xs font-normal shadow-sm flex items-center gap-2 transition ml-auto"
                 >
-                  <FaWandMagicSparkles className="text-xs" />
+                  <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Generate Bangla Post</span>
                 </button>
 
@@ -731,7 +723,7 @@ export default function AdminDashboardPage() {
               return true;
             }).length === 0 ? (
               <div className="p-12 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-2xl space-y-3">
-                <FaListCheck className="text-3xl text-slate-300 dark:text-slate-600 mx-auto" />
+                <ListChecks className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" strokeWidth={1.5} />
                 <div className="font-medium text-sm text-slate-700 dark:text-slate-200">
                   No {articleFilter === "draft" ? "drafts" : "articles"} found
                 </div>
@@ -762,16 +754,16 @@ export default function AdminDashboardPage() {
                           <Image
                             src={article.coverImage}
                             alt={article.title}
-                            width={64}
-                            height={48}
+                            width={320}
+                            height={180}
                             unoptimized={article.coverImage?.startsWith("data:")}
-                            className="w-16 h-12 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
+                            className="w-28 sm:w-36 aspect-video object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
                           />
                           <div className="space-y-1.5 min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               {isDraft ? (
                                 <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-medium uppercase tracking-wider flex items-center gap-1.5">
-                                  <FaFilePen className="text-[10px]" />
+                                  <FilePenLine className="w-3 h-3" strokeWidth={2} />
                                   <span>DRAFT • HUMANIZED</span>
                                 </span>
                               ) : (
@@ -784,7 +776,7 @@ export default function AdminDashboardPage() {
                               </span>
                               {article.featured && (
                                 <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-medium flex items-center gap-1">
-                                  <FaStar className="text-[9px]" /> HERO PINNED
+                                  <Star className="w-3 h-3 fill-amber-500 text-amber-500" strokeWidth={2} /> HERO PINNED
                                 </span>
                               )}
                               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
@@ -801,13 +793,13 @@ export default function AdminDashboardPage() {
                               </span>
                               {article.sources && article.sources.length > 0 && (
                                 <span className="text-[10px] font-mono text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md flex items-center gap-1">
-                                  <FaBookOpen className="text-[9px]" />
+                                  <BookOpen className="w-3 h-3" strokeWidth={2} />
                                   <span>{article.sources.length} Sources</span>
                                 </span>
                               )}
                               {article.rigorScore && (
                                 <span className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/60 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium">
-                                  <FaShieldHalved className="text-[9px] text-emerald-600 dark:text-emerald-400" />
+                                  <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" strokeWidth={2} />
                                   <span>{article.rigorScore}% Rigor</span>
                                 </span>
                               )}
@@ -829,12 +821,12 @@ export default function AdminDashboardPage() {
                             >
                               {isPublishingDraftId === article.id ? (
                                 <>
-                                  <FaSpinner className="animate-spin text-xs" />
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
                                   <span>Publishing...</span>
                                 </>
                               ) : (
                                 <>
-                                  <FaPaperPlane className="text-xs" />
+                                  <Send className="w-3.5 h-3.5" strokeWidth={2} />
                                   <span>Publish Live</span>
                                 </>
                               )}
@@ -853,7 +845,7 @@ export default function AdminDashboardPage() {
                             className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-300 dark:hover:bg-lime-400 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-900 text-xs font-medium flex items-center gap-1 transition shadow-sm"
                             title="Copy 1-Click LinkedIn & X Social Post Package"
                           >
-                            <FaBolt className="text-[10px] text-lime-700 dark:text-lime-400" />
+                            <Zap className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                             <span className="text-[11px]">Social Post</span>
                           </button>
 
@@ -866,7 +858,7 @@ export default function AdminDashboardPage() {
                             }`}
                             title="Set as Hero featured article"
                           >
-                            {article.featured ? <FaStar className="text-amber-600 dark:text-amber-400" /> : <FaRegStar />}
+                            {article.featured ? <Star className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-500" strokeWidth={2} /> : <Star className="w-3.5 h-3.5" strokeWidth={1.8} />}
                             <span className="text-[11px]">
                               {article.featured ? "Featured" : "Set Hero"}
                             </span>
@@ -878,7 +870,7 @@ export default function AdminDashboardPage() {
                             className="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
                             title="Edit post, change custom cover image, or format with AI"
                           >
-                            <FaPenToSquare className="text-[11px] text-lime-700 dark:text-lime-400" />
+                            <SquarePen className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                             <span>Edit / Cover</span>
                           </button>
 
@@ -888,7 +880,7 @@ export default function AdminDashboardPage() {
                             title="Open ClickUp-style inline editor directly on post page"
                           >
                             <span className="text-[11px]">Edit Inline</span>
-                            <FaArrowUpRightFromSquare className="text-[9px]" />
+                            <ExternalLink className="w-3 h-3" strokeWidth={2} />
                           </Link>
 
                           <Link
@@ -896,7 +888,7 @@ export default function AdminDashboardPage() {
                             className="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50 dark:hover:bg-slate-800 transition"
                             title="Preview / View Article"
                           >
-                            <FaEye className="text-xs" />
+                            <Eye className="w-3.5 h-3.5" strokeWidth={2} />
                           </Link>
 
                           <button
@@ -914,6 +906,7 @@ export default function AdminDashboardPage() {
             )}
           </div>
           <DashboardCommentsPanel />
+          <DashboardInquiriesPanel />
           </>
         )}
 
@@ -938,7 +931,7 @@ export default function AdminDashboardPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h2 className="font-semibold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-2">
-                    <FaBolt className="text-lime-600 dark:text-lime-400 text-lg" />
+                    <Zap className="w-5 h-5 text-lime-600 dark:text-lime-400" strokeWidth={2} />
                     <span>AI Blog Writer &amp; Custom Formatter</span>
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -1004,12 +997,12 @@ export default function AdminDashboardPage() {
                 >
                   {isRunningAutomation ? (
                     <>
-                      <FaSpinner className="animate-spin text-sm" />
+                      <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
                       <span>রিসার্চ ও লেখা চলছে ({automationElapsedSec}s)...</span>
                     </>
                   ) : (
                     <>
-                      <FaBolt className="text-sm" />
+                      <Zap className="w-4 h-4" strokeWidth={2} />
                       <span>রিসার্চ ও বাংলা ড্রাফট তৈরি করুন</span>
                     </>
                   )}
@@ -1021,7 +1014,7 @@ export default function AdminDashboardPage() {
                 <div className="p-6 rounded-2xl card-pastel-primary text-slate-800 dark:text-slate-100 space-y-4">
                   <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
                     <span className="flex items-center gap-2 font-medium text-lime-800 dark:text-lime-400">
-                      <FaSpinner className="animate-spin text-lime-600 dark:text-lime-400" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-lime-600 dark:text-lime-400" strokeWidth={2} />
                       <span>লাইভ পাইপলাইন চলছে</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 font-medium">{automationElapsedSec}s</span>
@@ -1050,7 +1043,7 @@ export default function AdminDashboardPage() {
               {lastBrainDecision && (
                 <div className="p-4 sm:p-5 rounded-2xl card-pastel-primary space-y-1.5 text-left">
                   <div className="text-xs font-medium text-lime-950 dark:text-lime-300 flex items-center gap-2">
-                    <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400" />
+                    <Sparkles className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                     <span>AI Editorial Brain Decision</span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-mono text-[10px]">
                       {countTitleChars(lastBrainDecision.title)} chars
@@ -1072,7 +1065,7 @@ export default function AdminDashboardPage() {
               <div className="lg:col-span-5 card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                   <h3 className="font-semibold text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                    <FaGear className="text-lime-700 dark:text-lime-400" />
+                    <Settings className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                     <span>শিডিউল ও ক্রন কনফিগারেশন</span>
                   </h3>
                   <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
@@ -1183,12 +1176,12 @@ export default function AdminDashboardPage() {
                     >
                       {isSavingConfig ? (
                         <>
-                          <FaSpinner className="animate-spin text-xs" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
                           <span>সংরক্ষণ হচ্ছে...</span>
                         </>
                       ) : (
                         <>
-                          <FaCheck className="text-xs" />
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                           <span>Save Settings</span>
                         </>
                       )}
@@ -1202,7 +1195,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div>
                     <h3 className="font-semibold text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                      <FaListCheck className="text-lime-700 dark:text-lime-400" />
+                      <ListChecks className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                       <span>Automation Activity & Research Citations</span>
                     </h3>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1231,7 +1224,7 @@ export default function AdminDashboardPage() {
                       className="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 transition"
                       title="Refresh logs"
                     >
-                      <FaArrowRotateRight className="text-xs" />
+                      <RefreshCw className="w-3.5 h-3.5" strokeWidth={2} />
                     </button>
                   </div>
                 </div>
@@ -1279,7 +1272,7 @@ export default function AdminDashboardPage() {
                         {log.sources && log.sources.length > 0 && (
                           <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
                             <div className="text-[10px] font-mono font-medium text-slate-600 dark:text-slate-300 uppercase flex items-center gap-1.5">
-                              <FaGlobe className="text-[9px] text-lime-700 dark:text-lime-400" />
+                              <Globe className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                               <span>TinyFish Verified Web Sources ({log.sources.length}):</span>
                             </div>
                             <div className="flex flex-wrap gap-1.5">
@@ -1292,7 +1285,7 @@ export default function AdminDashboardPage() {
                                   className="text-[11px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-lime-800 dark:hover:text-lime-400 hover:border-lime-400 px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
                                 >
                                   <span className="truncate max-w-[180px]">{source.title}</span>
-                                  <FaArrowUpRightFromSquare className="text-[9px] text-slate-400 shrink-0" />
+                                  <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" strokeWidth={2} />
                                 </a>
                               ))}
                             </div>
@@ -1307,7 +1300,7 @@ export default function AdminDashboardPage() {
                               className="text-xs font-medium text-lime-800 dark:text-lime-400 hover:text-lime-950 dark:hover:text-lime-300 flex items-center gap-1.5 transition"
                             >
                               <span>View Post</span>
-                              <FaArrowUpRightFromSquare className="text-[10px]" />
+                              <ExternalLink className="w-3 h-3" strokeWidth={2} />
                             </Link>
                           ) : (
                             <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">No article URL</span>
@@ -1315,7 +1308,7 @@ export default function AdminDashboardPage() {
 
                           {log.status === "draft" && (
                             <span className="text-[11px] font-mono text-amber-700 dark:text-amber-400 flex items-center gap-1 font-medium">
-                              <FaCheck className="text-[10px]" /> Staged as Reviewable Draft
+                              <Check className="w-3 h-3" strokeWidth={2.2} /> Staged as Reviewable Draft
                             </span>
                           )}
                         </div>

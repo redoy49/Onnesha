@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaWandMagicSparkles, FaSpinner, FaCheck } from "react-icons/fa6";
+import { Check, Loader2, Sparkles } from "lucide-react";
 import { countTitleChars, isTitleInRange, TITLE_MAX_CHARS, TITLE_MIN_CHARS } from "@/lib/ai/title-utils";
 import { AiResponse } from "@/lib/ai/types";
 
@@ -60,7 +60,7 @@ export function TitleLengthBadge({
             : "bg-amber-50 text-amber-800 border-amber-300"
         }`}
       >
-        {inRange && <FaCheck className="text-[9px]" />}
+        {inRange && <Check className="w-3 h-3" strokeWidth={2.2} />}
         <span>
           {len} / {TITLE_MIN_CHARS}–{TITLE_MAX_CHARS} chars
         </span>
@@ -73,9 +73,9 @@ export function TitleLengthBadge({
         className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-50 hover:bg-lime-100 border border-slate-200 hover:border-lime-400 text-slate-700 text-[11px] font-medium transition disabled:opacity-50"
       >
         {isFitting ? (
-          <FaSpinner className="animate-spin text-[10px]" />
+          <Loader2 className="w-3 h-3 animate-spin" strokeWidth={2} />
         ) : (
-          <FaWandMagicSparkles className="text-[10px] text-lime-700" />
+          <Sparkles className="w-3 h-3 text-lime-700" strokeWidth={2} />
         )}
         <span>1-Click AI Fit (50–60)</span>
       </button>

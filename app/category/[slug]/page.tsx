@@ -81,7 +81,7 @@ export default async function CategoryPage({ params }: Props) {
       />
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 w-full space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-8">
         <div className="flex items-center justify-between">
           <Link
             href="/"
