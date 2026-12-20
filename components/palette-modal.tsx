@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { FaXmark, FaCheck, FaLightbulb } from "react-icons/fa6";
+import { Check, Lightbulb, X } from "lucide-react";
 import { useTheme } from "./theme-context";
 import { themePresets } from "@/lib/theme/config";
 
@@ -33,7 +33,7 @@ export function PaletteModal() {
             className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 flex items-center justify-center transition"
             type="button"
           >
-            <FaXmark className="text-sm" />
+            <X className="w-4 h-4" strokeWidth={2} />
           </button>
         </div>
 
@@ -104,13 +104,13 @@ export function PaletteModal() {
                     style={{ backgroundColor: preset.primary.DEFAULT }}
                   />
                   <span>{preset.name}</span>
-                  {isSelected && <FaCheck className="text-[10px]" />}
+                  {isSelected && <Check className="w-3 h-3" strokeWidth={2.2} />}
                 </button>
               );
             })}
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1 flex items-center gap-1.5">
-            <FaLightbulb className="text-amber-500 text-xs shrink-0" />
+            <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" strokeWidth={2} />
             <span>
               <strong>Developer Note:</strong> Shared tokens are centralized in{" "}
               <code className="text-lime-800 dark:text-lime-400 font-mono font-bold">lib/theme/config.ts</code> and{" "}

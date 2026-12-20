@@ -579,8 +579,11 @@ export function ArticleReader({
       {/* Author Info Row & Share Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <img
+          <Image
             src={article.authorAvatar}
+            width={48}
+            height={48}
+            unoptimized={article.authorAvatar?.startsWith("data:")}
             className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-lime-400 shrink-0"
             alt={article.author}
           />

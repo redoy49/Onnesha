@@ -66,7 +66,12 @@ async function researchWithTinyFish(
     const activeSessionId: string = sessionId;
 
     // Helper to query an individual page
-    async function searchPage(pageIndex: number): Promise<any[]> {
+    interface TinyFishSearchItem {
+      url?: string;
+      title?: string;
+      snippet?: string;
+    }
+    async function searchPage(pageIndex: number): Promise<TinyFishSearchItem[]> {
       try {
         const res = await fetch("https://agent.tinyfish.ai/mcp", {
           method: "POST",

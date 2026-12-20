@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useAuth } from "./auth-context";
 import { useToast } from "./toast";
 import { useRouter } from "next/navigation";
@@ -72,10 +73,12 @@ export function MembershipTiers() {
             Explore as Reader
           </button>
 
-          <div className="pt-4 aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <img
+          <div className="relative mt-4 aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <Image
               src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800"
-              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 560px"
+              className="object-cover"
               alt="Reader preview"
             />
           </div>
@@ -116,10 +119,12 @@ export function MembershipTiers() {
             {isAdmin ? "Open AI Studio Dashboard" : "Admin Portal Sign In"}
           </button>
 
-          <div className="pt-4 aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <img
+          <div className="relative mt-4 aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <Image
               src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800"
-              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 560px"
+              className="object-cover"
               alt="Creator preview"
             />
           </div>

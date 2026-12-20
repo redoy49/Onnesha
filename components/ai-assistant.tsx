@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaWandMagicSparkles, FaSpinner, FaLightbulb, FaAlignLeft, FaListCheck, FaTags, FaArrowRight, FaCircleInfo } from "react-icons/fa6";
+import { AlignLeft, ArrowRight, Info, Lightbulb, ListChecks, Loader2, Sparkles, Tags } from "lucide-react";
 import { AiAction, AiResponse } from "@/lib/ai/types";
 import { useToast } from "./toast";
 
@@ -90,14 +90,14 @@ export function AiAssistant({
     <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400 text-xs" />
+          <Sparkles className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span className="text-xs font-mono font-bold text-lime-900 dark:text-lime-300 uppercase tracking-wider">
             AI Quick Assist
           </span>
         </div>
         {isLoading && (
           <span className="flex items-center gap-1.5 text-[10px] font-mono text-lime-700 dark:text-lime-400 animate-pulse">
-            <FaSpinner className="animate-spin text-xs" /> Generating...
+            <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} /> Generating...
           </span>
         )}
       </div>
@@ -110,7 +110,7 @@ export function AiAssistant({
           onClick={() => runAiAction("suggest-titles")}
           className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-lime-50/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
-          <FaLightbulb className="text-lime-700 dark:text-lime-400 text-[10px]" />
+          <Lightbulb className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span>Suggest Titles</span>
         </button>
 
@@ -120,7 +120,7 @@ export function AiAssistant({
           onClick={() => runAiAction("generate-summary")}
           className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-lime-50/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
-          <FaAlignLeft className="text-lime-700 dark:text-lime-400 text-[10px]" />
+          <AlignLeft className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span>Auto Summary</span>
         </button>
 
@@ -130,7 +130,7 @@ export function AiAssistant({
           onClick={() => runAiAction("generate-outline")}
           className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-lime-50/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
-          <FaListCheck className="text-lime-700 dark:text-lime-400 text-[10px]" />
+          <ListChecks className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span>Draft Outline</span>
         </button>
 
@@ -140,7 +140,7 @@ export function AiAssistant({
           onClick={() => runAiAction("improve-writing")}
           className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-lime-50/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
-          <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400 text-[10px]" />
+          <Sparkles className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span>Polish Draft</span>
         </button>
 
@@ -150,7 +150,7 @@ export function AiAssistant({
           onClick={() => runAiAction("generate-seo")}
           className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-lime-50/60 dark:hover:bg-slate-800 transition flex items-center gap-1.5 disabled:opacity-50 text-[11px] shadow-sm"
         >
-          <FaTags className="text-lime-700 dark:text-lime-400 text-[10px]" />
+          <Tags className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
           <span>SEO & Tags</span>
         </button>
       </div>
@@ -171,7 +171,7 @@ export function AiAssistant({
                 }}
                 className="w-full text-left text-xs p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-lime-50/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 hover:text-slate-800 dark:hover:text-slate-100 transition shadow-sm flex items-center gap-2"
               >
-                <FaArrowRight className="text-lime-700 dark:text-lime-400 text-[10px] shrink-0" />
+                <ArrowRight className="w-3 h-3 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
                 <span>{t}</span>
               </button>
             ))}
@@ -181,7 +181,7 @@ export function AiAssistant({
 
       {aiMessage && (
         <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-1 text-left flex items-center gap-1.5">
-          <FaCircleInfo className="text-lime-700 dark:text-lime-400 text-xs shrink-0" />
+          <Info className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
           <span>{aiMessage}</span>
         </p>
       )}

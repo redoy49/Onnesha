@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { FaXmark, FaCheck, FaSpinner, FaImage, FaPenToSquare } from "react-icons/fa6";
+import Image from "next/image";
+import { Check, Image as ImageIcon, Loader2, SquarePen, X } from "lucide-react";
 import { Article } from "@/types/article";
 import { CoverImagePicker } from "./cover-image-picker";
 import { ClickUpBlockEditor } from "./clickup-block-editor";
@@ -27,7 +28,7 @@ export function ArticleEditorModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Coding & Tech");
+  const [category, setCategory] = useState("AI & Tech");
   const [status, setStatus] = useState<"published" | "draft">("draft");
   const [coverImage, setCoverImage] = useState("");
   const [coverCustomized, setCoverCustomized] = useState(false);
@@ -40,7 +41,7 @@ export function ArticleEditorModal({
   useEffect(() => {
     if (article && isOpen) {
       setTitle(article.title || "");
-      setCategory(article.category || "Coding & Tech");
+      setCategory(article.category || "AI & Tech");
       setStatus(article.status === "draft" ? "draft" : "published");
       setCoverImage(article.coverImage || "");
       setCoverCustomized(Boolean(article.coverCustomized));
@@ -69,7 +70,7 @@ export function ArticleEditorModal({
     coverImage !== (article.coverImage || "") ||
     body !== (article.body || "") ||
     excerpt !== (article.excerpt || "") ||
-    category !== (article.category || "Coding & Tech") ||
+    category !== (article.category || "AI & Tech") ||
     status !== (article.status === "draft" ? "draft" : "published");
 
   const handleRequestClose = () => {
@@ -139,7 +140,7 @@ export function ArticleEditorModal({
         <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-5 sm:px-7 py-4 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-2xl bg-lime-100 dark:bg-lime-900/40 text-lime-800 dark:text-lime-300 flex items-center justify-center text-sm shrink-0">
-              <FaPenToSquare />
+              <SquarePen className="w-4 h-4" strokeWidth={2} />
             </span>
             <div className="min-w-0">
               <h1
@@ -169,12 +170,12 @@ export function ArticleEditorModal({
             >
               {isSaving ? (
                 <>
-                  <FaSpinner className="animate-spin text-xs" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FaCheck className="text-xs" />
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                   <span>Save Changes</span>
                 </>
               )}
@@ -185,7 +186,7 @@ export function ArticleEditorModal({
               aria-label="Close editor"
               className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition"
             >
-              <FaXmark className="text-xs" />
+              <X className="w-4 h-4" strokeWidth={2} />
             </button>
           </div>
         </div>
@@ -196,10 +197,13 @@ export function ArticleEditorModal({
           <div className="space-y-3">
             <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 aspect-[21/9] max-h-60 w-full group">
               {coverImage && (
-                <img
+                <Image
                   src={coverImage}
                   alt={title || article.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 800px"
+                  unoptimized={coverImage.startsWith("data:")}
+                  className="object-cover"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
@@ -208,7 +212,7 @@ export function ArticleEditorModal({
                 onClick={() => setShowCoverPicker((prev) => !prev)}
                 className="absolute top-3 right-3 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white border border-lime-400/70 text-xs font-bold flex items-center gap-2 shadow-lg transition"
               >
-                <FaImage className="text-lime-400" />
+                <ImageIcon className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} />
                 <span>{showCoverPicker ? "Hide Cover Picker" : "Change Cover Image (Upload / URL)"}</span>
               </button>
               <div className="absolute bottom-3 left-4 flex items-center gap-2">

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import { Header } from "@/components/header";
 import { defaultAuthor } from "@/lib/data/articles";
 import { Zap } from "lucide-react";
@@ -35,8 +36,11 @@ export default function AboutPage() {
         {/* Author Bio Header Card */}
         <div className="card-pastel-primary rounded-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden">
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            <img
+            <Image
               src={defaultAuthor.avatar}
+              width={112}
+              height={112}
+              unoptimized={defaultAuthor.avatar.startsWith("data:")}
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-lime-400 shadow-sm shrink-0"
               alt={defaultAuthor.name}
             />
@@ -116,7 +120,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
               <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Framework</span>
-              <p className="text-slate-800 dark:text-slate-100 font-semibold">Next.js 15 (App Router) + React 19</p>
+              <p className="text-slate-800 dark:text-slate-100 font-semibold">Next.js 16 (App Router) + React 19</p>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
               <span className="font-mono text-lime-800 dark:text-lime-400 font-bold">Styling & Design Tokens</span>

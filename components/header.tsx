@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Menu, Sparkles, X } from "lucide-react";
-import { IoIosSearch } from "react-icons/io";
+import { SearchIcon } from "./icons/search-icon";
 import { SunIcon } from "./icons/sun-icon";
 import { MoonIcon } from "./icons/moon-icon";
 import { useAuth } from "./auth-context";
@@ -30,7 +30,7 @@ export function Header({
   const { isAdmin } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const handleNavClick = (category?: string) => {
     if (category) {
@@ -41,7 +41,7 @@ export function Header({
       }
     }
     setMobileMenuOpen(false);
-    setMobileSearchOpen(false);
+    setSearchOpen(false);
   };
 
   return (
@@ -116,33 +116,29 @@ export function Header({
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Desktop Search Input */}
-          <div className="relative hidden sm:block">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-              placeholder="Search stories..."
-              className="w-36 md:w-48 lg:w-56 bg-slate-100 dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full py-1.5 pl-8 pr-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-lime-500 dark:focus:border-lime-400 focus:ring-2 focus:ring-lime-100 dark:focus:ring-lime-500/20 transition-all"
-            />
-            <IoIosSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none" />
-          </div>
-
-          {/* Mobile Search Toggle Icon */}
+          {/* Search Toggle Icon Button (Desktop & Mobile) */}
           <button
-            onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-            className="sm:hidden w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all flex items-center justify-center shrink-0"
-            title="Search"
-            aria-label="Toggle mobile search"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setMobileMenuOpen(false);
+            }}
+            className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-500/60 transition-all flex items-center justify-center shrink-0"
+            title="Search stories"
+            aria-label="Toggle search"
+            aria-expanded={searchOpen}
             type="button"
           >
-            <IoIosSearch className="text-base" />
+            {searchOpen ? (
+              <X className="w-4 h-4" strokeWidth={2} />
+            ) : (
+              <SearchIcon size={16} />
+            )}
           </button>
 
-          {/* Desktop Theme Toggle Button */}
+          {/* Theme Toggle Button (Desktop & Mobile) */}
           <button
             onClick={toggleTheme}
-            className="hidden sm:flex w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-500/60 transition-all items-center justify-center shrink-0"
+            className="flex w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-500/60 transition-all items-center justify-center shrink-0"
             title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             type="button"
@@ -154,17 +150,18 @@ export function Header({
             )}
           </button>
 
-          {/* Show Dashboard shortcut only when authenticated as Admin */}
+          {/* Show Dashboard shortcut on desktop only when authenticated as Admin (mobile drawer has it) */}
           {isAdmin && (
-            <Link
-              href="/dashboard"
-              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 shrink-0"
-              title="Admin Dashboard"
-            >
-              <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
-              <span className="hidden sm:inline">Dashboard</span>
-              <span className="sm:hidden">Admin</span>
-            </Link>
+            <div className="hidden md:block shrink-0">
+              <Link
+                href="/dashboard"
+                className="px-4 py-2 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm items-center gap-1.5"
+                title="Admin Dashboard"
+              >
+                <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
+                <span>Dashboard</span>
+              </Link>
+            </div>
           )}
 
           {/* Mobile Menu Hamburger Toggle */}
@@ -180,20 +177,36 @@ export function Header({
         </div>
       </header>
 
-      {/* Mobile Slide-down Search Bar */}
-      {mobileSearchOpen && (
-        <div className="sm:hidden mt-2 pointer-events-auto">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-2 shadow-lg">
+      {/* Slide-down Search Bar (Desktop & Mobile) */}
+      {searchOpen && (
+        <div className="mt-2 flex justify-end pointer-events-auto">
+          <div className="w-full sm:max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700/80 rounded-2xl p-2 shadow-lg">
             <div className="relative">
+              <SearchIcon
+                size={15}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none"
+              />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-                placeholder="Search stories..."
-                className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 pl-9 pr-3 text-base sm:text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-lime-500 dark:focus:border-lime-400"
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setSearchOpen(false);
+                }}
+                placeholder="Search stories (e.g. AI, Education, Narsingdi)..."
+                className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 pl-10 pr-9 text-sm sm:text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-lime-500 dark:focus:border-lime-400"
               />
-              <IoIosSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-base pointer-events-none" />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange && onSearchChange("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" strokeWidth={2} />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -246,33 +259,18 @@ export function Header({
               </button>
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
-              <button
-                onClick={toggleTheme}
-                className="px-3.5 py-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition shrink-0"
-                title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                type="button"
-              >
-                {isDark ? (
-                  <SunIcon size={15} className="text-amber-400" />
-                ) : (
-                  <MoonIcon size={14} className="text-slate-600" />
-                )}
-                <span>{isDark ? "Light" : "Dark"}</span>
-              </button>
-
-              {isAdmin && (
+            {isAdmin && (
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 py-2.5 rounded-full lime-cta-btn text-xs font-bold uppercase text-center flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-2.5 rounded-full lime-cta-btn text-xs font-bold uppercase text-center flex items-center justify-center gap-2 shadow-sm"
                 >
                   <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Open Admin Dashboard</span>
                 </Link>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       )}

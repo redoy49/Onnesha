@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { FaImage, FaLink, FaUpload, FaCheck, FaRotateLeft, FaXmark } from "react-icons/fa6";
+import Image from "next/image";
+import { Check, Image as ImageIcon, Link2, RotateCcw, Upload, X } from "lucide-react";
 import { compressImageFileToDataUrl } from "@/lib/image-utils";
 
 const DEFAULT_FALLBACK_COVER =
@@ -76,7 +77,7 @@ export function CoverImagePicker({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="w-7 h-7 rounded-xl bg-lime-100 dark:bg-lime-900/40 text-lime-800 dark:text-lime-300 flex items-center justify-center text-xs">
-            <FaImage />
+            <ImageIcon className="w-4 h-4" strokeWidth={2} />
           </span>
           <div>
             <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -95,7 +96,7 @@ export function CoverImagePicker({
             className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition"
             aria-label="Close cover picker"
           >
-            <FaXmark className="text-xs" />
+            <X className="w-3.5 h-3.5" strokeWidth={2} />
           </button>
         )}
       </div>
@@ -111,7 +112,7 @@ export function CoverImagePicker({
               : "text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
           }`}
         >
-          <FaUpload className="text-[10px]" />
+          <Upload className="w-3 h-3" strokeWidth={2} />
           <span>Upload Local Image</span>
         </button>
         <button
@@ -123,7 +124,7 @@ export function CoverImagePicker({
               : "text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
           }`}
         >
-          <FaLink className="text-[10px]" />
+          <Link2 className="w-3 h-3" strokeWidth={2} />
           <span>Paste Custom URL</span>
         </button>
       </div>
@@ -138,9 +139,12 @@ export function CoverImagePicker({
           className="border-2 border-dashed border-lime-400 dark:border-lime-600/70 bg-lime-50/60 dark:bg-lime-950/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <img
+            <Image
               src={previewUrl || DEFAULT_FALLBACK_COVER}
               alt="Cover preview"
+              width={96}
+              height={56}
+              unoptimized={(previewUrl || DEFAULT_FALLBACK_COVER).startsWith("data:")}
               className="w-24 h-14 object-cover rounded-xl border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-800"
             />
             <div className="min-w-0">
@@ -150,7 +154,7 @@ export function CoverImagePicker({
                   : uploadMeta || "Drop PNG, JPG, or WebP here"}
               </div>
               <div className="text-[11px] text-lime-800 dark:text-lime-300 font-semibold mt-0.5 flex items-center gap-1">
-                <FaCheck className="text-[10px]" />
+                <Check className="w-3 h-3" strokeWidth={2.2} />
                 <span>Auto-compressed (1200px WebP) &amp; saved to DB</span>
               </div>
             </div>
@@ -184,11 +188,14 @@ export function CoverImagePicker({
             />
           </div>
           {previewUrl && (
-            <div className="aspect-[21/9] max-h-36 w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
-              <img
+            <div className="relative aspect-[21/9] max-h-36 w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+              <Image
                 src={previewUrl}
                 alt="Custom URL preview"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 640px"
+                unoptimized={previewUrl.startsWith("data:")}
+                className="object-cover"
               />
             </div>
           )}
@@ -216,7 +223,7 @@ export function CoverImagePicker({
             }}
             className="px-3.5 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition"
           >
-            <FaRotateLeft className="text-[10px]" />
+            <RotateCcw className="w-3 h-3" strokeWidth={2} />
             <span>Reset Default</span>
           </button>
           <button

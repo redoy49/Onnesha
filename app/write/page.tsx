@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-context";
 import { Header } from "@/components/header";
-import { FaShieldHalved, FaKey, FaLock, FaArrowLeft } from "react-icons/fa6";
+import { ArrowLeft, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function WritePageRedirect() {
@@ -40,7 +40,7 @@ export default function WritePageRedirect() {
       <main className="flex-1 flex items-center justify-center p-4">
         <div className="max-w-md w-full card-pastel-support rounded-2xl p-8 space-y-6 shadow-md text-center">
           <div className="w-16 h-16 rounded-3xl bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 flex items-center justify-center text-3xl mx-auto shadow-sm">
-            <FaShieldHalved />
+            <ShieldCheck className="w-8 h-8" strokeWidth={1.8} />
           </div>
 
           <div className="space-y-2">
@@ -55,7 +55,7 @@ export default function WritePageRedirect() {
           <form onSubmit={handleLogin} className="space-y-4 text-left">
             <div>
               <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5">
-                <FaKey className="text-lime-700 dark:text-lime-400 text-[10px]" />
+                <KeyRound className="w-3 h-3 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                 <span>ADMIN ACCESS SECRET KEY</span>
               </label>
               <input
@@ -77,7 +77,7 @@ export default function WritePageRedirect() {
                 disabled={isSubmitting}
                 className="w-full py-3 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition"
               >
-                <FaLock className="text-xs" />
+                <Lock className="w-3.5 h-3.5" strokeWidth={2} />
                 <span>{isSubmitting ? "Verifying..." : "Authenticate Admin"}</span>
               </button>
             </div>
@@ -88,7 +88,7 @@ export default function WritePageRedirect() {
               href="/"
               className="text-xs text-slate-600 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition flex items-center justify-center gap-1.5"
             >
-              <FaArrowLeft className="text-[10px]" />
+              <ArrowLeft className="w-3 h-3" strokeWidth={2} />
               <span>Return to Public Reader Feed</span>
             </Link>
           </div>

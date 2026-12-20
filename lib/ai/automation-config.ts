@@ -220,13 +220,26 @@ export async function getAutomationLogs(limit = 20): Promise<AutomationLog[]> {
   if (sql) {
     try {
       await ensureNeonTables(sql);
+      interface AutomationLogRow {
+        id: string;
+        timestamp: string;
+        topic: string;
+        slug: string | null;
+        status: "published" | "draft" | "failed";
+        engine: string | null;
+        word_count: number | string | null;
+        sources_count: number | string | null;
+        sources: { title: string; url: string }[] | null;
+        execution_time_ms: number | string | null;
+        error: string | null;
+      }
       const rows = (await sql`
         SELECT id, timestamp, topic, slug, status, engine, word_count,
                sources_count, sources, execution_time_ms, error
         FROM automation_logs
         ORDER BY created_at DESC
         LIMIT ${safeLimit}
-      `) as any[];
+      `) as AutomationLogRow[];
       return rows.map((r) => ({
         id: r.id,
         timestamp: r.timestamp,

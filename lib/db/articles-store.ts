@@ -117,7 +117,7 @@ export async function getAllArticles(): Promise<Article[]> {
   if (sql) {
     try {
       await ensureNeonTable(sql);
-      const rows = (await sql`SELECT * FROM articles ORDER BY created_at DESC`) as any[];
+      const rows = (await sql`SELECT * FROM articles ORDER BY created_at DESC`) as Record<string, any>[];
       dynamicArticles = rows.map((r) => ({
         id: r.id,
         slug: r.slug,
@@ -190,7 +190,7 @@ export async function getArticleSummaries(): Promise<Article[]> {
                featured, status
         FROM articles
         ORDER BY created_at DESC
-      `) as any[];
+      `) as Record<string, any>[];
 
       dynamicArticles = rows.map((r) => ({
         id: r.id,

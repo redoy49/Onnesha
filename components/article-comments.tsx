@@ -17,6 +17,7 @@ export function ArticleComments({ slug }: { slug: string }) {
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [name, setName] = useState("");
   const [text, setText] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot anti-spam field
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export function ArticleComments({ slug }: { slug: string }) {
           slug,
           name: name.trim(),
           text: text.trim(),
+          website,
         }),
       });
       const data = await res.json();
@@ -80,6 +82,17 @@ export function ArticleComments({ slug }: { slug: string }) {
         onSubmit={handleSubmit}
         className="p-5 rounded-2xl card-pastel-support space-y-3"
       >
+        {/* Hidden honeypot field for spam bots */}
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label htmlFor="comment-name" className="sr-only">

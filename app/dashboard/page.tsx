@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 import {
   FaBolt,
   FaArrowLeft,
@@ -11,7 +13,6 @@ import {
   FaSpinner,
   FaStar,
   FaRegStar,
-  FaTrash,
   FaEye,
   FaArrowRotateRight,
   FaListCheck,
@@ -43,6 +44,7 @@ import { Article } from "@/types/article";
 import { initialArticles } from "@/lib/data/articles";
 import { NextPostCountdown } from "@/components/next-post-countdown";
 import { ArticleEditorModal } from "@/components/article-editor-modal";
+import { DashboardCommentsPanel } from "@/components/dashboard-comments-panel";
 
 type ActiveTab = "articles" | "automation";
 
@@ -596,14 +598,6 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
-            >
-              <FaArrowLeft className="text-xs" />
-              <span>Public Feed</span>
-            </Link>
-
             <button
               onClick={async () => {
                 await logout();
@@ -613,36 +607,38 @@ export default function AdminDashboardPage() {
               type="button"
             >
               <FaRightFromBracket className="text-xs" />
-              <span>Exit Admin</span>
+              <span>Logout</span>
             </button>
           </div>
         </div>
 
         {/* Streamlined 2-Tab Navigation Bar */}
-        <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 overflow-x-auto scrollbar-none whitespace-nowrap">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
           <button
             onClick={() => setActiveTab("articles")}
-            className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
+            className={`w-full sm:w-auto justify-center px-3 sm:px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-1.5 sm:gap-2 ${
               activeTab === "articles"
                 ? "lime-cta-btn font-bold shadow-sm"
                 : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
-            <FaListCheck className="text-xs" />
-            <span>Manage Posts & Drafts ({articles.length})</span>
+            <FaListCheck className="text-xs shrink-0" />
+            <span className="sm:hidden">Posts ({articles.length})</span>
+            <span className="hidden sm:inline">Manage Posts &amp; Drafts ({articles.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab("automation")}
-            className={`px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-2 shrink-0 ${
+            className={`w-full sm:w-auto justify-center px-3 sm:px-5 py-2.5 rounded-full text-xs transition-all flex items-center gap-1.5 sm:gap-2 ${
               activeTab === "automation"
                 ? "lime-cta-btn font-bold shadow-sm"
                 : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 font-semibold shadow-sm"
             }`}
           >
-            <FaBolt className="text-xs" />
-            <span>AI Publisher & Automation</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <FaBolt className="text-xs shrink-0" />
+            <span className="sm:hidden">AI Publisher</span>
+            <span className="hidden sm:inline">AI Publisher &amp; Automation</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
           </button>
         </div>
 
@@ -650,6 +646,7 @@ export default function AdminDashboardPage() {
         {/* TAB 1: MANAGE POSTS & DRAFTS */}
         {/* ============================================================== */}
         {activeTab === "articles" && (
+          <>
           <div className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
               <div>
@@ -710,7 +707,7 @@ export default function AdminDashboardPage() {
                   className="px-3.5 py-2 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition"
                   title="Delete all articles and start with a clean slate"
                 >
-                  <FaTrash className="text-xs" />
+                  <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Clear All</span>
                 </button>
 
@@ -721,7 +718,7 @@ export default function AdminDashboardPage() {
                     className="px-3.5 py-2 rounded-full border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition"
                     title="Delete all drafts and keep only published posts"
                   >
-                    <FaTrash className="text-xs" />
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                     <span>Clear Drafts</span>
                   </button>
                 )}
@@ -757,17 +754,20 @@ export default function AdminDashboardPage() {
                     return (
                       <div
                         key={article.id}
-                        className={`py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-3.5 rounded-2xl transition ${
+                        className={`overflow-hidden py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-3.5 rounded-2xl transition ${
                           isDraft ? "card-pastel-primary my-1.5" : "card-pastel-support my-1"
                         }`}
                       >
-                        <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                          <img
+                        <div className="flex items-start sm:items-center gap-3.5 min-w-0 w-full flex-1">
+                          <Image
                             src={article.coverImage}
                             alt={article.title}
+                            width={64}
+                            height={48}
+                            unoptimized={article.coverImage?.startsWith("data:")}
                             className="w-16 h-12 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
                           />
-                          <div className="space-y-1 min-w-0 flex-1">
+                          <div className="space-y-1.5 min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               {isDraft ? (
                                 <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
@@ -812,7 +812,7 @@ export default function AdminDashboardPage() {
                                 </span>
                               )}
                             </div>
-                            <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
+                            <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100 line-clamp-2 break-words hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
                               {article.title}
                             </h3>
                           </div>
@@ -904,7 +904,7 @@ export default function AdminDashboardPage() {
                             className="p-2 rounded-full border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:border-rose-300 dark:hover:border-rose-700 transition"
                             title="Delete Article"
                           >
-                            <FaTrash className="text-xs" />
+                            <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                           </button>
                         </div>
                       </div>
@@ -913,6 +913,8 @@ export default function AdminDashboardPage() {
               </div>
             )}
           </div>
+          <DashboardCommentsPanel />
+          </>
         )}
 
         {/* ============================================================== */}
@@ -1216,7 +1218,7 @@ export default function AdminDashboardPage() {
                         className="px-3 py-1.5 rounded-full border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition"
                         title="Clear execution history"
                       >
-                        <FaTrash className="text-xs" />
+                        <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                         <span>Clear History</span>
                       </button>
                     )}

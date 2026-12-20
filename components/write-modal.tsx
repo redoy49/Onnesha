@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaXmark, FaWandMagicSparkles } from "react-icons/fa6";
+import { Sparkles, X } from "lucide-react";
 import { useTheme } from "./theme-context";
 import { useToast } from "./toast";
 import { AiAssistant } from "./ai-assistant";
@@ -51,7 +51,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
       title: title.trim(),
       category: category as any,
       readTime: readTime.trim() || calculateReadingTime(body),
-      author: "Elena Rostova (Admin)",
+      author: "Onnesha Editorial",
       authorAvatar:
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200",
       date: getFormattedToday(),
@@ -95,14 +95,14 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
             className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 flex items-center justify-center transition"
             type="button"
           >
-            <FaXmark className="text-sm" />
+            <X className="w-4 h-4" strokeWidth={2} />
           </button>
         </div>
 
         {/* Pro Banner: Link to full Dashboard */}
         <div className="p-3.5 rounded-2xl bg-lime-50 dark:bg-lime-950/40 border border-lime-300 dark:border-lime-800/70 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold">
-            <FaWandMagicSparkles className="text-lime-700 dark:text-lime-400 text-xs" />
+            <Sparkles className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
             <span>Generate complete posts with ChatGPT, Claude, Gemini, Grok, Kimi, & DeepSeek</span>
           </div>
           <Link
