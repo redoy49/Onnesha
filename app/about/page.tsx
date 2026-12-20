@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 import { Header } from "@/components/header";
 import { defaultAuthor } from "@/lib/data/articles";
-import { FaDribbble, FaXTwitter, FaLinkedinIn, FaBolt } from "react-icons/fa6";
+import { Zap } from "lucide-react";
+import { FaDribbble, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: "About Onnesha & Author Editorial Profile",
@@ -85,7 +86,7 @@ export default function AboutPage() {
         {/* Editorial Mission */}
         <section className="space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-bold uppercase tracking-wider shadow-sm">
-            <FaBolt className="text-lime-700 dark:text-lime-400 text-xs" />
+            <Zap className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
             THE ONNESHA MANIFESTO
           </div>
 

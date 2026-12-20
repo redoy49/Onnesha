@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaBookmark, FaRegBookmark, FaArrowRight } from "react-icons/fa6";
+import { ArrowRight, Bookmark } from "lucide-react";
 import { Article, LayoutMode } from "@/types/article";
 
 interface ArticleCardProps {
@@ -79,16 +79,16 @@ export function ArticleCard({
               type="button"
             >
               {isBookmarked ? (
-                <FaBookmark className="text-lime-700 dark:text-lime-400 text-sm" />
+                <Bookmark className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 fill-lime-700 dark:fill-lime-400" strokeWidth={2} />
               ) : (
-                <FaRegBookmark className="text-sm" />
+                <Bookmark className="w-3.5 h-3.5" strokeWidth={1.75} />
               )}
             </button>
             <Link
               href={`/blog/${article.slug}`}
               className="text-xs font-bold text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1 hover:underline"
             >
-              Read <FaArrowRight className="text-[10px]" />
+              Read <ArrowRight className="w-3 h-3" strokeWidth={2} />
             </Link>
           </div>
         </div>
@@ -128,9 +128,9 @@ export function ArticleCard({
             type="button"
           >
             {isBookmarked ? (
-              <FaBookmark className="text-lime-700 dark:text-lime-400 text-sm" />
+              <Bookmark className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 fill-lime-700 dark:fill-lime-400" strokeWidth={2} />
             ) : (
-              <FaRegBookmark className="text-sm" />
+              <Bookmark className="w-3.5 h-3.5" strokeWidth={1.75} />
             )}
           </button>
         </div>
@@ -164,7 +164,7 @@ export function ArticleCard({
             type="button"
           >
             <span>Read article</span>
-            <FaArrowRight className="text-[10px]" />
+            <ArrowRight className="w-3 h-3" strokeWidth={2} />
           </button>
         </div>
       </div>

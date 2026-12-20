@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { FaCircleInfo, FaArrowUpRightFromSquare, FaGoogle } from "react-icons/fa6";
+import { ArrowUpRight, Info } from "lucide-react";
+import { FaGoogle } from "react-icons/fa6";
 
 interface GoogleAdBannerProps {
   slotId?: string;
@@ -27,7 +28,7 @@ export function GoogleAdBanner({
           </div>
           <div className="flex items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer" title="AdChoices Information">
             <span>AdChoices</span>
-            <FaCircleInfo className="text-[10px]" />
+            <Info className="w-3 h-3" strokeWidth={1.8} />
           </div>
         </div>
 
@@ -79,7 +80,7 @@ export function GoogleAdBanner({
             className="w-full py-2 px-3 rounded-xl lime-cta-btn text-xs font-semibold font-mono tracking-wide shadow-sm flex items-center justify-center gap-1.5 transition hover:brightness-105"
           >
             <span>Explore Free Trial</span>
-            <FaArrowUpRightFromSquare className="text-[10px]" />
+            <ArrowUpRight className="w-3 h-3" strokeWidth={2} />
           </a>
 
           {/* Micro Footer Notice */}
@@ -95,7 +96,7 @@ export function GoogleAdBanner({
         >
           <div className="text-[11px] font-semibold text-slate-800 dark:text-slate-100 group-hover:text-lime-700 dark:group-hover:text-lime-400 flex items-center justify-between">
             <span>Advertise with Onnesha</span>
-            <FaArrowUpRightFromSquare className="text-[9px] text-slate-400 group-hover:text-lime-600" />
+            <ArrowUpRight className="w-3 h-3 text-slate-400 group-hover:text-lime-600" strokeWidth={2} />
           </div>
           <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono leading-snug">
             Sponsor Narsingdi local features, Tech &amp; Education banners.

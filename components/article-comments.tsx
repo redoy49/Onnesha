@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { FaRegCommentDots, FaPaperPlane, FaUser } from "react-icons/fa6";
+import { MessageSquare, Send, User } from "lucide-react";
 import { useToast } from "./toast";
 
 interface CommentItem {
@@ -69,7 +69,7 @@ export function ArticleComments({ slug }: { slug: string }) {
     <section className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <FaRegCommentDots className="text-lime-700 dark:text-lime-400 text-lg" />
+          <MessageSquare className="w-5 h-5 text-lime-700 dark:text-lime-400" strokeWidth={1.8} />
           <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
             পাঠকের মতামত ও আলোচনা ({comments.length})
           </h3>
@@ -116,7 +116,7 @@ export function ArticleComments({ slug }: { slug: string }) {
             disabled={isSubmitting || !name.trim() || !text.trim()}
             className="px-5 py-2 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-semibold flex items-center gap-2 transition shadow-sm"
           >
-            <FaPaperPlane className="text-[11px]" />
+            <Send className="w-3 h-3" strokeWidth={2} />
             <span>{isSubmitting ? "পোস্ট হচ্ছে..." : "মতামত প্রকাশ করুন"}</span>
           </button>
         </div>
@@ -132,7 +132,7 @@ export function ArticleComments({ slug }: { slug: string }) {
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
                   <span className="w-6 h-6 rounded-full bg-lime-100 dark:bg-lime-900/50 text-lime-800 dark:text-lime-300 flex items-center justify-center text-[10px]">
-                    <FaUser />
+                    <User className="w-3 h-3" strokeWidth={2} />
                   </span>
                   <span>{comment.name}</span>
                 </div>

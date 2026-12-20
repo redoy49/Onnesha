@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { FaSliders, FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram } from "react-icons/fa6";
+import { SlidersHorizontal } from "lucide-react";
+import { FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import { useToast } from "./toast";
 
 interface FilterSidebarProps {
@@ -29,7 +30,7 @@ export function FilterSidebar({ selectedTags, onToggleTag }: FilterSidebarProps)
       {/* Quick Filters Widget */}
       <div className="card-pastel-support rounded-2xl p-6 space-y-5">
         <h3 className="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
-          <FaSliders className="text-xs text-lime-700 dark:text-lime-400" /> Quick Filters
+          <SlidersHorizontal className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} /> Quick Filters
         </h3>
 
         <div className="space-y-3 text-xs" id="quickFilterList">

@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram, FaBolt } from "react-icons/fa6";
+import { Zap } from "lucide-react";
+import { FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import { useAuth } from "./auth-context";
 
 export function Footer() {
@@ -92,7 +93,7 @@ export function Footer() {
             </Link>
             {isAdmin && (
               <Link href="/dashboard" className="text-lime-700 dark:text-lime-400 font-bold hover:underline transition flex items-center gap-1">
-                <FaBolt className="text-xs" />
+                <Zap className="w-3 h-3" strokeWidth={2} />
                 <span>Admin Dashboard</span>
               </Link>
             )}

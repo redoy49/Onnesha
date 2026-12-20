@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
-import { FaEnvelope, FaBullhorn, FaLocationDot, FaArrowLeft, FaCheck } from "react-icons/fa6";
+import { ArrowLeft, Check, Mail, MapPin, Megaphone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact & Sponsorship",
@@ -29,13 +29,13 @@ export default function ContactPage() {
           href="/"
           className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition"
         >
-          <FaArrowLeft className="text-[11px]" />
+          <ArrowLeft className="w-3 h-3" strokeWidth={2} />
           <span>Back to Home</span>
         </Link>
 
         <section className="p-8 sm:p-10 rounded-2xl card-pastel-primary space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-semibold uppercase">
-            <FaBullhorn className="text-xs" />
+            <Megaphone className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Contact &amp; Sponsorships</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-slate-800 dark:text-slate-100 tracking-tight">
@@ -49,7 +49,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-2xl card-pastel-support space-y-4">
             <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-semibold text-base">
-              <FaLocationDot className="text-lime-700 dark:text-lime-400" />
+              <MapPin className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               <span>Narsingdi Local Sponsorship</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -57,15 +57,15 @@ export default function ContactPage() {
             </p>
             <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
               <li className="flex items-center gap-2">
-                <FaCheck className="text-lime-700 dark:text-lime-400 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2.2} />
                 <span>Sidebar Sponsored Card (সকল আর্টিকেল ও হোমপেজে)</span>
               </li>
               <li className="flex items-center gap-2">
-                <FaCheck className="text-lime-700 dark:text-lime-400 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2.2} />
                 <span>Dedicated Narsingdi Feature / Directory Listing</span>
               </li>
               <li className="flex items-center gap-2">
-                <FaCheck className="text-lime-700 dark:text-lime-400 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2.2} />
                 <span>SEO-Optimized Bangla Promotional Story</span>
               </li>
             </ul>
@@ -74,7 +74,7 @@ export default function ContactPage() {
           <div className="p-6 rounded-2xl card-pastel-support space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-semibold text-base">
-                <FaEnvelope className="text-lime-700 dark:text-lime-400" />
+                <Mail className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                 <span>Direct Editorial &amp; Ad Desk</span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">

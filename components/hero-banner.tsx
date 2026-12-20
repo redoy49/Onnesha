@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowRight, FaClock } from "react-icons/fa6";
+import { ArrowRight, Clock } from "lucide-react";
 import { Article } from "@/types/article";
 
 interface HeroBannerProps {
@@ -46,7 +46,7 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
               href={`/blog/${featuredArticle.slug}`}
               className="text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 font-medium text-xs hover:underline flex items-center gap-1 transition-colors"
             >
-              Read full story <FaArrowRight className="text-[10px]" />
+              Read full story <ArrowRight className="w-3 h-3" strokeWidth={2} />
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
             </div>
 
             <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
-              <FaClock className="text-lime-400" /> {featuredArticle.readTime}
+              <Clock className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} /> {featuredArticle.readTime}
             </div>
           </div>
         </div>

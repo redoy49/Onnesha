@@ -6,7 +6,7 @@ import { Header } from "@/components/header";
 import { ArticleCard } from "@/components/article-card";
 import { CATEGORY_LIST, getCategoryBySlug } from "@/lib/categories";
 import { getCachedArticleSummaries } from "@/lib/db/articles-store";
-import { FaArrowLeft, FaLayerGroup } from "react-icons/fa6";
+import { ArrowLeft, Layers } from "lucide-react";
 import { CategoryArticlesGrid } from "@/components/category-articles-grid";
 
 interface Props {
@@ -87,7 +87,7 @@ export default async function CategoryPage({ params }: Props) {
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition"
           >
-            <FaArrowLeft className="text-[11px]" />
+            <ArrowLeft className="w-3 h-3" strokeWidth={2} />
             <span>Back to All Stories</span>
           </Link>
 
@@ -110,7 +110,7 @@ export default async function CategoryPage({ params }: Props) {
 
         <section className="p-6 sm:p-8 rounded-2xl card-pastel-primary space-y-2 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-semibold uppercase">
-            <FaLayerGroup className="text-[11px]" />
+            <Layers className="w-3.5 h-3.5" strokeWidth={2} />
             <span>{cat.title}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-slate-800 dark:text-slate-100 tracking-tight">

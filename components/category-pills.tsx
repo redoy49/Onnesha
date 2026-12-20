@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { FaBookmark, FaListUl, FaBorderAll } from "react-icons/fa6";
+import { Bookmark, LayoutGrid, LayoutList } from "lucide-react";
 import { CategoryFilter, LayoutMode } from "@/types/article";
 
 interface CategoryPillsProps {
@@ -43,7 +43,12 @@ export function CategoryPills({
               }`}
               type="button"
             >
-              {cat.icon && <FaBookmark className={isActive ? "text-slate-800" : "text-lime-700 dark:text-lime-400"} />}
+              {cat.icon && (
+                <Bookmark
+                  className={`w-3.5 h-3.5 ${isActive ? "text-slate-800 fill-slate-800" : "text-lime-700 dark:text-lime-400"}`}
+                  strokeWidth={2}
+                />
+              )}
               <span>{cat.label}</span>
             </button>
           );
@@ -63,7 +68,7 @@ export function CategoryPills({
           title="List View"
           type="button"
         >
-          <FaListUl className="text-xs" />
+          <LayoutList className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
         <button
           onClick={() => onToggleLayout("grid")}
@@ -75,7 +80,7 @@ export function CategoryPills({
           title="Grid View"
           type="button"
         >
-          <FaBorderAll className="text-xs" />
+          <LayoutGrid className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
       </div>
     </div>

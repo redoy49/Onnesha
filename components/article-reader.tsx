@@ -5,30 +5,30 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
-  FaArrowLeft,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Heart,
+  Image as ImageIcon,
+  ListOrdered,
+  Loader2,
+  Share2,
+  ShieldCheck,
+  SquarePen,
+  X,
+  Zap,
+} from "lucide-react";
+import {
   FaHandsClapping,
-  FaHeart,
-  FaBookmark,
-  FaRegBookmark,
-  FaShareNodes,
-  FaXmark,
   FaXTwitter,
   FaLinkedinIn,
   FaWhatsapp,
   FaFacebookF,
-  FaListOl,
-  FaArrowRight,
-  FaCheck,
-  FaArrowUpRightFromSquare,
-  FaChevronDown,
-  FaChevronUp,
-  FaShieldHalved,
-  FaBolt,
-  FaCopy,
-  FaClock,
-  FaPenToSquare,
-  FaImage,
-  FaSpinner,
 } from "react-icons/fa6";
 import { Article } from "@/types/article";
 import { useToast } from "./toast";
@@ -401,7 +401,7 @@ export function ArticleReader({
         className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-lime-700 dark:hover:text-lime-400 transition-colors shrink-0"
         type="button"
       >
-        <FaArrowLeft className="text-xs text-slate-600 dark:text-slate-400" />
+        <ArrowLeft className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" strokeWidth={2} />
         <span className="inline font-bold">Back to stories</span>
       </button>
 
@@ -425,7 +425,7 @@ export function ArticleReader({
           title="Like Article"
           type="button"
         >
-          <FaHeart className="text-rose-500 text-xs" />
+          <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" strokeWidth={2} />
           <span className="font-bold">{likes}</span>
         </button>
 
@@ -441,9 +441,9 @@ export function ArticleReader({
           type="button"
         >
           {isBookmarked ? (
-            <FaBookmark className="text-lime-700 dark:text-lime-400 text-xs" />
+            <Bookmark className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 fill-lime-700 dark:fill-lime-400" strokeWidth={2} />
           ) : (
-            <FaRegBookmark className="text-xs text-slate-600 dark:text-slate-300" />
+            <Bookmark className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" strokeWidth={1.75} />
           )}
         </button>
 
@@ -454,7 +454,7 @@ export function ArticleReader({
           title="Share Link"
           type="button"
         >
-          {copied ? <FaCheck className="text-lime-700 dark:text-lime-400 text-xs" /> : <FaShareNodes className="text-xs" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2.2} /> : <Share2 className="w-3.5 h-3.5" strokeWidth={1.8} />}
         </button>
 
         {/* Admin Inline Edit Controls (ClickUp-style live editor toggle) */}
@@ -474,12 +474,12 @@ export function ArticleReader({
                 >
                   {isSavingInline ? (
                     <>
-                      <FaSpinner className="animate-spin text-xs" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
                       <span>Saving...</span>
                     </>
                   ) : (
                     <>
-                      <FaCheck className="text-xs" />
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                       <span>Save Changes</span>
                     </>
                   )}
@@ -499,7 +499,7 @@ export function ArticleReader({
                 className="px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
                 title="Edit post, cover image, and blocks inline"
               >
-                <FaPenToSquare className="text-xs" />
+                <SquarePen className="w-3.5 h-3.5" strokeWidth={1.8} />
                 <span>Edit Inline</span>
               </button>
             )}
@@ -514,7 +514,7 @@ export function ArticleReader({
             title="Close Reader"
             type="button"
           >
-            <FaXmark className="text-xs sm:text-sm" />
+            <X className="w-4 h-4" strokeWidth={2} />
           </button>
         )}
       </div>
@@ -637,7 +637,7 @@ export function ArticleReader({
             title="Copy Link"
             type="button"
           >
-            {copied ? <FaCheck className="text-lime-700 dark:text-lime-400 text-xs" /> : <FaShareNodes className="text-xs sm:text-sm" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2.2} /> : <Share2 className="w-3.5 h-3.5" strokeWidth={1.8} />}
           </button>
           <button
             onClick={handleCopySocialPost}
@@ -645,7 +645,7 @@ export function ArticleReader({
             title="Copy 1-Click LinkedIn Technical Briefing"
             type="button"
           >
-            <FaBolt className="text-xs text-lime-800 dark:text-lime-300" />
+            <Zap className="w-3.5 h-3.5 text-lime-800 dark:text-lime-300" strokeWidth={2} />
             <span>1-Click Post</span>
           </button>
         </div>
@@ -677,7 +677,7 @@ export function ArticleReader({
                 }}
                 className="absolute top-4 right-4 sm:top-5 sm:right-5 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white border border-lime-400/75 text-xs font-bold flex items-center gap-2 shadow-lg transition"
               >
-                <FaImage className="text-lime-400" />
+                <ImageIcon className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} />
                 <span>
                   {showInlineCoverPicker
                     ? "Close Cover Picker"
@@ -703,7 +703,7 @@ export function ArticleReader({
               </div>
 
               <div className="hidden sm:flex items-center gap-2 text-white text-xs font-mono bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20">
-                <FaClock className="text-lime-400" /> {liveArticle.readTime}
+                <Clock className="w-3.5 h-3.5 text-lime-400" strokeWidth={2} /> {liveArticle.readTime}
               </div>
             </div>
           </div>
@@ -739,7 +739,7 @@ export function ArticleReader({
           className="p-4 sm:p-5 rounded-2xl card-pastel-support space-y-2.5"
         >
           <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-            <FaListOl className="text-lime-700 dark:text-lime-400" />
+            <ListOrdered className="w-4 h-4 text-lime-700 dark:text-lime-400" strokeWidth={2} />
             <span>সূচিপত্র (Table of Contents)</span>
           </div>
           <ul className="space-y-1.5 text-sm">
@@ -781,7 +781,7 @@ export function ArticleReader({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-lime-400 text-slate-800 flex items-center justify-center shrink-0 shadow-sm">
-                  <FaShieldHalved className="text-base" />
+                  <ShieldCheck className="w-5 h-5" strokeWidth={2} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -814,9 +814,9 @@ export function ArticleReader({
                     : `${article.sources.length}টি তথ্যসূত্র দেখুন (View Sources)`}
                 </span>
                 {isSourcesExpanded ? (
-                  <FaChevronUp className="text-[11px]" />
+                  <ChevronUp className="w-3.5 h-3.5" strokeWidth={2} />
                 ) : (
-                  <FaChevronDown className="text-[11px]" />
+                  <ChevronDown className="w-3.5 h-3.5" strokeWidth={2} />
                 )}
               </button>
             </div>
@@ -842,7 +842,7 @@ export function ArticleReader({
                         </div>
                         <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">
                           <span className="truncate">{getHostname(source.url)}</span>
-                          <FaArrowUpRightFromSquare className="text-[9px] shrink-0 opacity-70 group-hover:opacity-100" />
+                          <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70 group-hover:opacity-100" strokeWidth={2} />
                         </div>
                       </div>
                     </a>
@@ -898,7 +898,7 @@ export function ArticleReader({
             className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800/70 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center gap-2 transition shadow-sm"
             type="button"
           >
-            <FaHeart className="text-rose-500 text-sm" />
+            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" strokeWidth={2} />
             <span>Like ({likes})</span>
           </button>
         </div>
@@ -939,7 +939,7 @@ export function ArticleReader({
               className="text-xs font-bold text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1.5 hover:underline"
             >
               <span>View all dispatches</span>
-              <FaArrowRight className="text-[10px]" />
+              <ArrowRight className="w-3 h-3" strokeWidth={2} />
             </Link>
           </div>
 

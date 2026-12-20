@@ -4,15 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import {
-  FaMagnifyingGlass,
-  FaWandMagicSparkles,
-  FaBars,
-  FaXmark,
-  FaArrowRight,
-  FaSun,
-  FaMoon,
-} from "react-icons/fa6";
+import { ArrowRight, Menu, Sparkles, X } from "lucide-react";
+import { IoIosSearch } from "react-icons/io";
+import { SunIcon } from "./icons/sun-icon";
+import { MoonIcon } from "./icons/moon-icon";
 import { useAuth } from "./auth-context";
 import { useTheme } from "./theme-context";
 
@@ -130,7 +125,7 @@ export function Header({
               placeholder="Search stories..."
               className="w-36 md:w-48 lg:w-56 bg-slate-100 dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full py-1.5 pl-8 pr-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-lime-500 dark:focus:border-lime-400 focus:ring-2 focus:ring-lime-100 dark:focus:ring-lime-500/20 transition-all"
             />
-            <FaMagnifyingGlass className="absolute left-2.5 top-2 text-slate-400 dark:text-slate-500 text-[11px]" />
+            <IoIosSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none" />
           </div>
 
           {/* Mobile Search Toggle Icon */}
@@ -141,7 +136,7 @@ export function Header({
             aria-label="Toggle mobile search"
             type="button"
           >
-            <FaMagnifyingGlass className="text-xs" />
+            <IoIosSearch className="text-base" />
           </button>
 
           {/* Desktop Theme Toggle Button */}
@@ -153,9 +148,9 @@ export function Header({
             type="button"
           >
             {isDark ? (
-              <FaSun className="text-xs text-amber-400" />
+              <SunIcon size={16} className="text-amber-400" />
             ) : (
-              <FaMoon className="text-xs text-slate-600" />
+              <MoonIcon size={15} className="text-slate-600" />
             )}
           </button>
 
@@ -166,7 +161,7 @@ export function Header({
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full lime-cta-btn text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 shrink-0"
               title="Admin Dashboard"
             >
-              <FaWandMagicSparkles className="text-xs" />
+              <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
               <span className="hidden sm:inline">Dashboard</span>
               <span className="sm:hidden">Admin</span>
             </Link>
@@ -180,7 +175,7 @@ export function Header({
             aria-label="Toggle mobile menu"
             type="button"
           >
-            {mobileMenuOpen ? <FaXmark className="text-sm" /> : <FaBars className="text-xs" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" strokeWidth={2} /> : <Menu className="w-4 h-4" strokeWidth={2} />}
           </button>
         </div>
       </header>
@@ -198,7 +193,7 @@ export function Header({
                 placeholder="Search stories..."
                 className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 pl-9 pr-3 text-base sm:text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-lime-500 dark:focus:border-lime-400"
               />
-              <FaMagnifyingGlass className="absolute left-3 top-3 text-slate-400 dark:text-slate-500 text-xs" />
+              <IoIosSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-base pointer-events-none" />
             </div>
           </div>
         </div>
@@ -215,7 +210,7 @@ export function Header({
                 className="p-2.5 rounded-xl hover:bg-lime-50 dark:hover:bg-slate-800 hover:text-lime-800 dark:hover:text-lime-400 transition flex items-center justify-between"
               >
                 <span>Home</span>
-                <FaArrowRight className="text-xs text-lime-700 dark:text-lime-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </Link>
               <button
                 onClick={() => handleNavClick("AI & Tech")}
@@ -223,7 +218,7 @@ export function Header({
                 type="button"
               >
                 <span>AI &amp; Tech</span>
-                <FaArrowRight className="text-xs text-lime-700 dark:text-lime-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </button>
               <button
                 onClick={() => handleNavClick("Education")}
@@ -231,7 +226,7 @@ export function Header({
                 type="button"
               >
                 <span>Education</span>
-                <FaArrowRight className="text-xs text-lime-700 dark:text-lime-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </button>
               <button
                 onClick={() => handleNavClick("Islam")}
@@ -239,7 +234,7 @@ export function Header({
                 type="button"
               >
                 <span>Islam</span>
-                <FaArrowRight className="text-xs text-lime-700 dark:text-lime-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </button>
               <button
                 onClick={() => handleNavClick("Narsingdi")}
@@ -247,7 +242,7 @@ export function Header({
                 type="button"
               >
                 <span>Narsingdi</span>
-                <FaArrowRight className="text-xs text-lime-700 dark:text-lime-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </button>
             </div>
 
@@ -260,9 +255,9 @@ export function Header({
                 type="button"
               >
                 {isDark ? (
-                  <FaSun className="text-amber-400 text-xs" />
+                  <SunIcon size={15} className="text-amber-400" />
                 ) : (
-                  <FaMoon className="text-slate-600 text-xs" />
+                  <MoonIcon size={14} className="text-slate-600" />
                 )}
                 <span>{isDark ? "Light" : "Dark"}</span>
               </button>
@@ -273,7 +268,7 @@ export function Header({
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex-1 py-2.5 rounded-full lime-cta-btn text-xs font-bold uppercase text-center flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <FaWandMagicSparkles />
+                  <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Open Admin Dashboard</span>
                 </Link>
               )}
