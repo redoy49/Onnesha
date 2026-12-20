@@ -8,10 +8,10 @@ import { Article } from "@/types/article";
 
 interface HeroBannerProps {
   featuredArticle: Article;
-  onReadArticle: (article: Article) => void;
+  onReadArticle?: (article: Article) => void;
 }
 
-export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) {
+export function HeroBanner({ featuredArticle }: HeroBannerProps) {
   return (
     <section id="heroSection" className="pt-6 sm:pt-8 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 text-left">
@@ -74,13 +74,14 @@ export function HeroBanner({ featuredArticle, onReadArticle }: HeroBannerProps) 
         {/* Single-line Tags Below Cover Image */}
         {featuredArticle.tags?.length > 0 && (
           <div className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {featuredArticle.tags.slice(0, 3).map((tag, i) => (
-              <span
+            {featuredArticle.tags.slice(0, 5).map((tag, i) => (
+              <Link
                 key={i}
-                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-normal font-mono whitespace-nowrap shrink-0"
+                href={`/?search=${encodeURIComponent(tag)}`}
+                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-300 hover:text-lime-800 dark:hover:text-lime-300 text-xs font-normal font-mono whitespace-nowrap shrink-0 transition"
               >
                 #{tag}
-              </span>
+              </Link>
             ))}
           </div>
         )}

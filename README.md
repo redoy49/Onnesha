@@ -80,6 +80,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ### Quality & Verification Checks
 ```bash
+# Lint
+pnpm lint
+
 # Typecheck
 pnpm typecheck
 
@@ -109,6 +112,9 @@ DATABASE_URL=postgresql://user:password@host/db?sslmode=require
 
 # 5. Canonical Site URL (no trailing slash)
 NEXT_PUBLIC_SITE_URL=https://onneshax.vercel.app
+
+# 6. Optional: Google Search Console verification token
+GOOGLE_SITE_VERIFICATION=your_google_verification_token
 ```
 
 > **Note**: Keep `ADMIN_SECRET`, `CRON_SECRET`, `GEMINI_API_KEY`, `TINYFISH_API_KEY`, and `DATABASE_URL` strictly server-side (never prefix them with `NEXT_PUBLIC_`). On Vercel, keep `CRON_SECRET` identical to your GitHub **Repository secret** `CRON_SECRET`.
@@ -153,7 +159,20 @@ Onnesha/
 
 ## 🚀 Future Improvements
 
-### Long-Running AI Pipeline (> 5 Minutes on Vercel Hobby)
+### 1. Content Growth & Internal Linking
+- Expand published articles across all four categories (**AI & Tech**, **Education**, **Islam**, **Narsingdi**) — currently only 2 articles are live in Neon Postgres (`AI & Tech`: 1, `Narsingdi`: 1, `Education`: 0, `Islam`: 0). Target **15–20+ quality articles** initially (and **10–15+ per category** over time) for stronger Google rankings and AdSense approval.
+- Add contextual **internal links** between related articles within each category to strengthen topical authority and reader session depth.
+
+### 2. Google Search Console Setup
+- Set `GOOGLE_SITE_VERIFICATION` in Vercel Environment Variables (the `<meta name="google-site-verification">` hook is already wired in `app/layout.tsx`).
+- Verify ownership in **Google Search Console** and submit both:
+  - `https://onneshax.vercel.app/sitemap.xml`
+  - `https://onneshax.vercel.app/rss.xml`
+
+### 3. Custom Domain
+- Connect a custom domain (e.g., `.com` / `.blog`) to replace the default `onneshax.vercel.app` subdomain for stronger brand trust, SEO consistency, and smoother AdSense approval.
+
+### 4. Long-Running AI Pipeline (> 5 Minutes on Vercel Hobby)
 Vercel's **Hobby** plan enforces a strict **`300s` (5-minute)** maximum duration per serverless function, while deep multi-page AI research runs can occasionally take **10–12 minutes**. Two free-tier options to eliminate timeout risk without changing the research depth:
 
 1. **Step-by-Step Pipeline (Recommended)**: Split the publishing flow into smaller, resumable stages (**Research → Write → Save**), keeping every individual request well under 5 minutes.

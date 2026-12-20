@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
-import { Clock, Play, Pause, RefreshCw, Zap, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Play, Pause, RefreshCw, Zap } from "lucide-react";
 
 interface NextPostCountdownProps {
   scheduleTime?: string; // "HH:MM" e.g. "09:00"
@@ -21,10 +21,8 @@ export function NextPostCountdown({
   timezone = "Asia/Dhaka",
   isEnabled = false,
   isExecuting = false,
-  lastRunAt = null,
   onRunNow,
   onToggleSchedule,
-  compact = false,
 }: NextPostCountdownProps) {
   const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
   const [nextScheduledDateStr, setNextScheduledDateStr] = useState<string>("");

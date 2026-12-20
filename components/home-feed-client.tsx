@@ -58,12 +58,17 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
     setArticles(initialArticles);
   }, [initialArticles]);
 
-  // Sync category from ?category= query param when arriving from sub-pages
+  // Sync category & search from ?category= / ?search= query params when arriving from sub-pages or tag links
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const catParam = new URLSearchParams(window.location.search).get("category");
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("category");
       if (catParam && ["All", "AI & Tech", "Education", "Islam", "Narsingdi", "Saved"].includes(catParam)) {
         setCurrentCategory(catParam as CategoryFilter);
+      }
+      const searchParam = params.get("search");
+      if (searchParam) {
+        setSearchQuery(searchParam);
       }
     }
   }, []);

@@ -17,6 +17,21 @@ export const metadata: Metadata = {
       "Partner with Onnesha for Narsingdi local sponsorships, display ads, and editorial inquiries.",
     url: "/contact",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Contact & Sponsorship | Onnesha",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Sponsorship | Onnesha",
+    description:
+      "Partner with Onnesha for Narsingdi local sponsorships, display ads, and editorial inquiries.",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -79,19 +94,19 @@ export default function ContactPage() {
                 <span>Direct Editorial &amp; Ad Desk</span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                গেস্ট পোস্ট, বিজ্ঞাপন, বা যেকোনো পরামর্শের জন্য সরাসরি ইমেইল করুন অথবা আমাদের About পেজ ভিজিট করুন।
+                গেস্ট পোস্ট, বিজ্ঞাপন, স্পন্সরশিপ বা যেকোনো পরামর্শের জন্য নিচের মেসেজ ফর্মটি পূরণ করুন — আপনার বার্তা সরাসরি আমাদের editorial dashboard-এ পৌঁছাবে।
               </p>
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200">
-                Email: <span className="font-medium">contact@onnesha.blog</span>
+              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                Typical response time: <span className="font-mono text-slate-800 dark:text-slate-100">24–48 hours</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="mailto:contact@onnesha.blog?subject=Onnesha%20Sponsorship%20Inquiry"
+                href="#inquiry"
                 className="px-5 py-2.5 rounded-full lime-cta-btn text-xs font-normal"
               >
-                Send Sponsorship Email
+                Send a Message
               </a>
               <Link
                 href="/about"
@@ -103,7 +118,9 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <ContactInquiryForm />
+        <div id="inquiry">
+          <ContactInquiryForm />
+        </div>
       </main>
     </div>
   );

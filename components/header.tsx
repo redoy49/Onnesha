@@ -85,34 +85,54 @@ export function Header({
           <Link href="/" onClick={() => handleNavClick("All")} className="hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
             Home
           </Link>
-          <button
-            onClick={() => handleNavClick("AI & Tech")}
+          <Link
+            href="/category/ai-tech"
+            onClick={(e) => {
+              if (onCategorySelect) {
+                e.preventDefault();
+                handleNavClick("AI & Tech");
+              }
+            }}
             className="hover:text-lime-700 dark:hover:text-lime-400 transition-colors font-normal"
-            type="button"
           >
             AI &amp; Tech
-          </button>
-          <button
-            onClick={() => handleNavClick("Education")}
+          </Link>
+          <Link
+            href="/category/education"
+            onClick={(e) => {
+              if (onCategorySelect) {
+                e.preventDefault();
+                handleNavClick("Education");
+              }
+            }}
             className="hover:text-lime-700 dark:hover:text-lime-400 transition-colors font-normal"
-            type="button"
           >
             Education
-          </button>
-          <button
-            onClick={() => handleNavClick("Islam")}
+          </Link>
+          <Link
+            href="/category/islam"
+            onClick={(e) => {
+              if (onCategorySelect) {
+                e.preventDefault();
+                handleNavClick("Islam");
+              }
+            }}
             className="hover:text-lime-700 dark:hover:text-lime-400 transition-colors font-normal"
-            type="button"
           >
             Islam
-          </button>
-          <button
-            onClick={() => handleNavClick("Narsingdi")}
+          </Link>
+          <Link
+            href="/category/narsingdi"
+            onClick={(e) => {
+              if (onCategorySelect) {
+                e.preventDefault();
+                handleNavClick("Narsingdi");
+              }
+            }}
             className="hover:text-lime-700 dark:hover:text-lime-400 transition-colors font-normal"
-            type="button"
           >
             Narsingdi
-          </button>
+          </Link>
         </nav>
 
         {/* Right Actions */}
@@ -226,38 +246,66 @@ export function Header({
                 <span>Home</span>
                 <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
               </Link>
-              <button
-                onClick={() => handleNavClick("AI & Tech")}
+              <Link
+                href="/category/ai-tech"
+                onClick={(e) => {
+                  if (onCategorySelect) {
+                    e.preventDefault();
+                    handleNavClick("AI & Tech");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
                 className="p-2.5 rounded-xl hover:bg-lime-50 dark:hover:bg-slate-800 hover:text-lime-800 dark:hover:text-lime-400 transition flex items-center justify-between text-left"
-                type="button"
               >
                 <span>AI &amp; Tech</span>
                 <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-              </button>
-              <button
-                onClick={() => handleNavClick("Education")}
+              </Link>
+              <Link
+                href="/category/education"
+                onClick={(e) => {
+                  if (onCategorySelect) {
+                    e.preventDefault();
+                    handleNavClick("Education");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
                 className="p-2.5 rounded-xl hover:bg-lime-50 dark:hover:bg-slate-800 hover:text-lime-800 dark:hover:text-lime-400 transition flex items-center justify-between text-left"
-                type="button"
               >
                 <span>Education</span>
                 <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-              </button>
-              <button
-                onClick={() => handleNavClick("Islam")}
+              </Link>
+              <Link
+                href="/category/islam"
+                onClick={(e) => {
+                  if (onCategorySelect) {
+                    e.preventDefault();
+                    handleNavClick("Islam");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
                 className="p-2.5 rounded-xl hover:bg-lime-50 dark:hover:bg-slate-800 hover:text-lime-800 dark:hover:text-lime-400 transition flex items-center justify-between text-left"
-                type="button"
               >
                 <span>Islam</span>
                 <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-              </button>
-              <button
-                onClick={() => handleNavClick("Narsingdi")}
+              </Link>
+              <Link
+                href="/category/narsingdi"
+                onClick={(e) => {
+                  if (onCategorySelect) {
+                    e.preventDefault();
+                    handleNavClick("Narsingdi");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
                 className="p-2.5 rounded-xl hover:bg-lime-50 dark:hover:bg-slate-800 hover:text-lime-800 dark:hover:text-lime-400 transition flex items-center justify-between text-left"
-                type="button"
               >
                 <span>Narsingdi</span>
                 <ArrowRight className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-              </button>
+              </Link>
             </div>
 
             {isAdmin && (

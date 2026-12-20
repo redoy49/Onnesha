@@ -16,6 +16,21 @@ export const metadata: Metadata = {
       "Privacy Policy for Onnesha covering cookies, Google AdSense advertising disclosures, and data protection.",
     url: "/privacy",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Privacy Policy | Onnesha",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Onnesha",
+    description:
+      "Privacy Policy for Onnesha covering cookies, Google AdSense advertising disclosures, and data protection.",
+    images: ["/opengraph-image"],
   },
 };
 

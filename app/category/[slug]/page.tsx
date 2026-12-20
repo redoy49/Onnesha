@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
-import { ArticleCard } from "@/components/article-card";
 import { CATEGORY_LIST, getCategoryBySlug } from "@/lib/categories";
 import { getCachedArticleSummaries } from "@/lib/db/articles-store";
 import { ArrowLeft, Layers } from "lucide-react";
@@ -35,17 +34,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: cat.keywords,
     alternates: {
       canonical: `/category/${cat.slug}`,
+      types: {
+        "application/rss+xml": "/rss.xml",
+      },
     },
     openGraph: {
       title: `${cat.title} | Onnesha`,
       description: cat.description,
       url: `/category/${cat.slug}`,
       type: "website",
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${cat.title} | Onnesha`,
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${cat.title} | Onnesha`,
       description: cat.description,
+      images: ["/opengraph-image"],
     },
   };
 }

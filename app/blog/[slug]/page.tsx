@@ -5,6 +5,35 @@ import { getAllArticles, getArticleBySlug } from "@/lib/db/articles-store";
 import { Header } from "@/components/header";
 import { ArticleReader } from "@/components/article-reader";
 import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/auth";
+import { CATEGORY_LIST } from "@/lib/categories";
+
+function toIsoDate(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  const hasTz = /[zZ]|[+-]\d{2}:?\d{2}$/.test(trimmed);
+  const ms = Date.parse(hasTz ? trimmed : `${trimmed} UTC`);
+  const fallbackMs = Number.isNaN(ms) ? Date.parse(trimmed) : ms;
+  if (Number.isNaN(fallbackMs)) return undefined;
+  return new Date(fallbackMs).toISOString();
+}
+
+function resolveOgImageUrl(raw: string | undefined, baseUrl: string): string {
+  if (!raw || raw.startsWith("data:")) return `${baseUrl}/opengraph-image`;
+  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+  return `${baseUrl}${raw.startsWith("/") ? "" : "/"}${raw}`;
+}
+
+function detectArticleLanguage(title: string, excerpt?: string): "bn-BD" | "en-US" {
+  return /[\u0980-\u09FF]/.test(`${title} ${excerpt || ""}`) ? "bn-BD" : "en-US";
+}
+
+function getCategorySlug(categoryName: string): string | undefined {
+  return CATEGORY_LIST.find(
+    (c) =>
+      c.name.toLowerCase() === categoryName.toLowerCase() ||
+      c.matchCategories.some((m) => m.toLowerCase() === categoryName.toLowerCase())
+  )?.slug;
+}
 
 async function isServerAdmin(): Promise<boolean> {
   const cookieStore = await cookies();
@@ -33,29 +62,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .trim()
     .replace(/\/+$/, "");
   const canonicalUrl = `${baseUrl}/blog/${encodeURIComponent(article.slug)}`;
+  const ogImageUrl = resolveOgImageUrl(article.coverImage, baseUrl);
+  const isoPublished = toIsoDate(article.date);
+  const lang = detectArticleLanguage(article.title, article.excerpt);
 
   return {
     title: article.title,
     description: article.metaDescription || article.excerpt,
     keywords: article.tags,
-    authors: [{ name: article.author }],
+    authors: [{ name: article.author, url: `${baseUrl}/about` }],
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "application/rss+xml": `${baseUrl}/rss.xml`,
+      },
     },
     openGraph: {
       title: article.title,
       description: article.metaDescription || article.excerpt,
-      images: [{ url: article.coverImage, alt: article.title }],
+      url: canonicalUrl,
+      siteName: "Onnesha",
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: article.title }],
       type: "article",
-      publishedTime: article.date,
+      ...(isoPublished ? { publishedTime: isoPublished, modifiedTime: isoPublished } : {}),
       authors: [article.author],
-      locale: "bn_BD",
+      section: article.category,
+      tags: article.tags,
+      locale: lang === "bn-BD" ? "bn_BD" : "en_US",
+      alternateLocale: [lang === "bn-BD" ? "en_US" : "bn_BD"],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.metaDescription || article.excerpt,
-      images: [article.coverImage],
+      images: [ogImageUrl],
     },
   };
 }
@@ -72,23 +112,33 @@ export default async function BlogPostPage({ params }: Props) {
   const allArticles = await getAllArticles();
   const relatedArticles = allArticles
     .filter((a) => a.slug !== slug && a.status !== "draft")
-    .sort((a, b) => (a.category === article.category ? -1 : 1))
+    .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
     .slice(0, 2);
 
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://onneshax.vercel.app")
     .trim()
     .replace(/\/+$/, "");
   const articleUrl = `${baseUrl}/blog/${encodeURIComponent(article.slug)}`;
+  const ogImageUrl = resolveOgImageUrl(article.coverImage, baseUrl);
+  const isoPublished = toIsoDate(article.date);
+  const lang = detectArticleLanguage(article.title, article.excerpt);
+  const catSlug = getCategorySlug(article.category);
+  const categoryUrl = catSlug
+    ? `${baseUrl}/category/${catSlug}`
+    : `${baseUrl}/?category=${encodeURIComponent(article.category)}`;
+  const authorImageUrl =
+    article.authorAvatar && !article.authorAvatar.startsWith("data:")
+      ? resolveOgImageUrl(article.authorAvatar, baseUrl)
+      : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": article.category === "AI & Tech" || article.category === "Coding & Tech" ? "TechArticle" : "BlogPosting",
     headline: article.title,
     description: article.metaDescription || article.excerpt,
-    image: [article.coverImage],
-    datePublished: article.date,
-    dateModified: article.date,
-    inLanguage: "bn-BD",
+    image: [ogImageUrl],
+    ...(isoPublished ? { datePublished: isoPublished, dateModified: isoPublished } : {}),
+    inLanguage: lang,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
@@ -96,6 +146,8 @@ export default async function BlogPostPage({ params }: Props) {
     author: {
       "@type": "Person",
       name: article.author,
+      url: `${baseUrl}/about`,
+      ...(authorImageUrl ? { image: authorImageUrl } : {}),
     },
     publisher: {
       "@type": "Organization",
@@ -125,7 +177,7 @@ export default async function BlogPostPage({ params }: Props) {
         "@type": "ListItem",
         "position": 2,
         name: article.category,
-        item: `${baseUrl}/?category=${encodeURIComponent(article.category)}`,
+        item: categoryUrl,
       },
       {
         "@type": "ListItem",

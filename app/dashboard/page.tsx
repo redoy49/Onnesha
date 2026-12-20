@@ -60,7 +60,7 @@ export default function AdminDashboardPage() {
   const [isSavingConfig, setIsSavingConfig] = useState(false);
   const isTogglingSchedulerRef = useRef(false);
   const [customTestTopic, setCustomTestTopic] = useState("২০২৬ সালে সেরা ৫টি প্রোগ্রামিং ল্যাঙ্গুয়েজ ও প্রডাকশন আর্কিটেকচার");
-  const [testAsDraft, setTestAsDraft] = useState(true);
+  const [testAsDraft] = useState(true);
   const [selectedEngine, setSelectedEngine] = useState<AiProviderKey>("gemini");
   const [editingArticle, setEditingArticle] = useState<Article | null>(null);
   const [lastBrainDecision, setLastBrainDecision] = useState<{

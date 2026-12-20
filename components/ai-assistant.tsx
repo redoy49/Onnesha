@@ -26,13 +26,11 @@ export function AiAssistant({
 }: AiAssistantProps) {
   const { showToast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [activeAction, setActiveAction] = useState<AiAction | null>(null);
   const [suggestedTitles, setSuggestedTitles] = useState<string[]>([]);
   const [aiMessage, setAiMessage] = useState<string>("");
 
   const runAiAction = async (action: AiAction) => {
     setIsLoading(true);
-    setActiveAction(action);
     setAiMessage("");
 
     try {

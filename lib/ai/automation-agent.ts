@@ -9,12 +9,11 @@ import { applyDeterministicHumanizer } from "./humanizer";
 import { runAdversarialCriticReview } from "./critic-agent";
 import { generateSocialDistribution } from "./social-curator";
 import {
-  extractJsonFromOutput,
   planEditorialArchitecture,
   writeBespokeFormattedArticle,
   selfCritiqueAndRefineBrain,
 } from "./editorial-brain-agent";
-import { clampTitleSafely, enforceTitleLengthWithAI, TITLE_MAX_CHARS, TITLE_MIN_CHARS } from "./title-utils";
+import { clampTitleSafely, enforceTitleLengthWithAI } from "./title-utils";
 
 // Curated Unsplash images for technical themes
 const COVER_IMAGE_POOL = [
@@ -107,7 +106,6 @@ export async function runAutomatedPublishingPipeline(
   try {
     const existingArticles = await getAllArticles();
     const existingTitles = existingArticles.map((a) => a.title);
-    const existingSlugs = existingArticles.map((a) => a.slug);
 
     const resolvedEngine = resolveAnyAvailableProvider(config.preferredEngine, customApiKey);
 
@@ -543,12 +541,6 @@ function generateSmartBanglaLongFormArticle(
         বিষয়ে বিস্তারিত জেনেছিলাম। আধুনিক ওয়েব ইঞ্জিনিয়ারিংয়ে ট্রান্সপোর্ট লেয়ার থেকে কম্পিউট প্রমিটিভস আলাদা রাখা অত্যন্ত গুরুত্বপূর্ণ।
        </p>`
     : "";
-
-  const sourcesList = research.sources
-    .map(
-      (s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-lime-700 underline font-medium hover:text-lime-800">${s.title}</a> — <span class="text-xs font-mono text-slate-500">${new URL(s.url.startsWith("http") ? s.url : "https://" + s.url).hostname}</span></li>`
-    )
-    .join("");
 
   const body = isMotionGraphics ? `
 <div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-lg sm:text-xl font-medium leading-relaxed">
@@ -993,12 +985,6 @@ function generateSmartLongFormArticle(
         decoupling compute primitives from transport layers remains the cornerstone of resilient software.
        </p>`
     : "";
-
-  const sourcesList = research.sources
-    .map(
-      (s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-lime-700 underline font-medium hover:text-lime-800">${s.title}</a> — <span class="text-xs font-mono text-slate-500">${new URL(s.url.startsWith("http") ? s.url : "https://" + s.url).hostname}</span></li>`
-    )
-    .join("");
 
   const body = `
 <div class="my-6 p-5 sm:p-6 rounded-2xl bg-lime-50 border-l-4 border-lime-500 shadow-sm text-slate-800 text-lg sm:text-xl font-medium leading-relaxed">

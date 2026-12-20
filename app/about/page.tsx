@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Header } from "@/components/header";
 import { defaultAuthor } from "@/lib/data/articles";
 import { Zap } from "lucide-react";
-import { FaDribbble, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: "About Onnesha & Author Editorial Profile",
@@ -18,12 +17,21 @@ export const metadata: Metadata = {
       "Learn about the mission, editorial focus, and design system behind Onnesha.",
     url: "/about",
     type: "profile",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "About Onnesha",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "About Onnesha & Author Editorial Profile",
     description:
       "Learn about the mission, editorial focus, and design system behind Onnesha.",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -58,33 +66,6 @@ export default function AboutPage() {
           <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed pt-4 border-t border-slate-100 dark:border-slate-800">
             {defaultAuthor.bio}
           </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
-            >
-              <FaXTwitter /> <span>Twitter</span>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
-            >
-              <FaLinkedinIn /> <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://dribbble.com"
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-800 dark:hover:text-slate-100 hover:border-lime-400 hover:bg-lime-50/50 dark:hover:bg-slate-700/80 transition flex items-center gap-2 shadow-sm"
-            >
-              <FaDribbble /> <span>Dribbble</span>
-            </a>
-          </div>
         </div>
 
         {/* Editorial Mission */}

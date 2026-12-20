@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { DashboardHorizontalLineIcon } from "./icons/dashboard-icon";
-import { FaDribbble, FaXTwitter, FaLinkedinIn, FaInstagram } from "react-icons/fa6";
 import { useAuth } from "./auth-context";
 
 export function Footer() {
@@ -30,55 +29,13 @@ export function Footer() {
                 ONNESHA
               </span>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
-                AI-Powered Personal Tech Blog & Systems Architecture
+                AI &amp; Tech, Education, Islam &amp; Narsingdi
               </p>
             </div>
           </div>
 
-          {/* Social Icons */}
-          <div className="flex items-center gap-3">
-            <a
-              href="https://dribbble.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition shadow-sm"
-              title="Dribbble"
-            >
-              <FaDribbble className="text-sm" />
-            </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition shadow-sm"
-              title="X Social Network"
-            >
-              <FaXTwitter className="text-sm" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition shadow-sm"
-              title="LinkedIn"
-            >
-              <FaLinkedinIn className="text-sm" />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-lime-400 dark:hover:bg-lime-400 hover:text-slate-800 dark:hover:text-slate-800 hover:border-lime-400 dark:hover:border-lime-400 transition shadow-sm"
-              title="Instagram"
-            >
-              <FaInstagram className="text-sm" />
-            </a>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-6 border-t border-slate-200 dark:border-slate-800/70 gap-4">
-          <p>© {new Date().getFullYear()} Onnesha. All rights reserved. High-Contrast Personal Tech Blog.</p>
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+          {/* Primary Footer Navigation */}
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs text-slate-600 dark:text-slate-300">
             <Link href="/" className="hover:text-lime-700 dark:hover:text-lime-400 transition">
               Home
             </Link>
@@ -98,6 +55,13 @@ export function Footer() {
               </Link>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-6 border-t border-slate-200 dark:border-slate-800/70 gap-4">
+          <p>© {new Date().getFullYear()} Onnesha. All rights reserved.</p>
+          <p className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+            Bangla &amp; English Editorial Publication
+          </p>
         </div>
       </div>
     </footer>

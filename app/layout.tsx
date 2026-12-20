@@ -50,18 +50,31 @@ export const metadata: Metadata = {
     "Explore insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi — curated and published on Onnesha.",
   keywords: [
     "Onnesha",
-    "AI & Tech",
-    "Education",
-    "Islam",
-    "Narsingdi",
-    "Bangla Blog",
-    "Tech Blog Bangladesh",
-    "Next.js",
+    "Bangla Tech Blog",
+    "AI & Tech Bangladesh",
+    "Next.js Tutorial Bangla",
+    "Education Guide Bangladesh",
+    "HSC Study Tips",
+    "Islamic Articles Bangla",
+    "Narsingdi Guide",
+    "Narsingdi History",
+    "Narsingdi Top Colleges",
+    "বাংলা ব্লগ",
+    "এআই ও প্রযুক্তি",
+    "শিক্ষা গাইড",
+    "ইসলামিক আর্টিকেল",
+    "নরসিংদী",
   ],
-  authors: [{ name: "Onnesha Editorial" }],
+  authors: [{ name: "Sumaiya Farin", url: `${siteUrl}/about` }],
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${siteUrl}/rss.xml`,
+    },
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -86,13 +99,14 @@ export const metadata: Metadata = {
     siteName: "Onnesha",
     images: [
       {
-        url: "/onnesha_logo.png",
-        width: 800,
-        height: 800,
-        alt: "Onnesha Editorial Publication",
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Onnesha — AI & Tech, Education, Islam & Narsingdi",
       },
     ],
     locale: "bn_BD",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
@@ -100,7 +114,7 @@ export const metadata: Metadata = {
     title: "Onnesha — AI & Tech, Education, Islam & Narsingdi",
     description:
       "Insightful Bangla and English stories on AI & Tech, Education, Islam, and Narsingdi.",
-    images: ["/onnesha_logo.png"],
+    images: ["/opengraph-image"],
   },
 };
 

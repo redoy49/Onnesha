@@ -393,19 +393,20 @@ export function ArticleReader({
 
   // Companion Sticky Bar (Floating action bar for reader: sticky on mobile for effortless back navigation, static on desktop)
   const stickyBar = (
-    <div className="sticky top-2.5 z-40 lg:static rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between shadow-sm border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl w-full">
+    <div className="sticky top-2.5 z-40 lg:static rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-sm border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl w-full">
       {/* Back Button */}
       <button
         onClick={handleBack}
-        className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-lime-700 dark:hover:text-lime-400 transition-colors shrink-0"
+        className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-lime-700 dark:hover:text-lime-400 transition-colors shrink-0 whitespace-nowrap"
         type="button"
       >
-        <ArrowLeft className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" strokeWidth={2} />
-        <span className="inline font-medium">Back to stories</span>
+        <ArrowLeft className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" strokeWidth={2} />
+        <span className="sm:hidden">Back</span>
+        <span className="hidden sm:inline">Back to stories</span>
       </button>
 
       {/* Action Controls */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
         {/* Applause Clap Button */}
         <button
           onClick={handleClap}
@@ -458,10 +459,10 @@ export function ArticleReader({
 
         {/* Admin Inline Edit Controls (ClickUp-style live editor toggle) */}
         {isAdmin && !isModal && (
-          <div className="flex items-center gap-1.5 mr-1">
+          <div className="flex items-center gap-1.5 shrink-0">
             {isEditingInline ? (
               <>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700 text-[11px] font-medium">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700 text-[11px] font-medium whitespace-nowrap">
                   <span className="w-2 h-2 rounded-full bg-lime-600 animate-pulse" />
                   <span>Editing Inline</span>
                 </span>
@@ -469,24 +470,25 @@ export function ArticleReader({
                   type="button"
                   disabled={isSavingInline}
                   onClick={handleSaveInlineEdits}
-                  className="px-3.5 py-1.5 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal flex items-center gap-1.5 shadow-sm"
+                  className="px-2.5 sm:px-3.5 py-1.5 rounded-full lime-cta-btn disabled:opacity-50 text-xs font-normal flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0"
                 >
                   {isSavingInline ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
-                      <span>Saving...</span>
+                      <span className="hidden sm:inline">Saving...</span>
                     </>
                   ) : (
                     <>
                       <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
-                      <span>Save Changes</span>
+                      <span className="sm:hidden">Save</span>
+                      <span className="hidden sm:inline">Save Changes</span>
                     </>
                   )}
                 </button>
                 <button
                   type="button"
                   onClick={handleCancelInlineEdits}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap shrink-0"
                 >
                   Cancel
                 </button>
@@ -495,11 +497,12 @@ export function ArticleReader({
               <button
                 type="button"
                 onClick={() => setIsEditingInline(true)}
-                className="px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 shadow-sm transition"
+                className="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 shadow-sm transition whitespace-nowrap shrink-0"
                 title="Edit post, cover image, and blocks inline"
+                aria-label="Edit Inline"
               >
-                <SquarePen className="w-3.5 h-3.5" strokeWidth={1.8} />
-                <span>Edit Inline</span>
+                <SquarePen className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
+                <span className="hidden sm:inline">Edit Inline</span>
               </button>
             )}
           </div>
@@ -690,13 +693,14 @@ export function ArticleReader({
         {/* Single-line Tags Below Cover Image */}
         {liveArticle.tags?.length > 0 && (
           <div className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {liveArticle.tags.slice(0, 3).map((tag, i) => (
-              <span
+            {liveArticle.tags.slice(0, 5).map((tag, i) => (
+              <Link
                 key={i}
-                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-normal font-mono whitespace-nowrap shrink-0"
+                href={`/?search=${encodeURIComponent(tag)}`}
+                className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 text-slate-700 dark:text-slate-300 hover:text-lime-800 dark:hover:text-lime-300 text-xs font-normal font-mono whitespace-nowrap shrink-0 transition"
               >
                 #{tag}
-              </span>
+              </Link>
             ))}
           </div>
         )}
@@ -854,12 +858,13 @@ export function ArticleReader({
         </span>
         <div className="flex flex-wrap gap-2">
           {article.tags.map((tag, i) => (
-            <span
+            <Link
               key={i}
-              className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50 dark:hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 font-mono shadow-sm transition cursor-default"
+              href={`/?search=${encodeURIComponent(tag)}`}
+              className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50 dark:hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 hover:text-lime-800 dark:hover:text-lime-300 font-mono shadow-sm transition"
             >
               #{tag}
-            </span>
+            </Link>
           ))}
         </div>
       </div>
