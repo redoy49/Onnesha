@@ -18,7 +18,7 @@ export function HeroBanner({ featuredArticle }: HeroBannerProps) {
         <div className="max-w-3xl space-y-2.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-500/15 border border-lime-300 dark:border-lime-500/40 text-lime-900 dark:text-lime-300 text-xs font-medium uppercase tracking-wider shadow-sm">
             <span className="w-2 h-2 rounded-full bg-lime-600 dark:bg-lime-400 animate-pulse"></span>
-            FEATURED TECH DISPATCH
+            Featured · {featuredArticle.category}
           </div>
           <Link href={`/blog/${featuredArticle.slug}`} className="block">
             <h1 className="hero-title font-semibold font-serif text-2xl sm:text-3xl lg:text-[2.75rem] leading-[1.15] text-slate-800 dark:text-slate-100 tracking-tight cursor-pointer hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
@@ -38,7 +38,7 @@ export function HeroBanner({ featuredArticle }: HeroBannerProps) {
             alt={featuredArticle.author}
           />
           <div className="text-xs space-y-0.5">
-            <p className="text-slate-500 dark:text-slate-400 font-mono">Editorial Dispatch • {featuredArticle.readTime}</p>
+            <p className="text-slate-500 dark:text-slate-400 font-mono">{featuredArticle.readTime}</p>
             <p className="font-medium text-slate-800 dark:text-slate-200">
               By {featuredArticle.author} • {featuredArticle.date}
             </p>

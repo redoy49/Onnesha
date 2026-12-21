@@ -1,20 +1,21 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { defaultAuthor } from "@/lib/data/articles";
-import { Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Onnesha & Author Editorial Profile",
   description:
-    "Learn about the mission, editorial focus (AI & Tech, Education, Islam, Narsingdi), and design system behind Onnesha.",
+    "Learn about the mission and editorial focus (AI & Tech, Education, Islam, Narsingdi) behind Onnesha.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Onnesha & Author Editorial Profile",
     description:
-      "Learn about the mission, editorial focus, and design system behind Onnesha.",
+      "Learn about the mission and editorial focus behind Onnesha.",
     url: "/about",
     type: "profile",
     images: [
@@ -30,20 +31,43 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Onnesha & Author Editorial Profile",
     description:
-      "Learn about the mission, editorial focus, and design system behind Onnesha.",
+      "Learn about the mission and editorial focus behind Onnesha.",
     images: ["/opengraph-image"],
   },
 };
 
+const PILLARS = [
+  {
+    slug: "ai-tech",
+    title: "AI & Tech",
+    desc: "Practical guides on AI tools, web engineering, and modern developer workflows.",
+  },
+  {
+    slug: "education",
+    title: "Education",
+    desc: "Study tips, exam preparation, and career direction for students.",
+  },
+  {
+    slug: "islam",
+    title: "Islam",
+    desc: "Everyday spiritual reflections, Seerah lessons, and mindful living.",
+  },
+  {
+    slug: "narsingdi",
+    title: "Narsingdi",
+    desc: "Local guides, top colleges, heritage, and community stories from Narsingdi.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-surface-canvas dark:bg-slate-950 text-slate-800 dark:text-slate-100">
       <Header />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-10 text-left">
-        {/* Author Bio Header Card */}
-        <div className="card-pastel-primary rounded-2xl p-8 sm:p-10 space-y-6 relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row items-center gap-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-6 text-left flex-1">
+        {/* Clean Author + Mission Card */}
+        <section className="card-pastel-primary rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-center sm:items-start gap-5 text-center sm:text-left">
             <Image
               src={defaultAuthor.avatar}
               width={112}
@@ -52,69 +76,59 @@ export default function AboutPage() {
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-lime-400 shadow-sm shrink-0"
               alt={defaultAuthor.name}
             />
-            <div className="space-y-2 text-center sm:text-left">
-              <span className="px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 text-xs font-mono font-medium uppercase shadow-sm">
-                AUTHOR & RESEARCHER
-              </span>
-              <h1 className="font-semibold text-3xl sm:text-4xl text-slate-800 dark:text-slate-100 tracking-tight">
+            <div className="space-y-1">
+              <h1 className="font-semibold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 tracking-tight">
                 {defaultAuthor.name}
               </h1>
-              <p className="text-sm font-mono text-lime-800 dark:text-lime-400 font-medium">{defaultAuthor.role}</p>
+              <p className="text-sm text-lime-800 dark:text-lime-400 font-medium">
+                {defaultAuthor.role}
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2 max-w-md">
+                {defaultAuthor.bio}
+              </p>
             </div>
           </div>
 
-          <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed pt-4 border-t border-slate-100 dark:border-slate-800">
-            {defaultAuthor.bio}
-          </p>
-        </div>
-
-        {/* Editorial Mission */}
-        <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-medium uppercase tracking-wider shadow-sm">
-            <Zap className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-            THE ONNESHA MANIFESTO
-          </div>
-
-          <h2 className="font-semibold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 tracking-tight">
-            Bridging AI Augmentation, Modern 60-30-10 Design, and Systems Architecture
-          </h2>
-
-          <div className="prose max-w-none text-slate-700 dark:text-slate-300 text-base leading-relaxed space-y-4">
-            <p>
-              Onnesha was born out of a desire to create a digital editorial experience that marries
-              refined aesthetics with uncompromising web engineering performance.
+          <div className="lg:col-span-7 lg:border-l lg:border-slate-200/80 dark:lg:border-slate-800 lg:pl-8 space-y-3">
+            <h2 className="font-semibold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 tracking-tight">
+              Thoughtful Bangla &amp; English Writing
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              Onnesha publishes clear, practical, and well-researched stories for curious readers in Bangladesh and beyond.
+              Every piece is written to stay easy to read across desktop and mobile, in both light and dark modes.
             </p>
-            <p>
-              By embracing the 60-30-10 design system with crisp neutral canvas, frosted cards, and signature electric lime focal accents (#D1FE17),
-              readers experience optimal optic contrast while engaging with technical deep dives,
-              autonomous AI research, and production systems architecture blueprints.
+            <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">
+              Bilingual typography powered by Roboto (English) and SolaimanLipi (Bangla).
             </p>
           </div>
         </section>
 
-        {/* Tech Stack Specs */}
-        <section className="card-pastel-support rounded-2xl p-8 space-y-6">
-          <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
-            Platform Architecture & Multi-Model AI Engine
-          </h3>
+        {/* Four Core Pillars (Clickable SEO Category Links) */}
+        <section className="card-pastel-support rounded-2xl p-6 sm:p-8 space-y-5">
+          <h2 className="font-semibold text-lg sm:text-xl text-slate-800 dark:text-slate-100 tracking-tight">
+            What We Cover
+          </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Framework</span>
-              <p className="text-slate-800 dark:text-slate-100 font-medium">Next.js 16 (App Router) + React 19</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Styling & Design Tokens</span>
-              <p className="text-slate-800 dark:text-slate-100 font-medium">Tailwind CSS + 60-30-10 Electric Lime</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Typography</span>
-              <p className="text-slate-800 dark:text-slate-100 font-medium">SolaimanLipi (Self-Hosted Local Font)</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 space-y-1">
-              <span className="font-mono text-lime-800 dark:text-lime-400 font-medium">Role Access & Security</span>
-              <p className="text-slate-800 dark:text-slate-100 font-medium">Admin-Gated AI Publishing / Read-Only Readers</p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PILLARS.map((pillar) => (
+              <Link
+                key={pillar.slug}
+                href={`/category/${pillar.slug}`}
+                className="group p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-lime-400 dark:hover:border-lime-500 transition flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1.5">
+                  <div className="text-sm font-medium text-slate-800 dark:text-slate-100 group-hover:text-lime-700 dark:group-hover:text-lime-400 transition">
+                    {pillar.title}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {pillar.desc}
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-lime-700 dark:text-lime-400 inline-flex items-center gap-1">
+                  Explore <ArrowRight className="w-3 h-3" strokeWidth={2} />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
       </main>

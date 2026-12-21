@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Article, CategoryFilter, LayoutMode } from "@/types/article";
 import { Header } from "@/components/header";
 import { HeroBanner } from "@/components/hero-banner";
-import { FilterSidebar } from "@/components/filter-sidebar";
+import { GoogleAdBanner } from "@/components/google-ad-banner";
 import { CategoryPills } from "@/components/category-pills";
 import { ArticleCard } from "@/components/article-card";
 import { WriteModal } from "@/components/write-modal";
@@ -51,7 +51,6 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
   const [currentCategory, setCurrentCategory] = useState<CategoryFilter>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedQuickTags, setSelectedQuickTags] = useState<string[]>([]);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>("list");
 
   useEffect(() => {
@@ -132,14 +131,9 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
         if (!matches) return false;
       }
 
-      if (selectedQuickTags.length > 0 && currentCategory === "All") {
-        const hasTag = post.tags.some((tag) => selectedQuickTags.includes(tag));
-        if (!hasTag) return false;
-      }
-
       return true;
     });
-  }, [articles, currentCategory, searchQuery, selectedQuickTags, isAdmin]);
+  }, [articles, currentCategory, searchQuery, isAdmin]);
 
   const bookmarkCount = useMemo(() => {
     return articles.filter((a) => a.bookmarked).length;
@@ -164,14 +158,6 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
       return a;
     });
     saveArticles(updated);
-  };
-
-  const handleToggleTag = (tag: string) => {
-    if (selectedQuickTags.includes(tag)) {
-      setSelectedQuickTags(selectedQuickTags.filter((t) => t !== tag));
-    } else {
-      setSelectedQuickTags([...selectedQuickTags, tag]);
-    }
   };
 
   const handlePublishArticle = async (newPost: Article) => {
@@ -205,7 +191,6 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
   const handleResetFilters = () => {
     setCurrentCategory("All");
     setSearchQuery("");
-    setSelectedQuickTags([]);
     showToast("Reset all filters");
   };
 
@@ -232,10 +217,9 @@ export function HomeFeedClient({ initialArticles }: HomeFeedClientProps) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <FilterSidebar
-            selectedTags={selectedQuickTags}
-            onToggleTag={handleToggleTag}
-          />
+          <div className="lg:col-span-3 lg:self-start lg:sticky lg:top-24">
+            <GoogleAdBanner slotId="onnesha-home-sidebar" />
+          </div>
 
           <div className="lg:col-span-9 space-y-6">
             <CategoryPills

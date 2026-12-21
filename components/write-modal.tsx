@@ -102,7 +102,7 @@ export function WriteModal({ onPublishArticle }: WriteModalProps) {
         <div className="p-3.5 rounded-2xl bg-lime-50 dark:bg-lime-950/40 border border-lime-300 dark:border-lime-800/70 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-medium">
             <Sparkles className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
-            <span>Generate complete posts with ChatGPT, Claude, Gemini, Grok, Kimi, & DeepSeek</span>
+            <span>Generate and manage articles from the Dashboard</span>
           </div>
           <Link
             href="/dashboard"

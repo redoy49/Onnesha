@@ -62,7 +62,7 @@ export function AdminLoginModal() {
                 <span>AUTHENTICATED AS ADMIN</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                You have full access to generate, write, and publish blogs using ChatGPT, Claude, Gemini, Grok, Kimi, and DeepSeek.
+                You have full access to manage, write, and publish articles on Onnesha.
               </p>
             </div>
 
@@ -95,7 +95,7 @@ export function AdminLoginModal() {
                 <Lock className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2} />
                 <span>Protected Publishing Controls</span>
               </p>
-              Only authorized Admins can generate and publish articles using the AI engines (ChatGPT, Claude, Gemini, Grok, Kimi, DeepSeek). Readers have read-only access.
+              Only authorized admins can create and publish articles. Readers have read-only access.
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">

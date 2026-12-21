@@ -48,7 +48,7 @@ export default function WritePageRedirect() {
               Admin Studio Protected
             </h1>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Only authorized Admins can generate and publish blogs using ChatGPT, Claude, Gemini, Grok, Kimi, and DeepSeek. Readers have read-only access.
+              Only authorized admins can create and publish articles. Readers have read-only access.
             </p>
           </div>
 

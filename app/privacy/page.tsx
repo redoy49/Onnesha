@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen flex flex-col bg-surface-canvas dark:bg-slate-950 text-slate-800 dark:text-slate-100">
       <Header />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-8 text-left">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 w-full space-y-6 text-left flex-1">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-lime-700 dark:hover:text-lime-400 transition"
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
           <span>Back to Home</span>
         </Link>
 
-        <section className="p-8 sm:p-10 rounded-2xl card-pastel-primary space-y-4">
+        <section className="p-6 sm:p-8 lg:p-10 rounded-2xl card-pastel-primary space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-950/60 border border-lime-300 dark:border-lime-700/60 text-lime-900 dark:text-lime-300 text-xs font-mono font-medium uppercase">
             <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} />
             <span>Legal &amp; Privacy</span>
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
 
-        <section className="p-8 rounded-2xl card-pastel-support space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <section className="p-6 sm:p-8 lg:p-10 rounded-2xl card-pastel-support grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
           <div className="space-y-2">
             <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
               1. Information We Collect
