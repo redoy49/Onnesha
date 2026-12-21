@@ -14,7 +14,7 @@ Onnesha is a Bangla and English blog built with Next.js 16, React 19, Tailwind C
 
 Onnesha runs a bilingual homepage hero, four category hubs (`/category/ai-tech`, `education`, `islam`, `narsingdi`), list and grid views, and phonetic Bangla/English search (`/?search=`). Articles include a table of contents, reading progress bar, bookmarks, reactions, and comments.
 
-Editing happens on a full-page studio at `/dashboard/edit/[slug]` built on Tiptap. Dragging or picking a cover image compresses it client-side to 1200px WebP, URL previews update live, and navigating away with unsaved edits prompts a warning.
+Editing works both in the full-page studio at `/dashboard/edit/[slug]` and inline on live articles (`/blog/[slug]`), built on Tiptap with a theme-aware floating selection toolbar, HTML source view, drag-and-drop cover uploads compressed client-side to 1200px WebP, and unsaved-change warnings.
 
 At the bottom of each article, the author profile, reactions, and verified citations sit inside one card. The citations drawer uses a native `<details>` element so links stay collapsed for readers while remaining in the HTML for search engines.
 
