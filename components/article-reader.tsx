@@ -100,6 +100,24 @@ export function ArticleReader({
     }
   }, [isAdmin]);
 
+  const isInlineDirty =
+    editTitle !== liveArticle.title ||
+    editCoverImage !== liveArticle.coverImage ||
+    editCoverCustomized !== Boolean(liveArticle.coverCustomized) ||
+    editBody !== liveArticle.body ||
+    editCategory !== liveArticle.category;
+
+  // Warn before closing or refreshing tab while inline edits are unsaved
+  useEffect(() => {
+    if (!isEditingInline || !isInlineDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isEditingInline, isInlineDirty]);
+
   const handleSaveInlineEdits = async () => {
     if (!editTitle.trim()) {
       showToast("Title cannot be empty.");
@@ -167,6 +185,9 @@ export function ArticleReader({
   };
 
   const handleCancelInlineEdits = () => {
+    if (isInlineDirty && !window.confirm("Discard unsaved inline edits?")) {
+      return;
+    }
     setEditTitle(liveArticle.title);
     setEditCoverImage(liveArticle.coverImage);
     setEditCoverCustomized(Boolean(liveArticle.coverCustomized));

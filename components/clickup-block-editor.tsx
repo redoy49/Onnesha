@@ -100,7 +100,7 @@ export function ClickUpBlockEditor({
         codeBlock: {
           HTMLAttributes: {
             class:
-              "bg-slate-900 border border-slate-800 rounded-2xl p-5 font-mono text-xs text-lime-300 overflow-x-auto my-6",
+              "bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 font-mono text-xs text-slate-800 dark:text-lime-300 overflow-x-auto my-6",
           },
         },
         blockquote: {
@@ -204,9 +204,13 @@ export function ClickUpBlockEditor({
 
       if (wrapperRect) {
         const midX = (startCoords.left + endCoords.right) / 2 - wrapperRect.left;
+        const clampedWidth = Math.min(420, Math.max(200, wrapperRect.width - 16));
         setBubbleCoords({
           top: Math.max(4, startCoords.top - wrapperRect.top - 52),
-          left: Math.min(Math.max(8, midX - 210), Math.max(8, wrapperRect.width - 440)),
+          left: Math.min(
+            Math.max(8, midX - clampedWidth / 2),
+            Math.max(8, wrapperRect.width - clampedWidth - 8)
+          ),
         });
       }
 
@@ -566,7 +570,7 @@ export function ClickUpBlockEditor({
                 to: editor.state.doc.content.size,
               });
             }}
-            className="px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
+            className="px-3 py-1.5 rounded-full bg-lime-50 dark:bg-lime-950/50 hover:bg-lime-100 dark:hover:bg-lime-900/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
           >
             {isAiBusy ? (
               <Loader2 className="w-3 h-3 animate-spin" strokeWidth={2} />
@@ -582,7 +586,7 @@ export function ClickUpBlockEditor({
           onClick={handleToggleHtmlMode}
           className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium border flex items-center gap-1.5 transition ${
             isHtmlMode
-              ? "bg-slate-900 text-lime-300 border-slate-900 dark:border-lime-500/50"
+              ? "bg-lime-100 dark:bg-lime-950/60 text-lime-900 dark:text-lime-300 border-lime-400 dark:border-lime-700"
               : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
           }`}
         >
@@ -637,7 +641,11 @@ export function ClickUpBlockEditor({
         ref={inlineImgInputRef}
         type="file"
         accept="image/*"
-        onChange={(e) => handleInsertImageFile(e.target.files?.[0])}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          handleInsertImageFile(file);
+        }}
         className="hidden"
       />
 
@@ -648,7 +656,7 @@ export function ClickUpBlockEditor({
           value={rawHtml}
           onChange={(e) => {
             setRawHtml(e.target.value);
-            onChange(sanitizeEditorialHtml(e.target.value));
+            onChange(e.target.value);
           }}
           className="w-full bg-slate-900 text-lime-200 font-mono text-xs p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-lime-400 leading-relaxed"
         />
@@ -660,7 +668,7 @@ export function ClickUpBlockEditor({
       {bubbleVisible && !isHtmlMode && editor && selectionRange && (
         <div
           style={{ top: `${bubbleCoords.top}px`, left: `${bubbleCoords.left}px` }}
-          className="absolute z-40 bg-slate-900 text-white rounded-full px-2.5 py-1.5 shadow-2xl border border-slate-700 flex items-center gap-1"
+          className="absolute z-40 bg-slate-900 text-white rounded-full px-2.5 py-1.5 shadow-2xl border border-slate-700 flex items-center gap-1 max-w-[calc(100%-16px)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseDown={(e) => e.preventDefault()}
         >
           <button
