@@ -8,7 +8,7 @@ export function HomeFeedSkeleton() {
       <div className="space-y-4 pt-4">
         <div className="w-48 h-6 bg-lime-100 dark:bg-lime-500/20 rounded-full" />
         <div className="w-3/4 h-12 bg-slate-200/80 dark:bg-slate-800 rounded-2xl" />
-        <div className="aspect-video w-full card-pastel-primary rounded-[2.5rem]" />
+        <div className="aspect-video md:aspect-[31/16] w-full card-pastel-primary rounded-[2.5rem]" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-4">

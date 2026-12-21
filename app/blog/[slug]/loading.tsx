@@ -12,7 +12,7 @@ export default function BlogPostLoading() {
             <div className="w-20 h-6 bg-slate-100 dark:bg-slate-800 rounded-full" />
           </div>
           <div className="w-4/5 h-12 bg-slate-200/80 dark:bg-slate-800 rounded-2xl" />
-          <div className="aspect-video w-full card-pastel-primary rounded-[2rem]" />
+          <div className="aspect-video md:aspect-[31/16] w-full card-pastel-primary rounded-[2rem]" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-2">

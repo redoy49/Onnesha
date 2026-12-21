@@ -659,7 +659,7 @@ export function ArticleReader({
       {/* Wide Curved Hero Visual Banner (Exact Match to Home Page HeroBanner) */}
       <div className="space-y-4">
         <div className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group border border-slate-200/90 dark:border-slate-800 shadow-md block">
-          <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
+          <div className="aspect-video md:aspect-[31/16] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
             <Image
               src={isEditingInline ? editCoverImage : liveArticle.coverImage}
               alt={isEditingInline ? editTitle : liveArticle.title}
@@ -709,6 +709,7 @@ export function ArticleReader({
         {isAdmin && showInlineCoverPicker && (
           <CoverImagePicker
             currentCover={editCoverImage}
+            isCustom={editCoverCustomized}
             onApplyCover={(newUrl, isCustom = true) => {
               setEditCoverImage(newUrl);
               setEditCoverCustomized(isCustom);

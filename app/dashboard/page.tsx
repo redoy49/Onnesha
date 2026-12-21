@@ -34,7 +34,6 @@ import { countTitleChars, isTitleInRange } from "@/lib/ai/title-utils";
 import { Article } from "@/types/article";
 import { initialArticles } from "@/lib/data/articles";
 import { NextPostCountdown } from "@/components/next-post-countdown";
-import { ArticleEditorModal } from "@/components/article-editor-modal";
 import { DashboardCommentsPanel } from "@/components/dashboard-comments-panel";
 import { DashboardInquiriesPanel } from "@/components/dashboard-inquiries-panel";
 
@@ -62,7 +61,6 @@ export default function AdminDashboardPage() {
   const [customTestTopic, setCustomTestTopic] = useState("২০২৬ সালে সেরা ৫টি প্রোগ্রামিং ল্যাঙ্গুয়েজ ও প্রডাকশন আর্কিটেকচার");
   const [testAsDraft] = useState(true);
   const [selectedEngine, setSelectedEngine] = useState<AiProviderKey>("gemini");
-  const [editingArticle, setEditingArticle] = useState<Article | null>(null);
   const [lastBrainDecision, setLastBrainDecision] = useState<{
     title: string;
     angle?: string;
@@ -288,38 +286,6 @@ export default function AdminDashboardPage() {
       console.error("Failed to delete drafts:", err);
       showToast("Error deleting drafts from database.");
     }
-  };
-
-  const handleSaveEditedArticle = async (updatedArticle: Article) => {
-    const res = await fetch("/api/articles", {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "same-origin",
-      body: JSON.stringify({
-        idOrSlug: updatedArticle.slug || updatedArticle.id,
-        patch: updatedArticle,
-      }),
-    });
-
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || "Failed to update article");
-    }
-
-    const data = await res.json();
-    const persisted: Article = data.article || updatedArticle;
-    setArticles((prev) => {
-      const next = prev.map((a) =>
-        String(a.id) === String(persisted.id) || a.slug === persisted.slug ? persisted : a
-      );
-      try {
-        localStorage.setItem("onnesha-articles", JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-    showToast("Article & custom cover image updated!");
   };
 
   const handleRunAutomationNow = async (options?: { customTopic?: string; forceDraft?: boolean }) => {
@@ -859,24 +825,14 @@ export default function AdminDashboardPage() {
                               </button>
                             )}
 
-                            <button
-                              type="button"
-                              onClick={() => setEditingArticle(article)}
+                            <Link
+                              href={`/dashboard/edit/${encodeURIComponent(article.slug)}`}
                               className="h-8 px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 text-xs font-medium flex items-center gap-1.5 transition shadow-sm whitespace-nowrap shrink-0"
-                              title="Edit post, change custom cover image, or format with AI"
+                              title="Open full Article & Cover Studio"
                             >
                               <SquarePen className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
                               <span className="sm:hidden">Edit</span>
                               <span className="hidden sm:inline">Edit / Cover</span>
-                            </button>
-
-                            <Link
-                              href={`/blog/${article.slug}?edit=1`}
-                              className="h-8 px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-lime-400 hover:text-lime-300 dark:hover:text-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1 transition shadow-sm whitespace-nowrap shrink-0"
-                              title="Open ClickUp-style inline editor directly on post page"
-                            >
-                              <span>Inline</span>
-                              <ExternalLink className="w-3 h-3 shrink-0" strokeWidth={2} />
                             </Link>
                           </div>
 
@@ -1367,14 +1323,6 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </main>
-
-      <ArticleEditorModal
-        article={editingArticle}
-        isOpen={Boolean(editingArticle)}
-        onClose={() => setEditingArticle(null)}
-        onSaveArticle={handleSaveEditedArticle}
-        onToast={showToast}
-      />
     </div>
   );
 }

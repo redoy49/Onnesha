@@ -58,7 +58,7 @@ export function HeroBanner({ featuredArticle }: HeroBannerProps) {
           href={`/blog/${featuredArticle.slug}`}
           className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden group cursor-pointer border border-slate-200/90 dark:border-slate-800/80 shadow-md block"
         >
-          <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
+          <div className="aspect-video md:aspect-[31/16] w-full bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
             <Image
               src={featuredArticle.coverImage}
               alt={featuredArticle.title || "Hero Architecture Visual"}
