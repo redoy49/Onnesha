@@ -658,7 +658,7 @@ export function ClickUpBlockEditor({
             setRawHtml(e.target.value);
             onChange(e.target.value);
           }}
-          className="w-full bg-slate-900 text-lime-200 font-mono text-xs p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-lime-400 leading-relaxed"
+          className="w-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-lime-200 font-mono text-xs p-4 rounded-2xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-lime-500 leading-relaxed"
         />
       ) : (
         <EditorContent editor={editor} />
@@ -668,14 +668,16 @@ export function ClickUpBlockEditor({
       {bubbleVisible && !isHtmlMode && editor && selectionRange && (
         <div
           style={{ top: `${bubbleCoords.top}px`, left: `${bubbleCoords.left}px` }}
-          className="absolute z-40 bg-slate-900 text-white rounded-full px-2.5 py-1.5 shadow-2xl border border-slate-700 flex items-center gap-1 max-w-[calc(100%-16px)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="absolute z-40 w-fit bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-slate-700 dark:text-slate-100 rounded-full px-2 py-1 shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-0.5 max-w-[calc(100%-16px)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseDown={(e) => e.preventDefault()}
         >
           <button
             type="button"
             onClick={() => editor.chain().focus().toggleBold().run()}
-            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
-              editor.isActive("bold") ? "text-lime-400" : "text-slate-200"
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              editor.isActive("bold")
+                ? "text-lime-700 dark:text-lime-400 bg-lime-50 dark:bg-lime-950/60"
+                : "text-slate-600 dark:text-slate-300"
             }`}
             title="Bold"
           >
@@ -684,8 +686,10 @@ export function ClickUpBlockEditor({
           <button
             type="button"
             onClick={() => editor.chain().focus().toggleItalic().run()}
-            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
-              editor.isActive("italic") ? "text-lime-400" : "text-slate-200"
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              editor.isActive("italic")
+                ? "text-lime-700 dark:text-lime-400 bg-lime-50 dark:bg-lime-950/60"
+                : "text-slate-600 dark:text-slate-300"
             }`}
             title="Italic"
           >
@@ -694,8 +698,10 @@ export function ClickUpBlockEditor({
           <button
             type="button"
             onClick={() => editor.chain().focus().toggleCode().run()}
-            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
-              editor.isActive("code") ? "text-lime-400" : "text-slate-200"
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              editor.isActive("code")
+                ? "text-lime-700 dark:text-lime-400 bg-lime-50 dark:bg-lime-950/60"
+                : "text-slate-600 dark:text-slate-300"
             }`}
             title="Inline Code"
           >
@@ -704,8 +710,10 @@ export function ClickUpBlockEditor({
           <button
             type="button"
             onClick={handleSetLink}
-            className={`p-1.5 rounded-full text-xs hover:bg-slate-800 ${
-              editor.isActive("link") ? "text-lime-400" : "text-slate-200"
+            className={`p-1.5 rounded-full text-xs hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              editor.isActive("link")
+                ? "text-lime-700 dark:text-lime-400 bg-lime-50 dark:bg-lime-950/60"
+                : "text-slate-600 dark:text-slate-300"
             }`}
             title="Link"
           >
@@ -714,17 +722,19 @@ export function ClickUpBlockEditor({
           <button
             type="button"
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-            className={`px-2 py-1 rounded-full text-[11px] font-medium hover:bg-slate-800 ${
-              editor.isActive("heading", { level: 2 }) ? "text-lime-400" : "text-slate-200"
+            className={`px-2 py-1 rounded-full text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              editor.isActive("heading", { level: 2 })
+                ? "text-lime-700 dark:text-lime-400 bg-lime-50 dark:bg-lime-950/60"
+                : "text-slate-600 dark:text-slate-300"
             }`}
             title="Heading 2"
           >
             H2
           </button>
 
-          <div className="h-4 w-px bg-slate-700 mx-1" />
+          <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1" />
 
-          <div className="flex items-center gap-1 bg-lime-400 text-slate-800 rounded-full px-2 py-0.5 font-medium text-[11px]">
+          <div className="flex items-center gap-1 bg-lime-100 dark:bg-lime-900/50 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 rounded-full px-2.5 py-0.5 font-medium text-[11px]">
             <Sparkles className="w-3 h-3" strokeWidth={2} />
             <button
               type="button"
