@@ -11,7 +11,6 @@ import {
   Bookmark,
   Check,
   ChevronDown,
-  ChevronUp,
   Heart,
   Image as ImageIcon,
   ListOrdered,
@@ -40,6 +39,7 @@ import { ArticleComments } from "./article-comments";
 import { TitleLengthBadge } from "./title-length-badge";
 import { sanitizeEditorialHtml } from "@/lib/sanitize";
 import { calculateReadingTime } from "@/lib/utils";
+import { CATEGORY_LIST } from "@/lib/categories";
 
 interface ArticleReaderProps {
   article: Article;
@@ -67,7 +67,6 @@ export function ArticleReader({
   const [claps, setClaps] = useState(article.claps || 0);
   const [isBookmarked, setIsBookmarked] = useState(article.bookmarked);
   const [copied, setCopied] = useState(false);
-  const [isSourcesExpanded, setIsSourcesExpanded] = useState(false);
 
   // ClickUp-style Inline Editing States (Admin Only)
   const [isEditingInline, setIsEditingInline] = useState(false);
@@ -406,29 +405,7 @@ export function ArticleReader({
       </button>
 
       {/* Action Controls */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-        {/* Applause Clap Button */}
-        <button
-          onClick={handleClap}
-          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-lime-300 dark:hover:border-lime-600 text-xs flex items-center gap-1.5 text-slate-800 dark:text-slate-100 transition shadow-sm"
-          title="Give Claps"
-          type="button"
-        >
-          <FaHandsClapping className="text-lime-700 dark:text-lime-400 text-xs" />
-          <span className="font-medium">{claps}</span>
-        </button>
-
-        {/* Heart Like Button */}
-        <button
-          onClick={handleLike}
-          className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800/70 text-xs flex items-center gap-1.5 text-slate-800 dark:text-slate-100 transition shadow-sm"
-          title="Like Article"
-          type="button"
-        >
-          <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" strokeWidth={2} />
-          <span className="font-medium">{likes}</span>
-        </button>
-
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
         {/* Bookmark Button */}
         <button
           onClick={handleBookmarkClick}
@@ -497,7 +474,7 @@ export function ArticleReader({
               <button
                 type="button"
                 onClick={() => setIsEditingInline(true)}
-                className="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-lime-300 border border-transparent dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 shadow-sm transition whitespace-nowrap shrink-0"
+                className="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-lime-50 dark:bg-lime-950/50 hover:bg-lime-100 dark:hover:bg-lime-900/60 border border-lime-300 dark:border-lime-700/70 text-lime-900 dark:text-lime-300 text-xs font-medium flex items-center gap-1.5 shadow-sm transition whitespace-nowrap shrink-0"
                 title="Edit post, cover image, and blocks inline"
                 aria-label="Edit Inline"
               >
@@ -524,28 +501,52 @@ export function ArticleReader({
   );
 
   // Full-Width Article Header & Hero Visual (Matching Home Page HeroBanner)
+  const categorySlug = CATEGORY_LIST.find(
+    (c) =>
+      c.name.toLowerCase() === liveArticle.category.toLowerCase() ||
+      c.matchCategories.some((m) => m.toLowerCase() === liveArticle.category.toLowerCase())
+  )?.slug;
+  const categoryHref = categorySlug
+    ? `/category/${categorySlug}`
+    : `/?category=${encodeURIComponent(liveArticle.category)}`;
+
   const headerAndCover = (
-    <div className="space-y-6 w-full text-left">
-      {/* Category Pill and Read Time */}
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        {isEditingInline ? (
-          <select
-            value={editCategory}
-            onChange={(e) => setEditCategory(e.target.value)}
-            className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-400 dark:border-lime-700 text-xs font-mono font-medium uppercase tracking-wider focus:outline-none"
-          >
-            <option value="AI & Tech">AI &amp; Tech</option>
-            <option value="Education">Education</option>
-            <option value="Islam">Islam</option>
-            <option value="Narsingdi">Narsingdi</option>
-            <option value="Coding & Tech">Coding &amp; Tech</option>
-          </select>
-        ) : (
-          <span className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-xs font-mono font-medium uppercase tracking-wider shadow-sm">
-            {liveArticle.category}
-          </span>
-        )}
-        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+    <div className="space-y-4 sm:space-y-5 w-full text-left">
+      {/* Unified Meta Row: Breadcrumb + Category on Left, Read Time on Right */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 min-w-0"
+        >
+          <Link href="/" className="hover:text-lime-700 dark:hover:text-lime-400 transition shrink-0">
+            Home
+          </Link>
+          <span className="text-slate-300 dark:text-slate-600 shrink-0">/</span>
+          {isEditingInline ? (
+            <select
+              value={editCategory}
+              onChange={(e) => setEditCategory(e.target.value)}
+              className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-400 dark:border-lime-700 text-xs font-mono font-medium uppercase tracking-wider focus:outline-none"
+            >
+              <option value="AI & Tech">AI &amp; Tech</option>
+              <option value="Education">Education</option>
+              <option value="Islam">Islam</option>
+              <option value="Narsingdi">Narsingdi</option>
+              {!["AI & Tech", "Education", "Islam", "Narsingdi"].includes(editCategory) && (
+                <option value={editCategory}>{editCategory}</option>
+              )}
+            </select>
+          ) : (
+            <Link
+              href={categoryHref}
+              className="px-3 py-1 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-200 dark:hover:bg-lime-900/60 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[11px] font-mono font-medium uppercase tracking-wider shadow-sm transition whitespace-nowrap"
+            >
+              {liveArticle.category}
+            </Link>
+          )}
+        </nav>
+
+        <span className="text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
           {liveArticle.readTime}
         </span>
       </div>
@@ -644,15 +645,17 @@ export function ArticleReader({
           >
             {copied ? <Check className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" strokeWidth={2.2} /> : <Share2 className="w-3.5 h-3.5" strokeWidth={1.8} />}
           </button>
-          <button
-            onClick={handleCopySocialPost}
-            className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-medium font-mono flex items-center gap-1.5 transition shadow-sm ml-1"
-            title="Copy 1-Click LinkedIn Technical Briefing"
-            type="button"
-          >
-            <Zap className="w-3.5 h-3.5 text-lime-800 dark:text-lime-300" strokeWidth={2} />
-            <span>1-Click Post</span>
-          </button>
+          {isAdmin && (
+            <button
+              onClick={handleCopySocialPost}
+              className="px-3 py-1.5 rounded-full bg-lime-100 dark:bg-lime-900/40 hover:bg-lime-300 dark:hover:bg-lime-800/60 border border-lime-300 dark:border-lime-700/70 text-lime-950 dark:text-lime-200 text-xs font-medium flex items-center gap-1.5 transition shadow-sm ml-1 whitespace-nowrap"
+              title="Copy ready-to-post LinkedIn & X social summary (Admin only)"
+              type="button"
+            >
+              <Zap className="w-3.5 h-3.5 text-lime-800 dark:text-lime-300 shrink-0" strokeWidth={2} />
+              <span>Copy Post</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -771,190 +774,143 @@ export function ArticleReader({
         />
       )}
 
-      {/* Smart Non-Intrusive Research Dossier & Citations Drawer */}
-      {article.sources && article.sources.length > 0 && (
-        <section className="pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div className="rounded-2xl card-pastel-support p-4 sm:p-5 transition hover:border-slate-300 dark:hover:border-slate-700">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-lime-400 text-slate-800 flex items-center justify-center shrink-0 shadow-sm">
-                  <ShieldCheck className="w-5 h-5" strokeWidth={2} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">
-                      গবেষণা ও যাচাইকৃত তথ্যসূত্র (Research Citations)
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[11px] font-mono font-medium">
-                      {article.sources.length} Sources
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                    যাচাইকৃত রেফারেন্স এবং তথ্যসূত্র তালিকা
-                  </p>
-                </div>
+      {/* Unified Author, Reactions & SEO-Crawlable Citations Card */}
+      <section className="rounded-2xl card-pastel-support overflow-hidden">
+        {/* Top Row: Author + Reactions (Always single balanced row on mobile & desktop) */}
+        <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
+          <Link href="/about" className="flex items-center gap-3 group min-w-0">
+            <Image
+              src={article.authorAvatar}
+              alt={article.author}
+              width={48}
+              height={48}
+              unoptimized={article.authorAvatar?.startsWith("data:")}
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-lime-400 shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="font-medium text-sm text-slate-800 dark:text-slate-100 group-hover:text-lime-700 dark:group-hover:text-lime-400 transition truncate">
+                {article.author}
               </div>
-
-              <button
-                type="button"
-                onClick={() => setIsSourcesExpanded(!isSourcesExpanded)}
-                className={`px-4 py-2 rounded-full text-xs font-medium font-mono transition flex items-center gap-2 self-start sm:self-auto border ${
-                  isSourcesExpanded
-                    ? "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-600"
-                    : "lime-cta-btn"
-                }`}
-                aria-expanded={isSourcesExpanded}
-              >
-                <span>
-                  {isSourcesExpanded
-                    ? "তথ্যসূত্র লুকান (Collapse)"
-                    : `${article.sources.length}টি তথ্যসূত্র দেখুন (View Sources)`}
-                </span>
-                {isSourcesExpanded ? (
-                  <ChevronUp className="w-3.5 h-3.5" strokeWidth={2} />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" strokeWidth={2} />
-                )}
-              </button>
+              <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+                Editor &amp; Writer, Onnesha
+              </div>
             </div>
+          </Link>
 
-            {/* Collapsible Source List (Clean 2-Column Responsive Grid) */}
-            {isSourcesExpanded && (
-              <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700/80 space-y-4 animate-in fade-in duration-200">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                  {article.sources.map((source, idx) => (
-                    <a
-                      key={idx}
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50/30 dark:hover:bg-slate-800 transition shadow-sm flex items-start gap-3"
-                    >
-                      <span className="shrink-0 w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-lime-200 dark:group-hover:bg-lime-400 text-slate-700 dark:text-slate-300 group-hover:text-slate-800 dark:group-hover:text-slate-900 text-[11px] font-mono font-medium flex items-center justify-center transition">
-                        {(idx + 1).toString().padStart(2, "0")}
-                      </span>
-                      <div className="flex-1 min-w-0 space-y-0.5">
-                        <div className="text-xs font-medium text-slate-800 dark:text-slate-100 group-hover:text-lime-900 dark:group-hover:text-lime-300 line-clamp-1">
-                          {source.title}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">
-                          <span className="truncate">{getHostname(source.url)}</span>
-                          <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70 group-hover:opacity-100" strokeWidth={2} />
-                        </div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* Tags Section */}
-      <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
-        <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-medium">
-          Article Index Tags:
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {article.tags.map((tag, i) => (
-            <Link
-              key={i}
-              href={`/?search=${encodeURIComponent(tag)}`}
-              className="px-3 py-1 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-lime-400 dark:hover:border-lime-500 hover:bg-lime-50 dark:hover:bg-slate-800 text-xs text-slate-700 dark:text-slate-300 hover:text-lime-800 dark:hover:text-lime-300 font-mono shadow-sm transition"
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              onClick={handleClap}
+              className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-lime-400 text-slate-700 dark:text-slate-200 font-medium text-xs flex items-center gap-1.5 transition whitespace-nowrap"
+              type="button"
+              aria-label={`Applaud (${claps})`}
+              title="Applaud"
             >
-              #{tag}
-            </Link>
-          ))}
-        </div>
-      </div>
+              <FaHandsClapping className="text-lime-700 dark:text-lime-400 text-xs shrink-0" />
+              <span className="sm:hidden">{claps}</span>
+              <span className="hidden sm:inline">Applaud ({claps})</span>
+            </button>
 
-      {/* Bottom Appreciation / Reaction Card */}
-      <div className="p-6 sm:p-8 rounded-2xl card-pastel-primary flex flex-col sm:flex-row items-center justify-between gap-6 my-8">
-        <div className="space-y-1.5 text-center sm:text-left">
-          <h4 className="font-semibold text-base sm:text-lg text-slate-800 dark:text-slate-100">
-            Enjoyed this technical dispatch?
-          </h4>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Applaud, like, or bookmark this post to support independent engineering writing.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            onClick={handleClap}
-            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-lime-400 dark:hover:bg-lime-400 border border-slate-200 dark:border-slate-700 hover:border-lime-400 text-slate-800 dark:text-slate-100 dark:hover:text-slate-900 font-medium text-xs flex items-center gap-2 transition shadow-sm"
-            type="button"
-          >
-            <FaHandsClapping className="text-lime-700 dark:text-lime-400 text-sm" />
-            <span>Applaud ({claps})</span>
-          </button>
-
-          <button
-            onClick={handleLike}
-            className="px-4 py-2 rounded-full bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800/70 text-slate-800 dark:text-slate-100 font-medium text-xs flex items-center gap-2 transition shadow-sm"
-            type="button"
-          >
-            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" strokeWidth={2} />
-            <span>Like ({likes})</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Author Profile Card */}
-      <div className="p-6 rounded-2xl card-pastel-support flex flex-col sm:flex-row items-start sm:items-center gap-5">
-        <Image
-          src={article.authorAvatar}
-          alt={article.author}
-          width={64}
-          height={64}
-          unoptimized={article.authorAvatar?.startsWith("data:")}
-          className="w-16 h-16 rounded-full object-cover border-2 border-lime-400 shrink-0"
-        />
-        <div className="space-y-1.5 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-semibold text-base text-slate-800 dark:text-slate-100">{article.author}</h4>
-            <span className="px-2.5 py-0.5 rounded-full bg-lime-100 dark:bg-lime-900/40 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-700/70 text-[10px] font-mono font-medium">
-              Author & Researcher
-            </span>
+            <button
+              onClick={handleLike}
+              className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800/70 text-slate-700 dark:text-slate-200 font-medium text-xs flex items-center gap-1.5 transition whitespace-nowrap"
+              type="button"
+              aria-label={`Like (${likes})`}
+              title="Like"
+            >
+              <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" strokeWidth={2} />
+              <span className="sm:hidden">{likes}</span>
+              <span className="hidden sm:inline">Like ({likes})</span>
+            </button>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Writing technical deep dives on modern web architecture, AI-assisted development pipelines, and high-contrast design systems.
-          </p>
         </div>
-      </div>
 
-      {/* Related Stories (shown on standalone page or when provided) */}
+        {/* Bottom Drawer: Verified Citations (native <details> keeps all links in HTML for SEO) */}
+        {article.sources && article.sources.length > 0 && (
+          <details className="group border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 px-4 py-3 sm:px-5 sm:py-3.5">
+            <summary className="list-none cursor-pointer flex items-center justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+              <div className="flex items-center gap-2 min-w-0">
+                <ShieldCheck className="w-4 h-4 text-lime-700 dark:text-lime-400 shrink-0" strokeWidth={2} />
+                <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 truncate">
+                  তথ্যসূত্র ও রেফারেন্স ({article.sources.length})
+                </span>
+                <span className="hidden sm:inline text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                  Verified citations
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-lime-800 dark:text-lime-400 shrink-0">
+                <span className="group-open:hidden">View</span>
+                <span className="hidden group-open:inline">Hide</span>
+                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180" strokeWidth={2} />
+              </span>
+            </summary>
+
+            <div className="mt-3.5 pt-3.5 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {article.sources.map((source, idx) => (
+                <a
+                  key={idx}
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-lime-400 dark:hover:border-lime-500 transition flex items-start gap-2.5"
+                >
+                  <span className="shrink-0 w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 group-hover/link:bg-lime-200 dark:group-hover/link:bg-lime-400 text-slate-600 dark:text-slate-300 group-hover/link:text-slate-800 dark:group-hover/link:text-slate-900 text-[10px] font-mono font-medium flex items-center justify-center transition">
+                    {(idx + 1).toString().padStart(2, "0")}
+                  </span>
+                  <div className="flex-1 min-w-0 space-y-0.5">
+                    <div className="text-xs font-medium text-slate-800 dark:text-slate-100 group-hover/link:text-lime-800 dark:group-hover/link:text-lime-300 line-clamp-1">
+                      {source.title}
+                    </div>
+                    <div className="flex items-center gap-1 text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                      <span className="truncate">{getHostname(source.url)}</span>
+                      <ArrowUpRight className="w-3 h-3 shrink-0" strokeWidth={2} />
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+
+      {/* Reader Comments & Discussion (Moved up right after the article) */}
+      {!isModal && <ArticleComments slug={article.slug} />}
+
+      {/* Related Stories (Full-width horizontal card when 1, 2-col grid when 2+) */}
       {relatedArticles.length > 0 && (
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
+        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-xl text-slate-800 dark:text-slate-100 tracking-tight">
+            <h3 className="font-semibold text-lg sm:text-xl text-slate-800 dark:text-slate-100 tracking-tight">
               Recommended Next Stories
             </h3>
             <Link
               href="/"
-              className="text-xs font-medium text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1.5 hover:underline"
+              className="text-xs font-medium text-lime-700 dark:text-lime-400 hover:text-lime-800 dark:hover:text-lime-300 flex items-center gap-1 hover:underline"
             >
-              <span>View all dispatches</span>
+              <span>View all</span>
               <ArrowRight className="w-3 h-3" strokeWidth={2} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {relatedArticles.map((rel) => (
-              <Link
-                key={rel.id}
-                href={`/blog/${rel.slug}`}
-                className="group card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+          <div
+            className={
+              relatedArticles.length === 1
+                ? "grid grid-cols-1 gap-4"
+                : "grid grid-cols-1 sm:grid-cols-2 gap-5"
+            }
+          >
+            {relatedArticles.map((rel) =>
+              relatedArticles.length === 1 ? (
+                <Link
+                  key={rel.id}
+                  href={`/blog/${rel.slug}`}
+                  className="group card-pastel-support rounded-2xl p-4 sm:p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center gap-5"
+                >
+                  <div className="w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative shrink-0">
                     <Image
                       src={rel.coverImage}
                       alt={rel.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, 400px"
+                      sizes="(max-width: 640px) 100vw, 224px"
                       unoptimized={rel.coverImage?.startsWith("data:")}
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -963,32 +919,70 @@ export function ArticleReader({
                     </span>
                   </div>
 
-                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                    {rel.date} • {rel.readTime}
+                  <div className="flex-1 min-w-0 space-y-2">
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      {rel.date} • {rel.readTime}
+                    </div>
+                    <h4 className="font-semibold text-base sm:text-lg text-slate-800 dark:text-slate-100 group-hover:text-lime-700 dark:group-hover:text-lime-400 transition line-clamp-2">
+                      {rel.title}
+                    </h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                      {rel.excerpt}
+                    </p>
+                    <div className="pt-1 flex items-center justify-between text-xs">
+                      <span className="font-medium text-slate-700 dark:text-slate-300">{rel.author}</span>
+                      <span className="text-lime-700 dark:text-lime-400 font-medium inline-flex items-center gap-1">
+                        Read Story <ArrowRight className="w-3 h-3" strokeWidth={2} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ) : (
+                <Link
+                  key={rel.id}
+                  href={`/blog/${rel.slug}`}
+                  className="group card-pastel-support rounded-2xl p-5 hover:border-lime-400 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                  <div className="space-y-3">
+                    <div className="aspect-video rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                      <Image
+                        src={rel.coverImage}
+                        alt={rel.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 400px"
+                        unoptimized={rel.coverImage?.startsWith("data:")}
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-800 text-[10px] font-medium uppercase shadow-sm">
+                        {rel.category}
+                      </span>
+                    </div>
+
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      {rel.date} • {rel.readTime}
+                    </div>
+
+                    <h4 className="font-semibold text-base text-slate-800 dark:text-slate-100 group-hover:text-lime-800 dark:group-hover:text-lime-400 transition line-clamp-2">
+                      {rel.title}
+                    </h4>
+
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                      {rel.excerpt}
+                    </p>
                   </div>
 
-                  <h4 className="font-semibold text-base text-slate-800 dark:text-slate-100 group-hover:text-lime-800 dark:group-hover:text-lime-400 transition line-clamp-2">
-                    {rel.title}
-                  </h4>
-
-                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                    {rel.excerpt}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-700 dark:text-slate-300">{rel.author}</span>
-                  <span className="text-lime-700 dark:text-lime-400 font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    Read Story →
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="font-medium text-slate-700 dark:text-slate-300">{rel.author}</span>
+                    <span className="text-lime-700 dark:text-lime-400 font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      Read Story <ArrowRight className="w-3 h-3" strokeWidth={2} />
+                    </span>
+                  </div>
+                </Link>
+              )
+            )}
           </div>
         </div>
       )}
-      {/* Reader Comments & Discussion */}
-      {!isModal && <ArticleComments slug={article.slug} />}
     </article>
   );
 
@@ -1017,20 +1011,7 @@ export function ArticleReader({
         />
       </div>
 
-      {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap pt-2">
-        <Link href="/" className="hover:text-lime-800 dark:hover:text-lime-400 transition">
-          Home
-        </Link>
-        <span>/</span>
-        <Link href="/" className="hover:text-lime-800 dark:hover:text-lime-400 transition">
-          Stories
-        </Link>
-        <span>/</span>
-        <span className="text-slate-800 dark:text-slate-200 font-medium">{liveArticle.category}</span>
-      </nav>
-
-      {/* Top Full-Width Article Header & 21:9 Hero Image (Same width & format as Home Hero) */}
+      {/* Top Full-Width Article Header & Cover Image */}
       {headerAndCover}
 
       {/* Main 2-Column Content Layout: Left Column Google Ads, Right Column Article Reading */}

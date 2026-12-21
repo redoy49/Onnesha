@@ -69,7 +69,7 @@ export function ArticleComments({ slug }: { slug: string }) {
   };
 
   return (
-    <section className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">
+    <section className="pt-2 space-y-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <Comment03Icon size={20} className="text-lime-700 dark:text-lime-400 shrink-0" />
